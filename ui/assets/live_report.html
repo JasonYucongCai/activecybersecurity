@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ActiveCyberDefense — Live Report</title>
+<style>
+:root{--bg:#0d1117;--fg:#c9d1d9;--card:#161b22;--border:#30363d;--blue:#58a6ff;--orange:#f0883e;--green:#3fb950;--red:#f85149;--yellow:#d29922}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh}
+.header{background:var(--card);border-bottom:1px solid var(--border);padding:20px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.header h1{color:var(--blue);font-size:22px}
+.header .time{color:#8b949e;font-size:12px}
+.risk-badge{padding:6px 16px;border-radius:16px;font-weight:600;font-size:13px;color:#fff}
+.container{max-width:1100px;margin:0 auto;padding:24px 16px}
+.tabs{display:flex;gap:4px;margin-bottom:24px;flex-wrap:wrap}
+.tab{padding:10px 20px;border:1px solid var(--border);border-radius:8px 8px 0 0;background:var(--card);color:#8b949e;cursor:pointer;font-size:14px;transition:all 0.2s}
+.tab:hover{color:var(--fg)}
+.tab.active{background:var(--border);color:var(--blue);font-weight:600;border-bottom-color:var(--border)}
+.tab-content{display:none;background:var(--card);border:1px solid var(--border);border-radius:0 8px 8px 8px;padding:20px}
+.tab-content.active{display:block}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.metric{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:12px}
+.metric .label{color:#8b949e;font-size:11px;text-transform:uppercase;margin-bottom:4px}
+.metric .value{font-size:20px;font-weight:600}
+.metric .sub{font-size:12px;color:#8b949e}
+.bar{height:6px;border-radius:3px;background:#21262d;margin:6px 0;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width 0.3s}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+th{background:var(--bg);color:#8b949e;text-align:left;padding:8px;border-bottom:2px solid var(--border)}
+td{padding:8px;border-bottom:1px solid #21262d}
+tr:hover td{background:rgba(88,166,255,0.05)}
+.badge{display:inline-block;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:600;margin:2px}
+.badge-ok{background:#0d4429;color:var(--green)}
+.badge-missing{background:#3d1f1f;color:var(--red)}
+.collapsible{cursor:pointer;padding:10px 16px;background:var(--bg);border:1px solid var(--border);border-radius:6px;margin:8px 0;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.collapsible:hover{border-color:var(--blue)}
+.collapsible-content{display:none;padding:12px 16px;border:1px solid var(--border);border-top:none;border-radius:0 0 6px 6px;margin-bottom:12px}
+.collapsible-content.open{display:block}
+.arrow{transition:transform 0.2s;color:#8b949e}
+.collapsible.open .arrow{transform:rotate(180deg)}
+.api-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+footer{text-align:center;padding:20px;color:#8b949e;font-size:11px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🛡️ ActiveCyberDefense Report</h1>
+  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+    <span class="risk-badge" style="background:#f85149">HIGH RISK</span>
+    <span class="time">2026-07-29 08:24:09</span>
+  </div>
+</div>
+
+<div class="container">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <div>
+      <strong style="color:var(--blue)">DESKTOP-IP2CNSI</strong>
+      <span style="color:#8b949e;margin-left:8px">Windows-11-10.0.26200-SP0</span>
+    </div>
+    <span style="font-size:14px;color:var(--orange)">Total: 11.5s | 68 flags</span>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="label">CPU</div><div class="value">16 cores</div></div>
+    <div class="metric"><div class="label">RAM</div><div class="value">87.8 GB</div><div class="bar"><div class="bar-fill" style="width:35.3%;background:var(--green)"></div></div><div class="sub">35.3%</div></div>
+    <div class="metric"><div class="label">Processes</div><div class="value">372</div></div>
+    <div class="metric"><div class="label">Boot</div><div class="value" style="font-size:14px">2026-07-29 06:32</div></div>
+  </div>
+
+  <div class="api-row"><span class="badge badge-ok">DeepSeek: ✓</span> <span class="badge badge-missing">VirusTotal: —</span> <span class="badge badge-missing">AbuseIPDB: —</span> <span class="badge badge-missing">OTX: —</span> </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('tier1')">🛡️ Standard Check (7.4s)</div>
+    <div class="tab" onclick="switchTab('tier2')">🤖 Agentic Check (0.81s)</div>
+    <div class="tab" onclick="switchTab('tier3')">🚀 Advanced Check (3.32s)</div>
+    <div class="tab" onclick="switchTab('summary')">📊 Summary</div>
+  </div>
+
+  <div id="tier1" class="tab-content active">
+    <h3 style="color:var(--orange);margin-bottom:12px">Standard Check — DESKTOP-IP2CNSI</h3>
+    <p style="color:#8b949e;margin-bottom:16px">5-layer hygiene check. Flags: 68</p>
+    <table><tr><th>Layer</th><th>Detail</th><th>Flags</th></tr><tr><td>Disk C:\</td><td>476 GB</td><td>67.2%</td></tr><tr><td>Disk D:\</td><td>1863 GB</td><td>75.3%</td></tr><tr><td>lsass.exe</td><td></td><td style='color:#f0883e'>suspicious_cmd</td></tr><tr><td>ksdeui.exe</td><td>C:\Program Files (x86)\Kaspersky Lab\Kaspersky VPN 5.24\ksdeui.exe -hidden</td><td style='color:#f0883e'>suspicious_cmd</td></tr><tr><td>avpui.exe</td><td>C:\Program Files (x86)\Kaspersky Lab\Kaspersky 21.25\avpui.exe -hidden</td><td style='color:#f0883e'>suspicious_cmd</td></tr><tr><td>crashpad_handler.exe</td><td>C:\Program Files (x86)\Tencent\QQLive\\crashpad_handler.exe --no-rate-limit --da</td><td style='color:#f0883e'>suspicious_cmd</td></tr><tr><td>ESTABLISHED</td><td>3.173.21.63:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>34.107.243.93:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>52.96.110.98:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>CLOSE_WAIT</td><td>129.226.106.225:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>LISTEN</td><td>—</td><td style='color:#f0883e'>sensitive_port</td></tr><tr><td>TIME_WAIT</td><td>185.201.0.31:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>76.223.31.44:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>TIME_WAIT</td><td>3.219.6.82:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>40.127.175.93:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>TIME_WAIT</td><td>3.211.229.28:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>37.203.128.59:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>140.82.112.22:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>184.28.148.8:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>79.133.168.70:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>74.179.65.112:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>40.127.175.93:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>40.99.191.146:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>150.171.109.150:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>TIME_WAIT</td><td>185.201.0.31:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>LISTEN</td><td>—</td><td style='color:#f0883e'>sensitive_port</td></tr><tr><td>CLOSE_WAIT</td><td>43.129.115.16:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>40.127.175.93:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>20.59.87.227:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>TIME_WAIT</td><td>3.221.81.186:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>LISTEN</td><td>—</td><td style='color:#f0883e'>sensitive_port</td></tr><tr><td>LISTEN</td><td>—</td><td style='color:#f0883e'>sensitive_port</td></tr><tr><td>ESTABLISHED</td><td>20.190.132.40:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>40.127.175.93:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>20.59.87.227:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>140.82.116.6:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>184.28.148.8:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>CLOSE_WAIT</td><td>112.92.61.4:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>TIME_WAIT</td><td>3.219.6.82:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>43.163.179.208:80</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>LAST_ACK</td><td>43.129.2.77:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>37.203.128.81:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>37.203.128.59:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>79.133.169.176:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>37.203.128.81:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>4.150.223.97:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>TIME_WAIT</td><td>43.130.30.240:8080</td><td style='color:#f0883e'>public_endpoint, unusual_port</td></tr><tr><td>ESTABLISHED</td><td>37.203.128.81:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>LISTEN</td><td>—</td><td style='color:#f0883e'>sensitive_port</td></tr><tr><td>ESTABLISHED</td><td>43.163.180.182:80</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>LAST_ACK</td><td>43.129.2.77:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>43.129.115.16:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>CLOSE_WAIT</td><td>112.92.61.4:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>37.203.128.59:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>37.203.128.81:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>40.127.175.93:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>34.107.243.93:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>43.130.30.247:8080</td><td style='color:#f0883e'>public_endpoint, unusual_port</td></tr><tr><td>CLOSE_WAIT</td><td>43.155.124.103:80</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>43.129.2.77:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>37.203.128.81:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>163.181.60.202:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>150.171.109.148:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>43.129.2.77:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>3.173.21.63:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>LISTEN</td><td>—</td><td style='color:#f0883e'>sensitive_port</td></tr><tr><td>CLOSE_WAIT</td><td>43.155.124.103:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>3.233.218.221:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>CLOSE_WAIT</td><td>43.154.240.84:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>ESTABLISHED</td><td>79.133.168.70:443</td><td style='color:#f0883e'>public_endpoint</td></tr><tr><td>HKCU Run</td><td>OneDrive</td><td>"C:\Program Files\Microsoft OneDrive\OneDrive.exe" /background</td></tr><tr><td>HKCU Run</td><td>Tresorit</td><td>"C:\Users\xuanh\AppData\Local\Tresorit\v0.8\Tresorit.exe" /tray</td></tr><tr><td>HKCU Run</td><td>ExpressVPN</td><td>"C:\Program Files\ExpressVPN\expressvpn-client.exe"</td></tr><tr><td>HKCU Run</td><td>Microsoft.Lists</td><td>C:\Program Files\Microsoft OneDrive\26.123.0628.0001\OneDrive.Sync.Service.exe</td></tr><tr><td>HKCU Run</td><td>MicrosoftCopilotAutoLaunch_27EBECFF30E2E74D52F279B783F12A1E</td><td>"C:\Program Files (x86)\Microsoft\Copilot\Application\mscopilot.exe" --no-startu</td></tr><tr><td>HKCU Run</td><td>Steam</td><td>"C:\Program Files (x86)\Steam\steam.exe" -silent</td></tr><tr><td>HKCU Run</td><td>kpm.exe</td><td>"C:\Program Files (x86)\Kaspersky Lab\Kaspersky Password Manager 25.3\kpm.exe" a</td></tr><tr><td>HKCU Run</td><td>MicrosoftEdgeAutoLaunch_2B9E6C097EF181A3CE24D3A4B0C89268</td><td>"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --no-startup-wind</td></tr><tr><td>HKLM Run</td><td>SecurityHealth</td><td>%windir%\system32\SecurityHealthSystray.exe</td></tr></table>
+  </div>
+
+  <div id="tier2" class="tab-content">
+    <h3 style="color:var(--orange);margin-bottom:12px">Agentic Check</h3>
+    <p style="color:#8b949e;margin-bottom:16px">Extended layers: DLL integrity, security events, installed programs.</p>
+    <table><tr><th>Layer</th><th>Detail</th><th>Status</th></tr><tr><td>lsass.exe</td><td>PID 1880</td><td>✓</td></tr><tr><td>winlogon.exe</td><td>PID 1800</td><td>✓</td></tr><tr><td>svchost.exe</td><td>PID 1600</td><td>✓</td></tr><tr><td>explorer.exe</td><td>PID 9920</td><td>✓</td></tr><tr><td>csrss.exe</td><td>PID 1492</td><td>✓</td></tr><tr><td>Failed Logins (24h)</td><td>0</td><td></td></tr><tr><td>New Users (30d)</td><td>0</td><td></td></tr><tr><td>Installed Programs Audit</td><td>67 installed</td><td></td></tr></table>
+  </div>
+
+  <div id="tier3" class="tab-content">
+    <h3 style="color:var(--orange);margin-bottom:12px">Advanced Check — Forensic Modules</h3>
+    <p style="color:#8b949e;margin-bottom:16px">8 forensic & AI modules.</p>
+    <table><tr><th>Module</th><th>Result</th></tr><tr><td>✓ Statistical Anomaly</td><td style='color:#3fb950'>2 anomalies</td></tr><tr><td>✓ MITRE ATT&CK</td><td style='color:#3fb950'>2 techniques</td></tr><tr><td>✓ Memory Forensics</td><td style='color:#3fb950'>0 findings</td></tr><tr><td>✓ Sigma Engine</td><td style='color:#3fb950'>8 rules</td></tr><tr><td>✓ PE Analyzer</td><td style='color:#3fb950'>risk=0.00</td></tr><tr><td>✓ Threat Intelligence</td><td style='color:#3fb950'>VirusTotal=✗, AbuseIPDB=✗</td></tr><tr><td>✓ DeepSeek API</td><td style='color:#3fb950'>Connected (deepseek-v4-pro)</td></tr></table>
+  </div>
+
+  <div id="summary" class="tab-content">
+    <h3 style="color:var(--orange);margin-bottom:12px">Executive Summary</h3>
+    <table style="margin-bottom:24px">
+      <tr><td style="font-weight:600">Host</td><td>DESKTOP-IP2CNSI</td></tr>
+      <tr><td style="font-weight:600">OS</td><td>Windows-11-10.0.26200-SP0</td></tr>
+      <tr><td style="font-weight:600">RAM</td><td>87.8 GB (35.3% used)</td></tr>
+      <tr><td style="font-weight:600">Processes</td><td>372</td></tr>
+      <tr><td style="font-weight:600">Defender</td><td>Real-time: {AMServiceEnabled: false, AntivirusEnabled: false, RealTimeProtectionEnabled: false, AntispywareEnabled: false}</td></tr>
+      <tr><td style="font-weight:600">Firewall</td><td>{Name: Domain, Enabled: 1, DefaultInboundAction: 0, DefaultOutboundAction: 0}, {Name: Private, Enabled: 1, DefaultInboundAction: 0, DefaultOutboundAction: 0}, {Name: Public, Enabled: 1, DefaultInbound</td></tr>
+      <tr><td style="font-weight:600">Total Flags</td><td style="color:#f85149;font-weight:600">68</td></tr>
+      <tr><td style="font-weight:600">Risk Level</td><td style="color:#f85149;font-weight:600">HIGH</td></tr>
+      <tr><td style="font-weight:600">Total Time</td><td>11.5s</td></tr>
+    </table>
+  </div>
+</div>
+
+<footer>ActiveCyberDefense v3.0 — 2026-07-29 08:24:09 — Report auto-refreshes on reload</footer>
+
+<script>
+function switchTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

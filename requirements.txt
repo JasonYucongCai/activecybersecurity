@@ -1,0 +1,85 @@
+# ═══════════════════════════════════════════════════════════════
+# ActiveCyberDefense — Python Dependencies
+# ═══════════════════════════════════════════════════════════════
+# Install:  pip install -r requirements.txt
+# Generated: 2026-07-28
+# Target:    Python 3.11+
+# Platform:  Windows (primary), cross-platform compatible
+# ═══════════════════════════════════════════════════════════════
+
+# ─── Core Data & Analysis ────────────────────────────────────
+# License: BSD-3-Clause  |  https://github.com/numpy/numpy/blob/main/LICENSE.txt
+numpy>=1.24,<2.0
+
+# License: BSD-3-Clause  |  https://github.com/pandas-dev/pandas/blob/main/LICENSE
+pandas>=2.0
+
+# License: BSD-3-Clause  |  https://github.com/giampaolo/psutil/blob/master/LICENSE
+# Cross-platform process & system monitoring
+psutil>=5.9
+
+# ─── Visualization ───────────────────────────────────────────
+# License: PSF-based (Matplotlib License)  |  https://matplotlib.org/stable/users/project/license.html
+matplotlib>=3.7
+
+# License: BSD-3-Clause  |  https://github.com/mwaskom/seaborn/blob/master/LICENSE.md
+# Statistical data visualization (optional, graceful fallback)
+seaborn>=0.12
+
+# ─── Jupyter Environment ─────────────────────────────────────
+# License: BSD-3-Clause  |  https://github.com/jupyterlab/jupyterlab/blob/main/LICENSE
+jupyterlab>=4.0
+
+# License: BSD-3-Clause  |  https://github.com/ipython/ipykernel/blob/main/LICENSE
+ipykernel>=6.0
+
+# ─── HTTP & API ──────────────────────────────────────────────
+# License: Apache-2.0  |  https://github.com/psf/requests/blob/main/LICENSE
+# Used by: deepseek_agent.py, threat_intel.py (VT/AbuseIPDB/OTX APIs)
+requests>=2.31
+
+# ─── Configuration ───────────────────────────────────────────
+# License: BSD-3-Clause  |  https://github.com/theskumar/python-dotenv/blob/main/LICENSE
+# Loads .env file into os.environ (optional fallback exists)
+python-dotenv>=1.0
+
+# ─── Security Analysis ───────────────────────────────────────
+# License: Apache-2.0  |  https://github.com/VirusTotal/yara-python/blob/master/LICENSE
+# YARA pattern matching for malware signature detection (optional)
+yara-python>=4.3
+
+# License: Apache-2.0  |  https://github.com/gorakhargosh/watchdog/blob/master/LICENSE
+# Filesystem event monitoring (optional, used in Tier 1)
+watchdog>=3.0
+
+# License: MIT  |  https://github.com/erocarrera/pefile/blob/master/LICENSE
+# PE (Portable Executable) deep analysis — sections, imports, entropy
+pefile>=2023.2
+
+# License: MIT  |  https://github.com/yaml/pyyaml/blob/main/LICENSE
+# YAML parsing for Sigma rules & config files
+pyyaml>=6.0
+
+# ─── Progress Display ────────────────────────────────────────
+# License: MPL-2.0 / MIT dual  |  https://github.com/tqdm/tqdm/blob/master/LICENCE
+tqdm>=4.65
+
+# ─── Optional: Volatility 3 Memory Forensics ─────────────────
+# License: VSL 1.0 (Volatility Software License)  |  https://github.com/volatilityfoundation/volatility3/blob/develop/LICENSE.txt
+# Full memory dump analysis. Install separately — large dependency.
+# volatility3>=2.0
+
+# ─── Optional: MISP Threat Intelligence ──────────────────────
+# License: BSD-3-Clause  |  https://github.com/MISP/PyMISP/blob/main/LICENSE
+# MISP API client for threat intel (self-hosted/community)
+# pymisp>=2.4
+
+# ═══════════════════════════════════════════════════════════════
+# LICENSE SUMMARY (all dependencies are open-source permissive):
+#   BSD-3-Clause:  numpy, pandas, psutil, seaborn, jupyterlab,
+#                  ipykernel, python-dotenv, pymisp
+#   Apache-2.0:    requests, yara-python, watchdog
+#   MIT:           pefile, pyyaml, tqdm (MPL-2.0 dual)
+#   PSF-based:     matplotlib
+#   VSL 1.0:       volatility3 (optional)
+# ═══════════════════════════════════════════════════════════════
