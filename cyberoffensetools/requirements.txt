@@ -1,0 +1,44 @@
+# ═══════════════════════════════════════════════════════════════
+# ActiveCyberOffense — Python Dependencies
+# ═══════════════════════════════════════════════════════════════
+# Install:  pip install -r cyberoffensetools/requirements.txt
+# Policy:   PERMISSIVE LICENSES ONLY (MIT / BSD / ISC / Apache-2.0)
+#           No copyleft (GPL / LGPL / AGPL / MPL) dependencies.
+# Generated: 2026-08-01
+# ═══════════════════════════════════════════════════════════════
+
+# ─── DNS Tooling (sinkhole / resolution / PTR) ───────────────
+# License: ISC  |  https://github.com/rthalley/dnspython/blob/main/LICENSE
+dnspython>=2.6,<3.0
+
+# ─── IP Intelligence (whois / RDAP / ASN / abuse contact) ────
+# License: BSD-2-Clause  |  https://github.com/secynic/ipwhois/blob/master/LICENSE.txt
+ipwhois>=1.2.0
+
+# ─── Passive Internet Scan Intelligence (attacker device view) ──
+# License: MIT  |  https://github.com/achillean/shodan-python/blob/master/LICENSE
+shodan>=1.31.0
+
+# ─── GreyNoise (separate benign-internet-noise from malicious) ──
+# License: MIT  |  https://github.com/GreyNoise-Intelligence/pygreynoise/blob/main/LICENSE
+greynoise>=2.0.0
+
+# ─── HTTP / REST (AbuseIPDB, OTX, web lookups) ───────────────
+# License: Apache-2.0  |  https://github.com/psf/requests/blob/main/LICENSE
+requests>=2.31
+
+# ─── Network Protocol Toolkit (advanced SMB/LDAP/kerberos) ───
+# License: Apache-2.0 (modified)  |  https://github.com/fortra/impacket/blob/master/LICENSE
+impacket>=0.11.0
+
+# ─── YARA (malware pattern matching on attacker artifacts) ───
+# License: Apache-2.0  |  https://github.com/VirusTotal/yara-python/blob/master/LICENSE
+yara-python>=4.5.0
+
+# ─── SSL/TLS interception + HTTP replay (optional, heavy) ────
+# License: MIT  |  https://github.com/mitmproxy/mitmproxy/blob/main/LICENSE
+mitmproxy>=10.0
+
+# ─── System metrics (shared with defense tiers) ──────────────
+# License: BSD-3-Clause  |  https://github.com/giampaolo/psutil/blob/master/LICENSE
+psutil>=5.9

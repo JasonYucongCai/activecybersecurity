@@ -1,15 +1,18 @@
 """
-ActiveCyberDefense — Tier 2: Agentic Check
-============================================
-Extended 7-layer audit. Two modes:
+ActiveCyberDefense — Tier 2: Agentic Check Runner
+==================================================
+Extended 7-layer audit + LLM-powered review. This is the Tier-2 runner
+(the "agentic tier" of the IPP architecture). Two modes:
   run_once()          — single intensive check, returns full results
-  start_monitoring()   — background loop, updates monitor_status.json
+  start_monitoring()  — background loop, updates monitor_status in DB
+
+Uses the decentralized database (own process) and the standard_check
+package (own processes per tool).
 """
 
 from __future__ import annotations
 
 import json
-import subprocess
 import threading
 import time
 from datetime import datetime
@@ -17,14 +20,17 @@ from datetime import datetime
 import psutil
 import platform
 
-from tiers.database import (
-    PROJECT_ROOT, save_monitor_status, get_monitor_status, _STOP_EVENTS,
+from database import (
+    PROJECT_ROOT, save_monitor_status, get_monitor_status,
     upsert_finding, get_unreviewed, get_findings_by_tier,
 )
-from tiers.standard_check import run_once as run_standard_once
+from standard_check import run_once as run_standard_once
 
 TIER_ID = "agentic"
 TIER_NAME = "Agentic Check"
+
+# local stop events (in-process monitor loop)
+_STOP_EVENTS: dict = {}
 
 
 def run_once() -> dict:
@@ -57,36 +63,43 @@ def run_once() -> dict:
             l6["processes"].append({"name": pname, "found": False})
     base["layers"].append(l6)
 
-    # ── Layer 7: Security Events ──
-    l7 = {"name": "Security Events", "failed_logins_24h": 0, "new_users_30d": 0}
+    # ── Layer 7: Security Events (via defense PowerShell) ──
+    l7 = {"name": "Security Events", "failed_logins_24h": 0, "new_users_30d": 0,
+          "failed_login_samples": [], "new_user_samples": []}
     if platform.system().lower() == "windows":
+        from agentic_check.powershell import run_powershell
         try:
-            r = subprocess.run(["powershell", "-NoProfile", "-Command",
-                "Get-WinEvent -FilterHashtable @{LogName='Security';Id=4625;StartTime=(Get-Date).AddDays(-1)} -MaxEvents 50 -EA SilentlyContinue|Measure-Object|Select -Expand Count"],
-                capture_output=True, text=True, timeout=30)
-            if r.returncode == 0:
-                l7["failed_logins_24h"] = int(r.stdout.strip() or 0)
+            r = run_powershell(
+                "Get-WinEvent -FilterHashtable @{LogName='Security';Id=4625;"
+                "StartTime=(Get-Date).AddDays(-1)} -MaxEvents 100 -EA SilentlyContinue"
+                "|Measure-Object|Select -Expand Count", timeout=30)
+            if r.get("ok") and r.get("stdout"):
+                l7["failed_logins_24h"] = int(r["stdout"].strip() or 0)
         except Exception:
             pass
         try:
-            r = subprocess.run(["powershell", "-NoProfile", "-Command",
-                "Get-WinEvent -FilterHashtable @{LogName='Security';Id=4720;StartTime=(Get-Date).AddDays(-30)} -MaxEvents 50 -EA SilentlyContinue|Measure-Object|Select -Expand Count"],
-                capture_output=True, text=True, timeout=30)
-            if r.returncode == 0:
-                l7["new_users_30d"] = int(r.stdout.strip() or 0)
+            r = run_powershell(
+                "Get-WinEvent -FilterHashtable @{LogName='Security';Id=4720;"
+                "StartTime=(Get-Date).AddDays(-30)} -MaxEvents 100 -EA SilentlyContinue"
+                "|Measure-Object|Select -Expand Count", timeout=30)
+            if r.get("ok") and r.get("stdout"):
+                l7["new_users_30d"] = int(r["stdout"].strip() or 0)
         except Exception:
             pass
     base["layers"].append(l7)
 
-    # ── Layer 8: Installed Programs ──
+    # ── Layer 8: Installed Programs (via defense PowerShell) ──
     l8 = {"name": "Installed Programs Audit", "count": 0, "categories": {}}
     if platform.system().lower() == "windows":
+        from agentic_check.powershell import run_powershell
         try:
-            r = subprocess.run(["powershell", "-NoProfile", "-Command",
-                'Get-ItemProperty "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*","HKLM:\\Software\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*"|Where-Object{$_.DisplayName}|Select DisplayName,Publisher|Sort DisplayName|ConvertTo-Json -Compress'],
-                capture_output=True, text=True, timeout=60)
-            if r.returncode == 0:
-                programs = json.loads(r.stdout)
+            r = run_powershell(
+                'Get-ItemProperty "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*",'
+                '"HKLM:\\Software\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*"'
+                "|Where-Object{$_.DisplayName}|Select DisplayName,Publisher"
+                "|Sort DisplayName|ConvertTo-Json -Compress", timeout=60)
+            if r.get("ok") and r.get("stdout"):
+                programs = json.loads(r["stdout"])
                 if isinstance(programs, dict):
                     programs = [programs]
                 l8["count"] = len(programs)
@@ -111,6 +124,23 @@ def run_once() -> dict:
             pass
     base["layers"].append(l8)
 
+    # ── Layer 9: PowerShell Deep Recon (defense snippets) ──
+    l9 = {"name": "PowerShell Deep Recon", "snippets": {}}
+    if platform.system().lower() == "windows":
+        from agentic_check.powershell import run_recon
+        for kind in ("suspicious_ps", "defender", "scheduled_tasks",
+                     "persistence", "critical_dlls", "dns_cache"):
+            try:
+                r = run_recon(kind)
+                l9["snippets"][kind] = {
+                    "ok": r.get("ok", False),
+                    "error": r.get("stderr", "")[:200] if not r.get("ok") else "",
+                    "output": (r.get("stdout") or "")[:800],
+                }
+            except Exception as e:
+                l9["snippets"][kind] = {"ok": False, "error": str(e)[:200]}
+    base["layers"].append(l9)
+
     base["elapsed"] = round(time.time() - t0, 2)
 
     # ── LLM-Powered Review of Level-1 findings ──
@@ -125,36 +155,35 @@ def run_once() -> dict:
 
 def _llm_review_findings():
     """Use the DeepSeek LLM to review Level-1 findings.
-    
+
     The LLM reads each suspicious finding (process name, path, command line,
     network destination) and determines whether it's a legitimate false positive
     or a genuinely suspicious finding worth escalating.
-    
+
     Uses the agentic_check LLMs infrastructure (codex_agent + LLMs/api).
     """
     import sys
-    from pathlib import Path
-    
+
     # Ensure agentic_check is on path for its config/codex imports
     agentic_root = str(PROJECT_ROOT / "agentic_check")
     if agentic_root not in sys.path:
         sys.path.insert(0, agentic_root)
-    
+
     try:
         from LLMs.api import DeepSeekProvider
         provider = DeepSeekProvider()
     except Exception:
         raise  # Trigger fallback
-    
+
     findings = get_unreviewed(flag_level=1)
     if not findings:
         return
-    
+
     # Batch findings for efficiency (5 per LLM call)
     batch_size = 5
     for i in range(0, len(findings), batch_size):
         batch = findings[i:i + batch_size]
-        
+
         # Build review prompt
         items = []
         for f in batch:
@@ -167,7 +196,7 @@ def _llm_review_findings():
                 "remote": detail.get("remote", ""),
                 "flags": f.get("tier_results", {}).get("standard", {}).get("flags", []),
             })
-        
+
         prompt = f"""You are a cybersecurity triage analyst reviewing flagged findings from a Windows endpoint scan.
 
 For each finding below, determine if it is a:
@@ -185,7 +214,7 @@ Respond with ONLY a JSON array. Each element:
 
 Findings to review:
 {json.dumps(items, indent=2, default=str)}"""
-        
+
         try:
             result = provider.create_completion(
                 messages=[{"role": "user", "content": prompt}],
@@ -199,7 +228,7 @@ Findings to review:
             reviews = json.loads(json_match.group(0)) if json_match else []
         except Exception:
             reviews = []
-        
+
         # Apply reviews
         for review in reviews:
             idx = review.get("index", 0)
@@ -212,7 +241,7 @@ Findings to review:
                     severity=review.get("severity", "medium"),
                     detail={"llm_reviewed": True, "reason": review.get("reason", "")},
                 )
-        
+
         # Mark unreviewed items in batch
         reviewed_indices = {r.get("index") for r in reviews}
         for idx, f in enumerate(batch):
@@ -223,7 +252,7 @@ Findings to review:
                     severity=f.get("severity", "medium"),
                     detail={"llm_reviewed": True, "reason": "LLM returned no specific verdict — confirmed for escalation"},
                 )
-    
+
     # Mark any remaining unreviewed findings
     remaining = get_unreviewed(flag_level=1)
     for f in remaining:
@@ -237,7 +266,7 @@ Findings to review:
 
 def _hardcoded_review_findings():
     """Fallback: hardcoded false-positive pattern matching.
-    
+
     Used when the LLM provider is unavailable (no API key, network error).
     """
     false_positive_patterns = [
@@ -280,7 +309,7 @@ def start_monitoring(interval_seconds: int = 60) -> threading.Thread:
     """Start continuous background monitoring for Tier 2."""
     _STOP_EVENTS[TIER_ID] = threading.Event()
     stop_flag = _STOP_EVENTS[TIER_ID]
-    
+
     def _loop():
         save_monitor_status(TIER_ID, "continuous", None)
         cycle = 0
@@ -300,7 +329,7 @@ def start_monitoring(interval_seconds: int = 60) -> threading.Thread:
                 pass
             stop_flag.wait(interval_seconds)
 
-    t = threading.Thread(target=_loop, daemon=True, name=f"acd-agentic-monitor")
+    t = threading.Thread(target=_loop, daemon=True, name="acd-agentic-monitor")
     t.start()
     save_monitor_status(TIER_ID, "continuous", {"status": "started"})
     return t
@@ -318,4 +347,3 @@ if __name__ == "__main__":
     r = run_once()
     print(f"Elapsed: {r['elapsed']}s")
     print(f"Flags:   {r.get('total_flags', '?')}")
-    print(f"Layers:  {len(r['layers'])}")

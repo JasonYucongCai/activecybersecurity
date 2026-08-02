@@ -1,5 +1,6 @@
 # Codex tools — 19-tool suite for the Codex agent
-from tools.codex.tools import (
+# (flat imports — this package lives at agentic_check/codex_tool/)
+from codex_tool.tools import (
     TOOLS, TOOL_MAP, execute_tool,
     tool_shell_command, tool_read_file, tool_write_file,
     tool_list_directory, tool_search_files, tool_grep_search,

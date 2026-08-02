@@ -4,7 +4,7 @@ Matching Rust codex-rs/core/src/tools/handlers/ semantics.
 Each tool: validation, multi-step workflows, structured output, error handling.
 """
 
-import os, re, subprocess, json, time, threading, uuid, base64, difflib, tempfile, shutil, struct, logging
+import os, re, subprocess, json, sys, time, threading, uuid, base64, difflib, tempfile, shutil, struct, logging
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from typing import Optional
@@ -18,6 +18,12 @@ logger = logging.getLogger("codex.tools")
 # ══════════════════════════════════════════════════════════════════════════════
 
 _WORKSPACE: Optional[Path] = None
+
+# Portal streaming jobs run in a background thread with NO human to approve
+# dangerous tools. In portal mode we deny file-modification and shell tools
+# so the agent can review/query but can never mutate project source files.
+PORTAL_MODE = False
+PORTAL_DENIED_TOOLS = {"write_file", "apply_patch", "shell_command"}
 
 def workspace() -> Path:
     global _WORKSPACE
@@ -47,16 +53,16 @@ TOOLS = [
     {"type":"function","function":{"name":"shell_command","description":"Execute a shell command. Returns exit code, duration, stdout, stderr. 30s timeout. Blocks destructive commands. Max 8000 char output.","parameters":{"type":"object","properties":{"command":{"type":"string","description":"Shell command"},"cwd":{"type":"string","description":"Working directory, default: workspace root"},"env":{"type":"object","description":"Extra env vars"}},"required":["command"]}}},
     # read_file
     {"type":"function","function":{"name":"read_file","description":"Read a file with encoding detection, line numbers for partial reads, metadata header. 8000 char limit.","parameters":{"type":"object","properties":{"path":{"type":"string"},"start_line":{"type":"integer","description":"1-based start line"},"end_line":{"type":"integer","description":"1-based end line, inclusive"}},"required":["path"]}}},
-    # write_file
-    {"type":"function","function":{"name":"write_file","description":"Write a file. Creates .bak backup. Returns unified diff. Auto-creates parent directories.","parameters":{"type":"object","properties":{"path":{"type":"string"},"content":{"type":"string"}},"required":["path","content"]}}},
+    # write_file — DISABLED (2026-08-02): agentic check is read-only for now
+    # {"type":"function","function":{"name":"write_file","description":"Write a file. Creates .bak backup. Returns unified diff. Auto-creates parent directories.","parameters":{"type":"object","properties":{"path":{"type":"string"},"content":{"type":"string"}},"required":["path","content"]}}},
     # list_directory
     {"type":"function","function":{"name":"list_directory","description":"List directory with sizes, timestamps, type icons. Dirs first, then files.","parameters":{"type":"object","properties":{"path":{"type":"string","description":"Default: workspace root"},"show_hidden":{"type":"boolean","description":"Show dotfiles, default: false"}},"required":[]}}},
     # search_files
     {"type":"function","function":{"name":"search_files","description":"Find files by glob. Up to 100 results, newest first, with sizes.","parameters":{"type":"object","properties":{"pattern":{"type":"string","description":"Glob: **/*.py"}},"required":["pattern"]}}},
     # grep_search
     {"type":"function","function":{"name":"grep_search","description":"Regex search with file:line:col refs, per-file match counts, optional context lines. Case-insensitive.","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Regex, case-insensitive"},"include_pattern":{"type":"string","description":"File filter glob"},"context_lines":{"type":"integer","description":"Lines of context around matches"},"max_matches":{"type":"integer","description":"Max matches, default: 30"}},"required":["query"]}}},
-    # apply_patch
-    {"type":"function","function":{"name":"apply_patch","description":"Apply a unified diff: (1) read target, (2) backup, (3) parse hunks, (4) apply via difflib or shell fallback, (5) validate.","parameters":{"type":"object","properties":{"target_file":{"type":"string"},"patch_content":{"type":"string","description":"Unified diff"},"description":{"type":"string"}},"required":["target_file","patch_content"]}}},
+    # apply_patch — DISABLED (2026-08-02): read-only agentic check
+    # {"type":"function","function":{"name":"apply_patch","description":"Apply a unified diff: (1) read target, (2) backup, (3) parse hunks, (4) apply via difflib or shell fallback, (5) validate.","parameters":{"type":"object","properties":{"target_file":{"type":"string"},"patch_content":{"type":"string","description":"Unified diff"},"description":{"type":"string"}},"required":["target_file","patch_content"]}}},
     # view_image
     {"type":"function","function":{"name":"view_image","description":"Read image, detect dimensions (PNG/JPEG), encode as base64 data URL. Returns metadata.","parameters":{"type":"object","properties":{"path":{"type":"string"}},"required":["path"]}}},
     # current_time
@@ -81,6 +87,19 @@ TOOLS = [
     {"type":"function","function":{"name":"memory_write","description":"Write to persistent JSON memory. Optional TTL, tags, auto-timestamps.","parameters":{"type":"object","properties":{"key":{"type":"string"},"value":{"type":"string"},"ttl_seconds":{"type":"integer","description":"0=permanent"},"tags":{"type":"array","items":{"type":"string"}}},"required":["key","value"]}}},
     # web_search — local HTTP fetch (replaces OpenAI's hosted search API)
     {"type":"function","function":{"name":"web_search","description":"Search the web via DuckDuckGo or fetch a URL. Returns page title, content, and URLs. Use for looking up documentation, APIs, or current information that isn't in your training data.","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Search query OR full URL to fetch"},"max_results":{"type":"integer","description":"Max results, default: 3"},"search_mode":{"type":"string","description":"'auto' (default): detect URL vs search. 'url': force URL fetch. 'search': force web search."}},"required":["query"]}}},
+    # ── Tier / dataset tools (2026-08-02) ────────────────────────────────
+    # review_top_threats
+    {"type":"function","function":{"name":"review_top_threats","description":"Review the top threats currently in the findings dataset: pull the most severe flagged items (network connections, processes, persistence) with their details, optionally run an LLM triage review of each, and return a structured threat report. Read-only.","parameters":{"type":"object","properties":{"limit":{"type":"integer","description":"Number of top findings to review, default 10"},"llm_review":{"type":"boolean","description":"If true, run DeepSeek LLM triage review of the findings (can take longer). Default false = structured summary from the database."}},"required":[]}}},
+    # standard_tool
+    {"type":"function","function":{"name":"standard_tool","description":"Run one standard-check tool script in its own process (read-only): system_baseline | process_review | network_review | security_posture | persistence_audit. Returns the JSON report.","parameters":{"type":"object","properties":{"tool":{"type":"string","enum":["system_baseline","process_review","network_review","security_posture","persistence_audit"]}},"required":["tool"]}}},
+    # advanced_tool
+    {"type":"function","function":{"name":"advanced_tool","description":"Run one advanced-check tool script in its own process (forensics, read-only): statistical_anomaly | mitre_mapper | memory_forensics | sigma_engine | pe_analyzer | threat_intel | deepseek_agent | etw_consumer | deep_analyze. Returns the JSON report.","parameters":{"type":"object","properties":{"tool":{"type":"string","enum":["statistical_anomaly","mitre_mapper","memory_forensics","sigma_engine","pe_analyzer","threat_intel","deepseek_agent","etw_consumer","deep_analyze"]},"arg":{"type":"string","description":"Optional argument (e.g. exe path for pe_analyzer, IP for threat_intel)"}},"required":["tool"]}}},
+    # db_query
+    {"type":"function","function":{"name":"db_query","description":"Query the findings dataset (decentralized SQLite service): op=findings (filter by tier/flag_level/status/category), stats, full, system, monitor. Read-only.","parameters":{"type":"object","properties":{"op":{"type":"string","enum":["findings","stats","full","system","monitor"]},"tier":{"type":"string"},"flag_level":{"type":"integer"},"status":{"type":"string"},"category":{"type":"string"},"limit":{"type":"integer"}},"required":["op"]}}},
+    # ps_recon — defense PowerShell recon snippets (read-only, safe)
+    {"type":"function","function":{"name":"ps_recon","description":"Run a built-in READ-ONLY PowerShell recon snippet on this host: processes | network | listeners | firewall | services | dns_cache | hosts | suspicious_ps | defender | failed_logins | new_users | installed_programs | persistence | critical_dlls | scheduled_tasks. Returns the command output.","parameters":{"type":"object","properties":{"kind":{"type":"string","enum":["processes","network","listeners","firewall","services","dns_cache","hosts","suspicious_ps","defender","failed_logins","new_users","installed_programs","persistence","critical_dlls","scheduled_tasks"]}},"required":["kind"]}}},
+    # ps_history — PowerShell audit log
+    {"type":"function","function":{"name":"ps_history","description":"Recent PowerShell execution audit-log entries (newest first).","parameters":{"type":"object","properties":{"limit":{"type":"integer","description":"Default 30"}},"required":[]}}},
 ]
 
 
@@ -588,17 +607,182 @@ def tool_web_search(query: str, max_results: int = 3, search_mode: str = "auto")
 
 
 # ══════════════════════════════════════════════════════════════════════════════
+# Tier / Dataset Tools — read-only operations on the shared findings dataset
+# and the decentralized check packages (2026-08-02)
+# ══════════════════════════════════════════════════════════════════════════════
+
+def _run_standalone(path: Path, args: list = None, timeout: int = 600) -> dict:
+    """Run a standalone tool script as its own process; parse JSON output."""
+    try:
+        proc = subprocess.run(
+            [sys.executable, str(path)] + (args or []),
+            capture_output=True, text=True, timeout=timeout,
+            encoding="utf-8", errors="replace",
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        out = proc.stdout.strip()
+        if proc.returncode == 0 and out:
+            try:
+                return json.loads(out)
+            except Exception:
+                return {"ok": True, "output": out[:4000]}
+        return {"ok": False, "error": proc.stderr.strip()[:400] or "empty output"}
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": f"timeout>{timeout}s"}
+    except Exception as e:
+        return {"ok": False, "error": str(e)}
+
+
+def tool_review_top_threats(limit: int = 10, llm_review: bool = False) -> str:
+    """Review the top threats in the findings dataset."""
+    try:
+        from database import get_findings, get_stats
+        stats = get_stats() or {}
+        findings = get_findings() or []
+        # Rank: flag_level desc, then severity
+        sev_rank = {"high": 3, "medium": 2, "low": 1}
+        def rank(f):
+            tl = f.get("tier_results", {})
+            lvl = max([int(k[5:]) for k in tl if k.startswith("level_")] or [1])
+            return (lvl, sev_rank.get(f.get("severity", "low"), 0))
+        top = sorted(findings, key=rank, reverse=True)[: int(limit)]
+        lines = [f"Top {len(top)} threats (total {len(findings)} findings):",
+                 f"{'-'*60}"]
+        for i, f in enumerate(top, 1):
+            detail = f.get("tier_results", {}).get("standard", {}).get("detail", {})
+            name = detail.get("name", detail.get("remote", f.get("key", "?")))
+            lines.append(
+                f"{i}. [{f.get('severity','?')}] {f.get('category','?')}: {str(name)[:80]}"
+                f"\n   status={f.get('status','?')} level={f.get('flag_level','?')}"
+                f"\n   flags={json.dumps(f.get('tier_results',{}).get('standard',{}).get('flags',[]), ensure_ascii=True)[:200]}"
+            )
+        report = "\n".join(lines)
+        if llm_review:
+            try:
+                import sys as _sys
+                ac = str(Config._PROJECT_ROOT)
+                if ac not in _sys.path:
+                    _sys.path.insert(0, ac)
+                from LLMs.api import DeepSeekProvider
+                provider = DeepSeekProvider()
+                prompt = ("You are a cybersecurity triage analyst. Review these top threats "
+                          "and for each give: verdict (confirmed/false_positive), severity, "
+                          "one-line reason, and recommended action. Be thorough.\n\n" + report)
+                result = provider.create_completion(
+                    messages=[{"role": "user", "content": prompt}],
+                    temperature=0.2, max_tokens=2048)
+                text = result.choices[0].message.content if hasattr(result, "choices") else ""
+                return report + "\n\n=== LLM TRIAGE REVIEW ===\n" + text
+            except Exception as e:
+                return report + f"\n\n[LLM review unavailable: {e}]"
+        return report
+    except Exception as e:
+        return f"[ERROR] review_top_threats: {e}"
+
+
+def tool_standard_tool(tool: str) -> str:
+    """Run one standard-check tool script in its own process."""
+    try:
+        valid = {"system_baseline", "process_review", "network_review",
+                 "security_posture", "persistence_audit"}
+        if tool not in valid:
+            return f"[ERROR] Unknown standard tool: {tool}. Valid: {sorted(valid)}"
+        root = Config.WORKSPACE_ROOT
+        path = root / "standard_check" / "tools" / f"{tool}.py"
+        if not path.exists():
+            return f"[ERROR] Tool script not found: {path}"
+        r = _run_standalone(path, timeout=180)
+        return json.dumps(r, ensure_ascii=True, default=str)
+    except Exception as e:
+        return f"[ERROR] standard_tool: {e}"
+
+
+def tool_advanced_tool(tool: str, arg: str = "") -> str:
+    """Run one advanced-check tool script in its own process."""
+    try:
+        valid = {"statistical_anomaly", "mitre_mapper", "memory_forensics",
+                 "sigma_engine", "pe_analyzer", "threat_intel",
+                 "deepseek_agent", "etw_consumer", "deep_analyze"}
+        if tool not in valid:
+            return f"[ERROR] Unknown advanced tool: {tool}. Valid: {sorted(valid)}"
+        root = Config.WORKSPACE_ROOT
+        path = root / "advanced_check" / "tools" / f"{tool}.py"
+        if not path.exists():
+            return f"[ERROR] Tool script not found: {path}"
+        r = _run_standalone(path, [arg] if arg else [], timeout=900)
+        return json.dumps(r, ensure_ascii=True, default=str)
+    except Exception as e:
+        return f"[ERROR] advanced_tool: {e}"
+
+
+def tool_db_query(op: str = "findings", tier: str = "", flag_level: int = None,
+                  status: str = "", category: str = "", limit: int = 50) -> str:
+    """Query the findings dataset (decentralized SQLite service)."""
+    try:
+        from database import (
+            get_findings, get_stats, get_full_state, get_system_state,
+            get_monitor_status,
+        )
+        if op == "findings":
+            data = get_findings(tier=tier or None,
+                                flag_level=flag_level,
+                                status=status or None,
+                                category=category or None)
+            data = data[: int(limit)]
+        elif op == "stats":
+            data = get_stats()
+        elif op == "full":
+            data = get_full_state()
+        elif op == "system":
+            data = get_system_state()
+        elif op == "monitor":
+            data = get_monitor_status()
+        else:
+            return f"[ERROR] Unknown op: {op}. Valid: findings|stats|full|system|monitor"
+        return json.dumps(data, ensure_ascii=True, default=str)[:8000]
+    except Exception as e:
+        return f"[ERROR] db_query: {e}"
+
+
+def tool_ps_recon(kind: str) -> str:
+    """Run a built-in READ-ONLY PowerShell recon snippet on this host."""
+    try:
+        from agentic_check.powershell import run_recon
+        r = run_recon(kind)
+        out = (r.get("stdout") or "").strip()
+        err = (r.get("stderr") or "").strip()
+        if r.get("ok"):
+            return json.dumps({"ok": True, "kind": kind, "output": out[:8000]},
+                              ensure_ascii=True)
+        return json.dumps({"ok": False, "kind": kind, "error": err[:500]},
+                          ensure_ascii=True)
+    except Exception as e:
+        return f"[ERROR] ps_recon: {e}"
+
+
+def tool_ps_history(limit: int = 30) -> str:
+    """Recent PowerShell audit-log entries."""
+    try:
+        from agentic_check.powershell import ps_history
+        entries = ps_history(limit)
+        return json.dumps({"ok": True, "entries": entries}, ensure_ascii=True,
+                          default=str)[:8000]
+    except Exception as e:
+        return f"[ERROR] ps_history: {e}"
+
+
+# ══════════════════════════════════════════════════════════════════════════════
 # Tool Dispatch — the central dispatcher
 # ══════════════════════════════════════════════════════════════════════════════
 
 TOOL_MAP = {
     "shell_command":        tool_shell_command,
     "read_file":            tool_read_file,
-    "write_file":           tool_write_file,
+    # "write_file":           tool_write_file,  # DISABLED — read-only agentic check
     "list_directory":       tool_list_directory,
     "search_files":         tool_search_files,
     "grep_search":          tool_grep_search,
-    "apply_patch":          tool_apply_patch,
+    # "apply_patch":          tool_apply_patch,  # DISABLED — read-only agentic check
     "view_image":           tool_view_image,
     "current_time":         tool_current_time,
     "plan":                 tool_plan,
@@ -611,6 +795,14 @@ TOOL_MAP = {
     "memory_read":          tool_memory_read,
     "memory_write":         tool_memory_write,
     "web_search":           tool_web_search,
+    # ── Tier / dataset tools (read-only) ──
+    "review_top_threats":   tool_review_top_threats,
+    "standard_tool":        tool_standard_tool,
+    "advanced_tool":        tool_advanced_tool,
+    "db_query":             tool_db_query,
+    # ── PowerShell defense recon (read-only) ──
+    "ps_recon":             tool_ps_recon,
+    "ps_history":           tool_ps_history,
 }
 
 
@@ -628,6 +820,12 @@ def execute_tool(name: str, args: dict) -> str:
     fn = TOOL_MAP.get(name)
     if fn is None:
         return f"[ERROR] Unknown tool: '{name}'. Available: {', '.join(TOOL_MAP.keys())}"
+
+    if PORTAL_MODE and name in PORTAL_DENIED_TOOLS:
+        return (f"[DENIED] '{name}' is disabled in portal mode — the dashboard agent "
+                f"is read-only. Use read-only tools (read_file / grep_search / "
+                f"list_directory / db_query / standard_tool / advanced_tool) or "
+                f"ask the user to run the change via the UI buttons.")
 
     try:
         result = fn(**args)

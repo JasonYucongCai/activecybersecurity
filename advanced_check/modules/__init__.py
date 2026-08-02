@@ -15,7 +15,7 @@ Modules:
 - sigma_engine:      Sigma rule generation and detection pack export
 """
 
-__version__ = "2.0.0"
+__version__ = "0.2.0"
 __author__ = "ActiveCyberDefense"
 __all__ = [
     "deepseek_agent",

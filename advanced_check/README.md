@@ -31,7 +31,8 @@ results = run_once()  # 7 modules + deep analysis of confirmed findings
 
 | Date | Version | Changes |
 |------|---------|---------|
-| 2026-07-28 | 1.0.0 | Initial 8-module framework |
-| 2026-07-29 | 2.0.0 | Deep-analyzes confirmed findings (PE + threat intel) |
-| 2026-07-29 | 2.1.0 | Extracted to tiers/advanced_check.py |
-| 2026-07-29 | 2.2.0 | Notebook converted to pure documentation |
+| 2026-07-28 | 0.1.0 | Initial 8-module framework |
+| 2026-07-29 | 0.1.1 | Deep-analyzes confirmed findings (PE + threat intel) |
+| 2026-07-29 | 0.1.2 | Extracted to tiers/advanced_check.py |
+| 2026-07-29 | 0.1.3 | Notebook converted to pure documentation |
+| 2026-08-02 | 0.2.0 | Decentralized: tools/ + run_once.py + monitor.py as own processes |

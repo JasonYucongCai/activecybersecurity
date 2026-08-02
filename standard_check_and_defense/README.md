@@ -36,7 +36,8 @@ results = run_once()  # 5 layers, writes to shared database at flag_level=1
 
 | Date | Version | Changes |
 |------|---------|---------|
-| 2026-07-01 | 1.0.0 | Initial release — 5-layer hygiene |
-| 2026-07-28 | 1.1.0 | Restructured as tool tier; cross-tier integration |
-| 2026-07-29 | 2.0.0 | Extracted to tiers/standard_check.py |
-| 2026-07-29 | 2.1.0 | Notebook converted to pure documentation |
+| 2026-07-01 | 0.1.0 | Initial release — 5-layer hygiene |
+| 2026-07-28 | 0.1.1 | Restructured as tool tier; cross-tier integration |
+| 2026-07-29 | 0.1.2 | Extracted to tiers/standard_check.py |
+| 2026-07-29 | 0.1.3 | Notebook converted to pure documentation |
+| 2026-08-02 | 0.2.0 | Decentralized: tools/ + run_once.py + monitor.py as own processes |

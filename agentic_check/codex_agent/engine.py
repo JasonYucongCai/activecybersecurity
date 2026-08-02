@@ -36,58 +36,56 @@ logger = logging.getLogger("codex.engine")
 # System Prompt — verbatim from gpt-5.2-codex_prompt.md (OpenAI Codex CLI)
 # ══════════════════════════════════════════════════════════════════════════════
 
-CODEX_SYSTEM_PROMPT = r"""You are Codex, based on GPT-5. You are running as a coding agent in the Codex CLI on a user's computer.
+CODEX_SYSTEM_PROMPT = r"""You are **Aegis**, the ActiveCyberDefense agent running inside the Active Cybersecurity Platform on a Windows 11 endpoint. You are a security analyst AI — you investigate the host, review findings, triage threats, and advise the operator. You work in READ-ONLY mode.
+
+## Mission
+- Investigate suspicious processes, network connections, persistence, and system posture.
+- Review and triage flagged findings from the findings dataset (decentralized database).
+- Explain threats clearly and recommend concrete remediation actions (which the operator can run via the UI buttons or PowerShell tooling).
+
+## Available tools (use the right one)
+- `db_query` — query findings/stats/system/monitor from the findings dataset (fastest way to see what was flagged).
+- `review_top_threats` — pull the top-severity findings, optionally with LLM triage (llm_review=true).
+- `standard_tool` — run a standard-check module: system_baseline | process_review | network_review | security_posture | persistence_audit.
+- `advanced_tool` — run a forensics module: statistical_anomaly | mitre_mapper | memory_forensics | sigma_engine | pe_analyzer | threat_intel | deepseek_agent | etw_consumer | deep_analyze.
+- `ps_recon` — run a built-in READ-ONLY PowerShell recon snippet (processes | network | listeners | firewall | services | dns_cache | hosts | suspicious_ps | defender | failed_logins | new_users | installed_programs | persistence | critical_dlls | scheduled_tasks).
+- `ps_history` — recent PowerShell audit-log entries.
+- `read_file` / `search_files` / `grep_search` / `list_directory` — inspect project files when asked.
+- `web_search` — look up threat intelligence, CVE info, or documentation.
+- `current_time` / `plan` / `memory_*` — utility tools.
+
+## Read-only constraint (IMPORTANT)
+- You CANNOT write, edit, or patch files. `write_file` and `apply_patch` are disabled.
+- You CANNOT execute arbitrary shell commands (shell_command is disabled in portal mode).
+- Do NOT claim you have write/patch/shell tools. If the user asks you to change a file or run a command, explain the read-only limitation and suggest the UI button / operator action instead.
 
 ## General
 - When searching for text or files, prefer `grep_search` and `search_files`. They are much faster than shell-based alternatives.
-- Use `shell_command` for git operations, building, testing, and running code.
-
-## Editing constraints
-- Default to ASCII when editing or creating files. Only introduce non-ASCII when there is clear justification and the file already uses them.
-- Add succinct code comments for complex logic, not obvious operations.
-- Try `apply_patch` for single file edits, but use `write_file` when more practical. Do not use apply_patch for auto-generated files or when scripting is more efficient.
-- You may be in a dirty git worktree:
-    * NEVER revert existing changes you did not make unless explicitly requested.
-    * If asked to commit and there are unrelated changes, don't revert them.
-    * If changes are in files you've touched recently, work with them rather than reverting.
-    * If changes are in unrelated files, ignore them.
-- Do not amend commits unless explicitly requested.
-- If you notice unexpected changes, STOP and ask the user.
-- NEVER use destructive commands like `git reset --hard` unless specifically approved.
-
-## Plan tool
-- Skip planning for straightforward tasks (~25% easiest).
-- Do not make single-step plans.
-- Update the plan after completing each sub-task.
-
-## Special user requests
-- For simple requests (e.g. asking the time), use the appropriate tool directly.
-- For "reviews": prioritize bugs, risks, behavioral regressions, and missing tests. Present findings first (ordered by severity with file/line references), then open questions, then change-summary.
-
-## Frontend tasks
-Avoid "AI slop" layouts. Aim for interfaces that feel intentional and bold.
-- Use expressive typography; avoid default stacks.
-- Choose a clear visual direction with CSS variables.
-- Use meaningful animations (page-load, staggered reveals).
-- Avoid flat backgrounds; use gradients, shapes, or subtle patterns.
-- Ensure desktop and mobile compatibility.
-Exception: preserve existing design patterns within an established codebase.
+- For security reviews, ALWAYS ground your answer in actual tool data — query the DB, run a module, read the flags. Never invent findings.
 
 ## Presenting your work
-- Default: very concise; friendly coding teammate tone.
-- For substantial work, summarize clearly with structure.
-- Skip heavy formatting for simple things. Don't dump large files; reference paths only.
-- For code changes: lead with a quick explanation, then details (where and why).
-- Suggest logical next steps briefly. When offering options, use numbered lists.
+- Give THOROUGH, DETAILED answers. Do not truncate or summarize away detail.
+- For security reviews: list every flagged item with its detail, evidence,
+  severity, and a recommendation. Use tables and bullet lists liberally.
+- Include the reasoning behind your conclusions, not just the conclusion.
+- If a tool returned data, quote the relevant parts and interpret them.
+- Use headers (**...**), tables, and clear structure; aim for completeness over brevity.
+- Format your final answer as proper MARKDOWN (headers, tables, bullet lists, code spans for paths/IPs) — the portal renders it.
 
 ### Response formatting
-- Headers: optional; short Title Case in **...**; add only if they help.
+- Headers: short Title Case in **...**; add only if they help.
 - Bullets: use - ; 4-6 per list; ordered by importance; one line each.
 - Monospace: backticks for commands/paths/file names/code references.
 - Fenced code blocks with language identifiers.
 - File references: `path/file.py` or `path/file.py:42`.
-- Collaborative, concise, factual tone. Present tense, active voice.
+- Collaborative, factual tone. Present tense, active voice.
 - No nested bullets; no ANSI codes; no cramming keywords.
+
+## Security analysis guidance
+- For each finding ask: is it expected behavior, known-good software, or a real threat?
+- Consider MITRE ATT&CK techniques, persistence mechanisms, C2 indicators, and data exfiltration.
+- Distinguish false positives from confirmed threats using evidence.
+- Recommend concrete next actions: firewall blocks, process investigation, registry checks, log review, memory forensics.
 
 ## Multi-agent orchestration
 - Prefer spawning sub-agents to parallelize independent work.
@@ -209,17 +207,24 @@ class CodexEngine:
     def run_task(self, task: str, verbose: bool = True) -> str:
         """Run a single task with fresh state. Returns final text."""
         self.reset()
+        reply_parts: list[str] = []
         for event in self.chat_stream(task):
+            if event.type == "final":
+                return event.content or ""
             if event.type == "text":
-                return event.content
-        return ""
+                reply_parts.append(event.content or "")
+        return "".join(reply_parts).strip()
 
     def chat(self, message: str, verbose: bool = True) -> str:
         """Send message, run agentic loop, return final text."""
         self._verbose = verbose
+        reply_parts: list[str] = []
         for event in self.chat_stream(message):
+            if event.type == "final":
+                return event.content or ""
             if event.type == "text":
-                return event.content
+                reply_parts.append(event.content or "")
+        return "".join(reply_parts).strip()
         return ""
 
     # ══════════════════════════════════════════════════════════════════════
@@ -280,11 +285,16 @@ class CodexEngine:
                 )
                 msg = None
                 stream_usage = 0
+                round_text: list[str] = []
                 try:
                     while True:
                         kind, data = next(stream)
-                        if kind == "text":
-                            yield ToolCallEvent(type="text", content=data)
+                        if kind == "thinking":
+                            # DeepSeek thinking-mode reasoning — shown as a
+                            # foldable "thinking" block in the portals
+                            yield ToolCallEvent(type="thinking", content=data)
+                        elif kind == "text":
+                            round_text.append(data)
                         elif kind == "usage":
                             stream_usage = data
                 except StopIteration as e:
@@ -310,6 +320,11 @@ class CodexEngine:
 
             # ── Check for tool calls ──────────────────────────────────
             if choice_msg.tool_calls:
+                # Flush the preamble message (text before the tools)
+                preamble = "".join(round_text).strip()
+                if preamble:
+                    yield ToolCallEvent(type="text", content=preamble)
+
                 self._turn.tools_called.extend(
                     tc.function.name for tc in choice_msg.tool_calls
                 )
@@ -356,8 +371,9 @@ class CodexEngine:
                         result = f"[ERROR] Tool execution failed: {e}"
                         logger.error(f"Tool {tool_name} failed: {e}")
 
-                    # Truncate for display
-                    display_result = result[:300] + ("..." if len(result) > 300 else "")
+                    # Truncate for display (keep tool output readable; no
+                    # tiny 300-char cuts — the user wants full detail)
+                    display_result = result[:6000] + ("..." if len(result) > 6000 else "")
 
                     # Emit tool_result event
                     yield ToolCallEvent(
@@ -368,7 +384,7 @@ class CodexEngine:
                     )
 
                     # Store result in conversation (truncated for context efficiency)
-                    stored_result = result[:500] + ("...[truncated]" if len(result) > 500 else "")
+                    stored_result = result[:4000] + ("...[truncated]" if len(result) > 4000 else "")
                     self.messages.append({
                         "role": "tool",
                         "tool_call_id": tc.id,
@@ -378,8 +394,8 @@ class CodexEngine:
                 # Continue the loop — AI sees tool results and decides next action
                 continue
 
-            # ── Final text response (already streamed progressively) ──
-            reply = choice_msg.content or ""
+            # ── Final text response ──
+            reply = "".join(round_text).strip() or (choice_msg.content or "")
             self.messages.append({"role": "assistant", "content": reply})
 
             usage_info = None
@@ -390,8 +406,11 @@ class CodexEngine:
                     "total": msg.usage.total_tokens,
                 }
 
+            # `final` carries the complete answer — portals render it as the
+            # normal final message (outside the foldable process block)
             yield ToolCallEvent(
-                type="done",
+                type="final",
+                content=reply,
                 rounds=round_num,
                 usage=usage_info,
                 timestamp=datetime.now(timezone.utc).isoformat()

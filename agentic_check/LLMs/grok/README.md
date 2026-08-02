@@ -30,5 +30,5 @@ response = provider.create_completion(messages=[...])
 
 | Date | Version | Changes |
 |------|---------|---------|
-| 2026-07-28 | 1.0.0 | Initial Grok provider |
-| 2026-07-29 | 1.1.0 | Connected to ActiveCyberDefense LLMs package |
+| 2026-07-28 | 0.1.0 | Initial Grok provider |
+| 2026-07-29 | 0.1.1 | Connected to ActiveCyberDefense LLMs package |

@@ -132,6 +132,7 @@ class DeepSeekProvider:
         response = self._client.chat.completions.create(**api_kwargs)
 
         collected_content: str = ""
+        collected_reasoning: str = ""
         collected_tool_calls: list[dict] = []
         usage_total: int = 0
 
@@ -139,6 +140,12 @@ class DeepSeekProvider:
             if chunk.choices and len(chunk.choices) > 0:
                 delta = chunk.choices[0].delta
                 if delta:
+                    # DeepSeek thinking models stream reasoning separately
+                    reasoning = getattr(delta, "reasoning_content", None) \
+                        or getattr(delta, "reasoning", None)
+                    if reasoning:
+                        collected_reasoning += reasoning
+                        yield ("thinking", reasoning)
                     if delta.content:
                         collected_content += delta.content
                         yield ("text", delta.content)
@@ -163,6 +170,7 @@ class DeepSeekProvider:
 
         result = _StreamResult(
             content=collected_content,
+            reasoning=collected_reasoning,
             tool_calls_data=collected_tool_calls,
             usage_total=usage_total,
         )
@@ -184,10 +192,16 @@ class _StreamResult:
     Provides .choices[0].message and .usage attributes that the engines expect.
     """
 
-    def __init__(self, content: str, tool_calls_data: list[dict], usage_total: int):
+    def __init__(self, content: str, tool_calls_data: list[dict], usage_total: int,
+                 reasoning: str = ""):
         self._content = content
+        self._reasoning = reasoning
         self._tool_calls_data = tool_calls_data
         self._usage_total = usage_total
+
+    @property
+    def reasoning(self) -> str:
+        return self._reasoning
 
     @property
     def usage(self):

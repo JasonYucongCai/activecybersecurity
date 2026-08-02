@@ -1,15 +1,16 @@
 # ═══════════════════════════════════════════════════════════════
-# ActiveCyberDefense — Python Dependencies
+# ActiveCyberDefense + ActiveCyberOffense — Python Dependencies
 # ═══════════════════════════════════════════════════════════════
 # Install:  pip install -r requirements.txt
-# Generated: 2026-07-28
+# Generated: 2026-07-28  (updated 2026-08-02: + offense toolkit deps)
 # Target:    Python 3.11+
 # Platform:  Windows (primary), cross-platform compatible
 # ═══════════════════════════════════════════════════════════════
 
 # ─── Core Data & Analysis ────────────────────────────────────
 # License: BSD-3-Clause  |  https://github.com/numpy/numpy/blob/main/LICENSE.txt
-numpy>=1.24,<2.0
+# NOTE: Python 3.13 needs numpy>=2.0 — the old <2.0 pin breaks installs.
+numpy>=2.0
 
 # License: BSD-3-Clause  |  https://github.com/pandas-dev/pandas/blob/main/LICENSE
 pandas>=2.0
@@ -38,6 +39,11 @@ ipykernel>=6.0
 # Used by: deepseek_agent.py, threat_intel.py (VT/AbuseIPDB/OTX APIs)
 requests>=2.31
 
+# ─── LLM API (DeepSeek V4 — defense + offense agents) ───────
+# License: Apache-2.0  |  https://github.com/openai/openai-python/blob/main/LICENSE
+# Used by: agentic_check (deepseek-v4-pro) and agentic_offense (deepseek-v4-flash)
+openai>=1.30
+
 # ─── Configuration ───────────────────────────────────────────
 # License: BSD-3-Clause  |  https://github.com/theskumar/python-dotenv/blob/main/LICENSE
 # Loads .env file into os.environ (optional fallback exists)
@@ -63,6 +69,43 @@ pyyaml>=6.0
 # ─── Progress Display ────────────────────────────────────────
 # License: MPL-2.0 / MIT dual  |  https://github.com/tqdm/tqdm/blob/master/LICENCE
 tqdm>=4.65
+
+# ═══════════════════════════════════════════════════════════════
+# ActiveCyberOffense — Counter-Strike Toolkit (cyberoffensetools)
+# Policy: PERMISSIVE LICENSES ONLY (MIT / BSD / ISC / Apache-2.0)
+#         No copyleft (GPL / LGPL / AGPL / MPL) dependencies.
+# ═══════════════════════════════════════════════════════════════
+
+# ─── DNS Tooling (sinkhole / resolution / PTR) ──────────────
+# License: ISC  |  https://github.com/rthalley/dnspython/blob/main/LICENSE
+# Used by: cyberoffensetools/tools/osint.py, sinkhole.py
+dnspython>=2.6,<3.0
+
+# ─── IP Intelligence (whois / RDAP / ASN / abuse contact) ────
+# License: BSD-2-Clause  |  https://github.com/secynic/ipwhois/blob/master/LICENSE.txt
+# Used by: cyberoffensetools/tools/osint.py, abuse_report.py
+ipwhois>=1.2.0
+
+# ─── Passive Internet Scan Intelligence (attacker device view) ──
+# License: MIT  |  https://github.com/achillean/shodan-python/blob/master/LICENSE
+# Used by: cyberoffensetools/tools/osint.py (optional; needs SHODAN_API_KEY)
+shodan>=1.31.0
+
+# ─── GreyNoise (separate benign-internet-noise from malicious) ──
+# License: MIT  |  https://github.com/GreyNoise-Intelligence/pygreynoise/blob/main/LICENSE
+# Used by: cyberoffensetools/tools/osint.py (optional; needs GREYNOISE_API_KEY)
+greynoise>=2.0.0
+
+# ─── Network Protocol Toolkit (advanced SMB/LDAP/kerberos) ───
+# License: Apache-2.0 (modified)  |  https://github.com/fortra/impacket/blob/master/LICENSE
+# Used by: agentic_offense PowerShell capability (advanced protocol ops)
+impacket>=0.11.0
+
+# ─── SSL/TLS interception + HTTP replay (optional, heavy) ────
+# License: MIT  |  https://github.com/mitmproxy/mitmproxy/blob/main/LICENSE
+# Used by: agentic_offense (optional; requires Python >=3.12)
+# NOTE: install separately on Python <3.12 — omit this line if pip fails.
+mitmproxy>=10.0
 
 # ─── Optional: Volatility 3 Memory Forensics ─────────────────
 # License: VSL 1.0 (Volatility Software License)  |  https://github.com/volatilityfoundation/volatility3/blob/develop/LICENSE.txt

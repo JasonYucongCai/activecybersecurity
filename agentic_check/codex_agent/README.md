@@ -25,6 +25,7 @@ engine.chat("Create a file")
 
 | Date | Version | Changes |
 |------|---------|---------|
-| 2026-07-28 | 1.0.0 | Initial codex agent engine |
-| 2026-07-29 | 2.0.0 | Connected to LLMs/deepseek provider via config.py bridge |
-| 2026-07-29 | 2.1.0 | Integrated into ActiveCyberDefense agentic tier |
+| 2026-07-28 | 0.1.0 | Initial codex agent engine |
+| 2026-07-29 | 0.1.1 | Connected to LLMs/deepseek provider via config.py bridge |
+| 2026-07-29 | 0.1.2 | Integrated into ActiveCyberDefense agentic tier |
+| 2026-08-02 | 0.2.0 | Aegis defense prompt; thinking events; final-event streaming |

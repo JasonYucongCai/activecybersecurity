@@ -31,6 +31,7 @@ response = provider.create_completion(messages=[...])
 
 | Date | Version | Changes |
 |------|---------|---------|
-| 2026-07-28 | 1.0.0 | Initial DeepSeek V4 provider |
-| 2026-07-29 | 1.1.0 | Connected to ActiveCyberDefense agentic tier |
-| 2026-07-29 | 1.2.0 | .env moved into LLMs/ folder |
+| 2026-07-28 | 0.1.0 | Initial DeepSeek V4 provider |
+| 2026-07-29 | 0.1.1 | Connected to ActiveCyberDefense agentic tier |
+| 2026-07-29 | 0.1.2 | .env moved into LLMs/ folder |
+| 2026-08-02 | 0.2.0 | Thinking-mode reasoning captured (`thinking` stream) |

@@ -26,5 +26,6 @@ All AI agent tools: definitions, implementations, and dispatch table.
 
 | Date | Version | Changes |
 |------|---------|---------|
-| 2026-07-28 | 1.0.0 | Initial 19-tool suite |
-| 2026-07-29 | 1.1.0 | Integrated into ActiveCyberDefense agentic tier |
+| 2026-07-28 | 0.1.0 | Initial 19-tool suite |
+| 2026-07-29 | 0.1.1 | Integrated into ActiveCyberDefense agentic tier |
+| 2026-08-02 | 0.2.0 | Read-only guard (write/apply_patch disabled); ps_recon + ps_history added; tier/db tools |

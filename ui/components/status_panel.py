@@ -202,7 +202,7 @@ class StatusPanel:
           <h3>🔑 API Keys</h3>
           <p>{api_badges}</p>
           <p style="color:#8b949e;font-size:10px;margin-top:12px">
-            ActiveCyberDefense UI v1.0 &nbsp;|&nbsp; {datetime.now().strftime('%Y-%m-%d %H:%M')}
+            ActiveCyberDefense UI v0.2 &nbsp;|&nbsp; {datetime.now().strftime('%Y-%m-%d %H:%M')}
           </p>
         </div>
         """

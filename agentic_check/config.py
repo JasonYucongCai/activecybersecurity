@@ -92,9 +92,17 @@ class Config:
         cls._load()
         return cls.DEEPSEEK_MODEL
 
+    # ── Engine-compat aliases (CodexEngine reads these) ──────
+    @classmethod
+    def _sync_aliases(cls) -> None:
+        """Mirror DEEPSEEK_* settings onto the engine-compat names."""
+        cls.TEMPERATURE = cls.DEEPSEEK_TEMPERATURE
+        cls.MAX_TOKENS = cls.DEEPSEEK_MAX_TOKENS
+
     @classmethod
     def is_configured(cls) -> bool:
         cls._load()
+        cls._sync_aliases()
         return bool(cls.DEEPSEEK_API_KEY)
 
     @classmethod
@@ -108,3 +116,4 @@ class Config:
 
 # ── Auto-load on import (once) ──────────────────────────────
 Config._load()
+Config._sync_aliases()
