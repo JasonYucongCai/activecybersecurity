@@ -15,3 +15,22 @@
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+
+# Rust build output at any level.
+target/
+
+# Runtime state stays local.
+runtime/
+
+# Python runtime.
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Environment / secrets.
+.env
+.env.*
+!.env.example
