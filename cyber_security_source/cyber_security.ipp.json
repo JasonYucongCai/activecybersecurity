@@ -1,0 +1,1472 @@
+{
+  "$schema": "https://ipp-spec.org/v0.3.0/schema.json",
+  "ipp_version": "0.3.0",
+  "node_id": "iws.cyber_security.local_defense",
+  "channels": [
+    {
+      "channel_id": "local_tree_audit",
+      "ipp_object": {
+        "input": {
+          "logical_type": "local_directory_audit_request",
+          "description": "A directory path explicitly selected by the operator and optional scan limits.",
+          "core_flow": {
+            "payload": {},
+            "metadata": {},
+            "control_status": {}
+          },
+          "accommodation": {
+            "routing": {},
+            "policies_qos": {}
+          },
+          "template": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["root"],
+              "properties": {
+                "root": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Verified local directory to read; UNC, device, and mapped remote roots are rejected."
+                },
+                "max_entries": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                },
+                "max_files": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 50000
+                },
+                "max_depth": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 64
+                },
+                "max_file_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 268435456
+                },
+                "max_total_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483648
+                },
+                "max_duration_ms": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 600000
+                }
+              }
+            }
+          }
+        },
+        "process": {
+          "description": "Read-only local file inventory, bounded SHA-256 hashing, and conservative path/extension review signals. No file or command execution and no network access."
+        },
+        "output": {
+          "logical_type": "local_defensive_audit_report",
+          "description": "A bounded inventory, low-confidence review signals, collection warnings, and a fresh SHA-256 report digest.",
+          "core_flow": {
+            "payload": {},
+            "metadata": {},
+            "control_status": {}
+          },
+          "accommodation": {
+            "routing": {},
+            "policies_qos": {}
+          },
+          "template": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema_version",
+                "tool",
+                "captured_at_unix_ms",
+                "scope",
+                "limits",
+                "inventory",
+                "artifacts",
+                "findings",
+                "digest_sha256"
+              ],
+              "properties": {
+                "schema_version": {
+                  "const": "1.0"
+                },
+                "tool": {
+                  "const": "iws-cyber-security"
+                },
+                "captured_at_unix_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "scope": {
+                  "const": "operator_selected_local_directory"
+                },
+                "limits": {
+                  "type": "object"
+                },
+                "inventory": {
+                  "type": "object"
+                },
+                "artifacts": {
+                  "type": "array"
+                },
+                "findings": {
+                  "type": "array"
+                },
+                "digest_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "activation": {
+          "mode": "input"
+        }
+      },
+      "ipp_executor": {
+        "integrity": {
+          "checksum_algorithm": "sha256",
+          "signature_required": false,
+          "verification_endpoint": null,
+          "payload_validation_schema": null
+        },
+        "policy": {
+          "max_cost_per_call_usd": 0,
+          "max_latency_ms": 600000,
+          "rate_limit_rps": 0,
+          "security_clearance": "local-read-only",
+          "retry_policy": {
+            "max_retries": 0,
+            "backoff_strategy": "constant"
+          }
+        },
+        "provenance": {
+          "audit_level": "summary",
+          "log_endpoint": "local://stdout",
+          "chain_of_custody": false
+        },
+        "error_handling": {
+          "fallback_nodes": [],
+          "circuit_breaker": {
+            "failure_threshold": 1,
+            "recovery_timeout_ms": 1000
+          },
+          "escalation_policy": {
+            "max_escalation_depth": 0,
+            "escalation_delay_ms": 0
+          }
+        },
+        "edge_capabilities": {
+          "upstream_compatible": [],
+          "downstream_compatible": [],
+          "routing_modes": ["unicast"],
+          "constraint_envelope": {
+            "max_parallel_edges": 1,
+            "acknowledgment": "unsupported",
+            "backpressure_modes": ["drop"],
+            "resolution_policy": "open"
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "baseline_compare",
+      "ipp_object": {
+        "input": {
+          "logical_type": "local_audit_report_pair",
+          "description": "Two local JSON report paths selected by the operator.",
+          "core_flow": {
+            "payload": {},
+            "metadata": {},
+            "control_status": {}
+          },
+          "accommodation": {
+            "routing": {},
+            "policies_qos": {}
+          },
+          "template": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["baseline_report", "current_report"],
+              "properties": {
+                "baseline_report": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "current_report": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "process": {
+          "description": "Compare two local, digest-verified reports by relative path. Incomplete scans produce unverifiable entries rather than definitive additions or removals."
+        },
+        "output": {
+          "logical_type": "local_baseline_difference_report",
+          "description": "A digest-sealed local difference summary with uncertainty explicitly represented.",
+          "core_flow": {
+            "payload": {},
+            "metadata": {},
+            "control_status": {}
+          },
+          "accommodation": {
+            "routing": {},
+            "policies_qos": {}
+          },
+          "template": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "schema_version",
+                "tool",
+                "added",
+                "removed",
+                "changed",
+                "unverifiable",
+                "complete",
+                "digest_sha256"
+              ],
+              "properties": {
+                "schema_version": {
+                  "const": "1.0"
+                },
+                "tool": {
+                  "const": "iws-cyber-security"
+                },
+                "added": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "removed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "changed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "unverifiable": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "complete": {
+                  "type": "boolean"
+                },
+                "digest_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "activation": {
+          "mode": "input"
+        }
+      },
+      "ipp_executor": {
+        "integrity": {
+          "checksum_algorithm": "sha256",
+          "signature_required": false,
+          "verification_endpoint": null,
+          "payload_validation_schema": null
+        },
+        "policy": {
+          "max_cost_per_call_usd": 0,
+          "max_latency_ms": 30000,
+          "rate_limit_rps": 0,
+          "security_clearance": "local-read-only",
+          "retry_policy": {
+            "max_retries": 0,
+            "backoff_strategy": "constant"
+          }
+        },
+        "provenance": {
+          "audit_level": "summary",
+          "log_endpoint": "local://stdout",
+          "chain_of_custody": false
+        },
+        "error_handling": {
+          "fallback_nodes": [],
+          "circuit_breaker": {
+            "failure_threshold": 1,
+            "recovery_timeout_ms": 1000
+          },
+          "escalation_policy": {
+            "max_escalation_depth": 0,
+            "escalation_delay_ms": 0
+          }
+        },
+        "edge_capabilities": {
+          "upstream_compatible": [],
+          "downstream_compatible": [],
+          "routing_modes": ["unicast"],
+          "constraint_envelope": {
+            "max_parallel_edges": 1,
+            "acknowledgment": "unsupported",
+            "backpressure_modes": ["drop"],
+            "resolution_policy": "open"
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "comprehensive_local_snapshot_review",
+      "ipp_object": {
+        "input": {
+          "logical_type": "comprehensive_local_security_snapshot",
+          "description": "A bounded operator-supplied local snapshot with optional process text, socket metadata, normalized events, and metric history. These values are analyzed locally and are not executed or copied into the report.",
+          "core_flow": {
+            "payload": {},
+            "metadata": {},
+            "control_status": {}
+          },
+          "accommodation": {
+            "routing": {},
+            "policies_qos": {}
+          },
+          "template": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema_version",
+                "captured_at_unix_ms",
+                "host"
+              ],
+              "properties": {
+                "schema_version": {
+                  "const": "1.0"
+                },
+                "captured_at_unix_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "host": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["os", "architecture"],
+                  "properties": {
+                    "os": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "architecture": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    }
+                  }
+                },
+                "system_baseline": {
+                  "type": ["object", "null"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "logical_cpu_cores": {"type": ["integer", "null"], "minimum": 0, "maximum": 65536},
+                    "physical_cpu_cores": {"type": ["integer", "null"], "minimum": 0, "maximum": 65536},
+                    "cpu_mhz": {"type": ["number", "null"], "minimum": 0, "maximum": 100000},
+                    "uptime_hours": {"type": ["number", "null"], "minimum": 0, "maximum": 1000000},
+                    "ram_total_bytes": {"type": ["integer", "null"], "minimum": 0},
+                    "ram_available_bytes": {"type": ["integer", "null"], "minimum": 0},
+                    "ram_used_percent": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+                    "swap_used_percent": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+                    "process_count": {"type": ["integer", "null"], "minimum": 0, "maximum": 1000000},
+                    "thread_count": {"type": ["integer", "null"], "minimum": 0, "maximum": 10000000},
+                    "disk_count": {"type": ["integer", "null"], "minimum": 0, "maximum": 65536},
+                    "disk_total_bytes": {"type": ["integer", "null"], "minimum": 0},
+                    "disk_free_bytes": {"type": ["integer", "null"], "minimum": 0},
+                    "network_interface_count": {"type": ["integer", "null"], "minimum": 0, "maximum": 65536},
+                    "network_interfaces_up": {"type": ["integer", "null"], "minimum": 0, "maximum": 65536},
+                    "network_bytes_sent": {"type": ["integer", "null"], "minimum": 0},
+                    "network_bytes_received": {"type": ["integer", "null"], "minimum": 0},
+                    "network_errors": {"type": ["integer", "null"], "minimum": 0}
+                  }
+                },
+                "processes": {
+                  "type": ["array", "null"],
+                  "maxItems": 10000,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["name"],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 260
+                      },
+                      "image_path": {
+                        "type": ["string", "null"],
+                        "maxLength": 1024
+                      },
+                      "parent_name": {
+                        "type": ["string", "null"],
+                        "maxLength": 260
+                      },
+                      "command_line": {
+                        "type": ["string", "null"],
+                        "maxLength": 4096,
+                        "description": "Optional bounded local input used as text only; never executed or copied into the report."
+                      },
+                      "signature_status": {
+                        "enum": ["valid", "invalid", "unknown", null]
+                      }
+                    }
+                  }
+                },
+                "security_controls": {
+                  "type": ["object", "null"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "defender_realtime_enabled": {
+                      "type": ["boolean", "null"]
+                    },
+                    "tamper_protection_enabled": {
+                      "type": ["boolean", "null"]
+                    },
+                    "defender": {
+                      "type": ["object", "null"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "antivirus_enabled": {"type": ["boolean", "null"]},
+                        "realtime_protection_enabled": {"type": ["boolean", "null"]},
+                        "behavior_monitor_enabled": {"type": ["boolean", "null"]},
+                        "ioav_protection_enabled": {"type": ["boolean", "null"]},
+                        "network_inspection_enabled": {"type": ["boolean", "null"]},
+                        "tamper_protection_enabled": {"type": ["boolean", "null"]},
+                        "signature_age_days": {"type": ["integer", "null"], "minimum": 0, "maximum": 36500},
+                        "quick_scan_age_days": {"type": ["integer", "null"], "minimum": 0, "maximum": 36500}
+                      }
+                    },
+                    "prefs": {
+                      "type": ["object", "null"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "maps_enabled": {"type": ["boolean", "null"]},
+                        "pua_protection_enabled": {"type": ["boolean", "null"]},
+                        "asr_block_rules": {"type": ["integer", "null"], "minimum": 0, "maximum": 1000},
+                        "controlled_folder_access_enabled": {"type": ["boolean", "null"]},
+                        "network_protection_enabled": {"type": ["boolean", "null"]},
+                        "exclusion_path_count": {"type": ["integer", "null"], "minimum": 0, "maximum": 100000},
+                        "exclusion_extension_count": {"type": ["integer", "null"], "minimum": 0, "maximum": 100000},
+                        "exclusion_process_count": {"type": ["integer", "null"], "minimum": 0, "maximum": 100000}
+                      }
+                    },
+                    "firewall_profiles": {
+                      "type": "array",
+                      "maxItems": 32,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["name"],
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "enabled": {
+                            "type": ["boolean", "null"]
+                          },
+                          "default_inbound_action": {
+                            "enum": ["allow", "block", "not_configured", null]
+                          }
+                        }
+                      }
+                    },
+                    "hardening": {
+                      "type": ["object", "null"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "lsa_protection_enabled": {"type": ["boolean", "null"]},
+                        "credential_guard_enabled": {"type": ["boolean", "null"]},
+                        "wdigest_credentials_enabled": {"type": ["boolean", "null"]},
+                        "lm_compatibility_level": {"type": ["integer", "null"], "minimum": 0, "maximum": 20},
+                        "smb1_enabled": {"type": ["boolean", "null"]},
+                        "script_block_logging_enabled": {"type": ["boolean", "null"]},
+                        "module_logging_enabled": {"type": ["boolean", "null"]},
+                        "powershell_transcription_enabled": {"type": ["boolean", "null"]},
+                        "uac_enabled": {"type": ["boolean", "null"]},
+                        "admin_consent_prompt_enabled": {"type": ["boolean", "null"]},
+                        "autorun_enabled": {"type": ["boolean", "null"]},
+                        "smartscreen_enabled": {"type": ["boolean", "null"]},
+                        "rdp_enabled": {"type": ["boolean", "null"]},
+                        "winrm_unencrypted_allowed": {"type": ["boolean", "null"]},
+                        "secure_boot_enabled": {"type": ["boolean", "null"]},
+                        "tpm_present": {"type": ["boolean", "null"]}
+                      }
+                    }
+                  }
+                },
+                "persistence_entries": {
+                  "type": ["array", "null"],
+                  "maxItems": 10000,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["name", "source", "target_path"],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 260
+                      },
+                      "source": {
+                        "enum": [
+                          "run_key",
+                          "startup_folder",
+                          "scheduled_task",
+                          "service",
+                          "winlogon",
+                          "ifeo_debugger",
+                          "appinit_dll",
+                          "lsa_package",
+                          "wmi_subscription",
+                          "bits_job",
+                          "com_hijack",
+                          "powershell_profile"
+                        ]
+                      },
+                      "target_path": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1024
+                      },
+                      "command": {
+                        "type": ["string", "null"],
+                        "maxLength": 4096,
+                        "description": "Optional bounded local input used as text only; not executed or copied into the report."
+                      },
+                      "enabled": {
+                        "type": ["boolean", "null"]
+                      }
+                    }
+                  }
+                },
+                "event_summary": {
+                  "type": ["object", "null"],
+                  "additionalProperties": false,
+                  "required": [
+                    "window_hours",
+                    "failed_logons",
+                    "new_local_accounts"
+                  ],
+                  "properties": {
+                    "window_hours": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 168
+                    },
+                    "failed_logons": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "new_local_accounts": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    }
+                  }
+                },
+                "network_connections": {
+                  "type": ["array", "null"],
+                  "maxItems": 50000,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["status"],
+                    "properties": {
+                      "status": {"type": "string", "minLength": 1, "maxLength": 32},
+                      "local_port": {"type": ["integer", "null"], "minimum": 0, "maximum": 65535},
+                      "remote_ip": {"type": ["string", "null"], "maxLength": 64},
+                      "remote_port": {"type": ["integer", "null"], "minimum": 0, "maximum": 65535},
+                      "process_name": {"type": ["string", "null"], "maxLength": 260},
+                      "image_path": {"type": ["string", "null"], "maxLength": 1024}
+                    }
+                  }
+                },
+                "event_records": {
+                  "type": ["array", "null"],
+                  "maxItems": 10000,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["category"],
+                    "properties": {
+                      "category": {"type": "string", "minLength": 1, "maxLength": 64},
+                      "event_id": {"type": ["integer", "null"], "minimum": 0, "maximum": 4294967295},
+                      "image": {"type": ["string", "null"], "maxLength": 4096},
+                      "parent_image": {"type": ["string", "null"], "maxLength": 4096},
+                      "command_line": {"type": ["string", "null"], "maxLength": 4096},
+                      "target_image": {"type": ["string", "null"], "maxLength": 4096},
+                      "granted_access": {"type": ["string", "null"], "maxLength": 4096},
+                      "destination_port": {"type": ["integer", "null"], "minimum": 0, "maximum": 65535},
+                      "target_object": {"type": ["string", "null"], "maxLength": 4096},
+                      "details": {"type": ["string", "null"], "maxLength": 4096},
+                      "event_namespace": {"type": ["string", "null"], "maxLength": 4096},
+                      "destination": {"type": ["string", "null"], "maxLength": 4096},
+                      "image_loaded": {"type": ["string", "null"], "maxLength": 4096},
+                      "signature_status": {"enum": ["valid", "invalid", "unknown", null]},
+                      "target_filename": {"type": ["string", "null"], "maxLength": 4096},
+                      "image_path": {"type": ["string", "null"], "maxLength": 4096},
+                      "ticket_encryption_type": {"type": ["string", "null"], "maxLength": 4096},
+                      "ticket_options": {"type": ["string", "null"], "maxLength": 4096}
+                    }
+                  }
+                },
+                "metric_history": {
+                  "type": ["object", "null"],
+                  "maxProperties": 64,
+                  "patternProperties": {
+                    "^[A-Za-z0-9_]{1,64}$": {
+                      "type": "array",
+                      "maxItems": 200,
+                      "items": {
+                        "type": "number",
+                        "minimum": -1000000000000,
+                        "maximum": 1000000000000
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "collection_warnings": {
+                  "type": "array",
+                  "maxItems": 256,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._-]{1,128}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "process": {
+          "description": "Analyze bounded local process metadata, security-control states, persistence descriptors, local socket metadata, normalized event records, and historical metrics. Optional command text is inspected as data only, never executed, and is not copied into the report."
+        },
+        "output": {
+          "logical_type": "comprehensive_local_security_snapshot_review",
+          "description": "A digest-sealed deterministic review with five basic layers, nine advanced modules, metrics, MITRE mapping, Sigma matches, local correlations, and explicit coverage warnings.",
+          "core_flow": {
+            "payload": {},
+            "metadata": {},
+            "control_status": {}
+          },
+          "accommodation": {
+            "routing": {},
+            "policies_qos": {}
+          },
+          "template": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema_version",
+                "tool",
+                "captured_at_unix_ms",
+                "scope",
+                "snapshot_captured_at_unix_ms",
+                "snapshot_sha256",
+                "host",
+                "inventory",
+                "basic_layers",
+                "advanced_modules",
+                "metrics",
+                "multivariate_metrics",
+                "mitre",
+                "sigma",
+                "deep_analysis",
+                "findings",
+                "complete",
+                "review_required",
+                "digest_sha256"
+              ],
+              "properties": {
+                "schema_version": {
+                  "const": "1.0"
+                },
+                "tool": {
+                  "const": "iws-cyber-security"
+                },
+                "captured_at_unix_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "scope": {
+                  "const": "operator_supplied_local_security_snapshot"
+                },
+                "snapshot_captured_at_unix_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "snapshot_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "host": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["os", "architecture"],
+                  "properties": {
+                    "os": {
+                      "type": "string"
+                    },
+                    "architecture": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "inventory": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "system_baseline_included",
+                    "process_records",
+                    "network_connections",
+                    "security_profiles",
+                    "persistence_entries",
+                    "event_summary_included",
+                    "event_records",
+                    "collection_warnings",
+                    "truncated"
+                  ],
+                  "properties": {
+                    "system_baseline_included": {
+                      "type": "boolean"
+                    },
+                    "process_records": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "network_connections": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "security_profiles": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "persistence_entries": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "event_summary_included": {
+                      "type": "boolean"
+                    },
+                    "event_records": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "collection_warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "truncated": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "basic_layers": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["id", "name", "status", "records_seen", "findings", "score", "grade", "summary"],
+                    "properties": {
+                      "id": {"type": "string"},
+                      "name": {"type": "string"},
+                      "status": {"type": "string"},
+                      "records_seen": {"type": "integer", "minimum": 0},
+                      "findings": {"type": "integer", "minimum": 0},
+                      "score": {"type": ["number", "null"]},
+                      "grade": {"type": ["string", "null"]},
+                      "summary": {"type": "string"}
+                    }
+                  }
+                },
+                "advanced_modules": {
+                  "type": "array",
+                  "minItems": 9,
+                  "maxItems": 9,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["id", "name", "status", "records_reviewed", "findings", "summary"],
+                    "properties": {
+                      "id": {"type": "string"},
+                      "name": {"type": "string"},
+                      "status": {"type": "string"},
+                      "records_reviewed": {"type": "integer", "minimum": 0},
+                      "findings": {"type": "integer", "minimum": 0},
+                      "summary": {"type": "string"}
+                    }
+                  }
+                },
+                "metrics": {
+                  "type": "array",
+                  "maxItems": 64,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "metric", "value", "sample_count", "mean", "standard_deviation",
+                      "z_score", "z_score_infinite", "percentile_rank", "median", "mad",
+                      "modified_z_score", "modified_z_infinite", "ewma", "trend",
+                      "anomalous", "robust_anomalous", "anomaly_score", "explanation"
+                    ],
+                    "properties": {
+                      "metric": {"type": "string"},
+                      "value": {"type": "number"},
+                      "sample_count": {"type": "integer", "minimum": 0},
+                      "mean": {"type": "number"},
+                      "standard_deviation": {"type": "number", "minimum": 0},
+                      "z_score": {"type": ["number", "null"]},
+                      "z_score_infinite": {"type": "boolean"},
+                      "percentile_rank": {"type": "number", "minimum": 0, "maximum": 100},
+                      "median": {"type": "number"},
+                      "mad": {"type": "number", "minimum": 0},
+                      "modified_z_score": {"type": ["number", "null"]},
+                      "modified_z_infinite": {"type": "boolean"},
+                      "ewma": {"type": "number"},
+                      "trend": {"type": "number"},
+                      "anomalous": {"type": "boolean"},
+                      "robust_anomalous": {"type": "boolean"},
+                      "anomaly_score": {"type": "number", "minimum": 0, "maximum": 1},
+                      "explanation": {"type": "string"}
+                    }
+                  }
+                },
+                "multivariate_metrics": {
+                  "type": ["object", "null"],
+                  "additionalProperties": false,
+                  "required": ["metrics", "sample_count", "mahalanobis_distance", "regularized"],
+                  "properties": {
+                    "metrics": {"type": "array", "maxItems": 16, "items": {"type": "string"}},
+                    "sample_count": {"type": "integer", "minimum": 3},
+                    "mahalanobis_distance": {"type": "number", "minimum": 0},
+                    "regularized": {"type": "boolean"}
+                  }
+                },
+                "mitre": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["mapped_findings", "unique_techniques", "techniques"],
+                  "properties": {
+                    "mapped_findings": {"type": "integer", "minimum": 0},
+                    "unique_techniques": {"type": "integer", "minimum": 0},
+                    "techniques": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["technique_id", "technique_name", "tactic_id", "tactic_name", "finding_count"],
+                        "properties": {
+                          "technique_id": {"type": "string"},
+                          "technique_name": {"type": "string"},
+                          "tactic_id": {"type": "string"},
+                          "tactic_name": {"type": "string"},
+                          "finding_count": {"type": "integer", "minimum": 0}
+                        }
+                      }
+                    }
+                  }
+                },
+                "sigma": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["rules_loaded", "records_reviewed", "match_count", "matches_truncated", "matches"],
+                  "properties": {
+                    "rules_loaded": {"type": "integer", "minimum": 0},
+                    "records_reviewed": {"type": "integer", "minimum": 0},
+                    "match_count": {"type": "integer", "minimum": 0},
+                    "matches_truncated": {"type": "boolean"},
+                    "matches": {
+                      "type": "array",
+                      "maxItems": 2000,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["rule_id", "title", "severity", "record_index", "event_category", "mitre_techniques"],
+                        "properties": {
+                          "rule_id": {"type": "string"},
+                          "title": {"type": "string"},
+                          "severity": {"type": "string"},
+                          "record_index": {"type": "integer", "minimum": 0},
+                          "event_category": {"type": "string"},
+                          "mitre_techniques": {"type": "array", "items": {"type": "string"}}
+                        }
+                      }
+                    }
+                  }
+                },
+                "deep_analysis": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["findings_reviewed", "sigma_matches_reviewed", "correlated_techniques", "correlated_technique_count", "summary"],
+                  "properties": {
+                    "findings_reviewed": {"type": "integer", "minimum": 0},
+                    "sigma_matches_reviewed": {"type": "integer", "minimum": 0},
+                    "correlated_technique_count": {"type": "integer", "minimum": 0},
+                    "summary": {"type": "string"},
+                    "correlated_techniques": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["technique_id", "technique_name", "tactic_id", "tactic_name", "source_layers", "signal_count"],
+                        "properties": {
+                          "technique_id": {"type": "string"},
+                          "technique_name": {"type": "string"},
+                          "tactic_id": {"type": "string"},
+                          "tactic_name": {"type": "string"},
+                          "source_layers": {"type": "array", "items": {"type": "string"}},
+                          "signal_count": {"type": "integer", "minimum": 0}
+                        }
+                      }
+                    }
+                  }
+                },
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "layer",
+                      "rule_id",
+                      "severity",
+                      "confidence",
+                      "title",
+                      "rationale",
+                      "evidence",
+                      "risk_score",
+                      "mitre_techniques"
+                    ],
+                    "properties": {
+                      "layer": {"type": "string"},
+                      "rule_id": {
+                        "type": "string"
+                      },
+                      "severity": {
+                        "type": "string"
+                      },
+                      "confidence": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "rationale": {
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "risk_score": {
+                        "type": ["number", "null"]
+                      },
+                      "mitre_techniques": {
+                        "type": "array",
+                        "items": {"type": "string"}
+                      }
+                    }
+                  }
+                },
+                "complete": {
+                  "type": "boolean"
+                },
+                "review_required": {
+                  "type": "boolean"
+                },
+                "digest_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "activation": {
+          "mode": "input"
+        }
+      },
+      "ipp_executor": {
+        "integrity": {
+          "checksum_algorithm": "sha256",
+          "signature_required": false,
+          "verification_endpoint": null,
+          "payload_validation_schema": null
+        },
+        "policy": {
+          "max_cost_per_call_usd": 0,
+          "max_latency_ms": 30000,
+          "rate_limit_rps": 0,
+          "security_clearance": "local-read-only",
+          "retry_policy": {
+            "max_retries": 0,
+            "backoff_strategy": "constant"
+          }
+        },
+        "provenance": {
+          "audit_level": "summary",
+          "log_endpoint": "local://stdout",
+          "chain_of_custody": false
+        },
+        "error_handling": {
+          "fallback_nodes": [],
+          "circuit_breaker": {
+            "failure_threshold": 1,
+            "recovery_timeout_ms": 1000
+          },
+          "escalation_policy": {
+            "max_escalation_depth": 0,
+            "escalation_delay_ms": 0
+          }
+        },
+        "edge_capabilities": {
+          "upstream_compatible": [],
+          "downstream_compatible": [],
+          "routing_modes": ["unicast"],
+          "constraint_envelope": {
+            "max_parallel_edges": 1,
+            "acknowledgment": "unsupported",
+            "backpressure_modes": ["drop"],
+            "resolution_policy": "open"
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "host_snapshot_review",
+      "ipp_object": {
+        "input": {
+          "logical_type": "local_host_snapshot_evidence",
+          "description": "A bounded operator-supplied local host snapshot with process name/path/signature, Defender and firewall state, persistence descriptors, and optional aggregate event counts. Command lines, raw event records, and network connections are not accepted.",
+          "core_flow": {"payload": {}, "metadata": {}, "control_status": {}},
+          "accommodation": {"routing": {}, "policies_qos": {}},
+          "template": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema_version",
+                "captured_at_unix_ms",
+                "host",
+                "processes",
+                "security_controls",
+                "persistence_entries"
+              ],
+              "properties": {
+                "schema_version": {"const": "1.0"},
+                "captured_at_unix_ms": {"type": "integer", "minimum": 0},
+                "host": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["os", "architecture"],
+                  "properties": {
+                    "os": {"type": "string", "minLength": 1, "maxLength": 128},
+                    "architecture": {"type": "string", "minLength": 1, "maxLength": 64}
+                  }
+                },
+                "processes": {
+                  "type": "array",
+                  "maxItems": 10000,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["name"],
+                    "properties": {
+                      "name": {"type": "string", "minLength": 1, "maxLength": 260},
+                      "image_path": {"type": ["string", "null"], "maxLength": 1024},
+                      "signature_status": {"enum": ["valid", "invalid", "unknown", null]}
+                    }
+                  }
+                },
+                "security_controls": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["firewall_profiles"],
+                  "properties": {
+                    "defender_realtime_enabled": {"type": ["boolean", "null"]},
+                    "tamper_protection_enabled": {"type": ["boolean", "null"]},
+                    "firewall_profiles": {
+                      "type": "array",
+                      "maxItems": 32,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["name"],
+                        "properties": {
+                          "name": {"type": "string", "minLength": 1, "maxLength": 128},
+                          "enabled": {"type": ["boolean", "null"]},
+                          "default_inbound_action": {
+                            "enum": ["allow", "block", "not_configured", null]
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "persistence_entries": {
+                  "type": "array",
+                  "maxItems": 10000,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["name", "source", "target_path"],
+                    "properties": {
+                      "name": {"type": "string", "minLength": 1, "maxLength": 260},
+                      "source": {
+                        "enum": ["run_key", "startup_folder", "scheduled_task"]
+                      },
+                      "target_path": {"type": "string", "minLength": 1, "maxLength": 1024},
+                      "enabled": {"type": ["boolean", "null"]}
+                    }
+                  }
+                },
+                "event_summary": {
+                  "type": ["object", "null"],
+                  "additionalProperties": false,
+                  "required": ["window_hours", "failed_logons", "new_local_accounts"],
+                  "properties": {
+                    "window_hours": {"type": "integer", "minimum": 1, "maximum": 168},
+                    "failed_logons": {"type": "integer", "minimum": 0},
+                    "new_local_accounts": {"type": "integer", "minimum": 0}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "process": {
+          "description": "Analyze bounded local process metadata, security-control states, persistence descriptors, and aggregate event counts. Never executes supplied content; command lines, network records, and raw event records are rejected."
+        },
+        "output": {
+          "logical_type": "local_host_snapshot_review",
+          "description": "The legacy digest-sealed snapshot review report with record counts, coverage warnings, and low-confidence findings.",
+          "core_flow": {"payload": {}, "metadata": {}, "control_status": {}},
+          "accommodation": {"routing": {}, "policies_qos": {}},
+          "template": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "schema_version",
+                "tool",
+                "captured_at_unix_ms",
+                "scope",
+                "snapshot_captured_at_unix_ms",
+                "snapshot_sha256",
+                "host",
+                "inventory",
+                "findings",
+                "complete",
+                "review_required",
+                "digest_sha256"
+              ],
+              "properties": {
+                "schema_version": {"const": "1.0"},
+                "tool": {"const": "iws-cyber-security"},
+                "captured_at_unix_ms": {"type": "integer", "minimum": 0},
+                "scope": {"const": "operator_supplied_local_host_snapshot"},
+                "snapshot_captured_at_unix_ms": {"type": "integer", "minimum": 0},
+                "snapshot_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "host": {
+                  "type": "object",
+                  "required": ["os", "architecture"],
+                  "properties": {
+                    "os": {"type": "string"},
+                    "architecture": {"type": "string"}
+                  }
+                },
+                "inventory": {
+                  "type": "object",
+                  "required": [
+                    "process_records",
+                    "persistence_entries",
+                    "firewall_profiles",
+                    "event_summary_included",
+                    "warnings"
+                  ],
+                  "properties": {
+                    "process_records": {"type": "integer", "minimum": 0},
+                    "persistence_entries": {"type": "integer", "minimum": 0},
+                    "firewall_profiles": {"type": "integer", "minimum": 0},
+                    "event_summary_included": {"type": "boolean"},
+                    "warnings": {"type": "array", "items": {"type": "string"}}
+                  }
+                },
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "rule_id",
+                      "severity",
+                      "confidence",
+                      "title",
+                      "rationale",
+                      "evidence"
+                    ],
+                    "properties": {
+                      "rule_id": {"type": "string"},
+                      "severity": {"type": "string"},
+                      "confidence": {"type": "string"},
+                      "title": {"type": "string"},
+                      "rationale": {"type": "string"},
+                      "evidence": {"type": "array", "items": {"type": "string"}}
+                    }
+                  }
+                },
+                "complete": {"type": "boolean"},
+                "review_required": {"type": "boolean"},
+                "digest_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "activation": {"mode": "input"}
+      },
+      "ipp_executor": {
+        "integrity": {
+          "checksum_algorithm": "sha256",
+          "signature_required": false,
+          "verification_endpoint": null,
+          "payload_validation_schema": null
+        },
+        "policy": {
+          "max_cost_per_call_usd": 0,
+          "max_latency_ms": 30000,
+          "rate_limit_rps": 0,
+          "security_clearance": "local-read-only",
+          "retry_policy": {"max_retries": 0, "backoff_strategy": "constant"}
+        },
+        "provenance": {
+          "audit_level": "summary",
+          "log_endpoint": "local://stdout",
+          "chain_of_custody": false
+        },
+        "error_handling": {
+          "fallback_nodes": [],
+          "circuit_breaker": {"failure_threshold": 1, "recovery_timeout_ms": 1000},
+          "escalation_policy": {"max_escalation_depth": 0, "escalation_delay_ms": 0}
+        },
+        "edge_capabilities": {
+          "upstream_compatible": [],
+          "downstream_compatible": [],
+          "routing_modes": ["unicast"],
+          "constraint_envelope": {
+            "max_parallel_edges": 1,
+            "acknowledgment": "unsupported",
+            "backpressure_modes": ["drop"],
+            "resolution_policy": "open"
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "local_pe_static_review",
+      "ipp_object": {
+        "input": {
+          "logical_type": "operator_selected_local_pe_file",
+          "description": "One operator-selected local PE file, read with a fixed 64 MiB maximum. The file is parsed as data only and is never executed.",
+          "core_flow": {"payload": {}, "metadata": {}, "control_status": {}},
+          "accommodation": {"routing": {}, "policies_qos": {}},
+          "template": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["local_file_path"],
+              "properties": {
+                "local_file_path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096,
+                  "description": "Explicit local file path; UNC/device and mapped remote paths are rejected by the bounded reader."
+                }
+              }
+            }
+          }
+        },
+        "process": {
+          "description": "Read-only bounded parsing of the DOS/COFF/PE headers, sections, and import table. No process memory, network, shell, signature API, or file execution is used."
+        },
+        "output": {
+          "logical_type": "local_static_pe_analysis_report",
+          "description": "A digest-sealed summary of bounded PE metadata, capped suspicious-import details, source-compatible normalized risk score, and review indicators.",
+          "core_flow": {"payload": {}, "metadata": {}, "control_status": {}},
+          "accommodation": {"routing": {}, "policies_qos": {}},
+          "template": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema_version",
+                "tool",
+                "captured_at_unix_ms",
+                "scope",
+                "file_name",
+                "file_size_bytes",
+                "sha256",
+                "machine",
+                "pe_format",
+                "is_dll",
+                "entry_point_rva",
+                "compile_timestamp_unix",
+                "future_timestamp",
+                "section_count",
+                "mean_entropy",
+                "max_entropy",
+                "high_entropy_sections",
+                "rwx_sections",
+                "unusual_sections",
+                "import_count",
+                "suspicious_import_count",
+                "suspicious_imports",
+                "overlay_bytes",
+                "indicators",
+                "risk_score",
+                "complete",
+                "review_required",
+                "digest_sha256"
+              ],
+              "properties": {
+                "schema_version": {"const": "1.0"},
+                "tool": {"const": "iws-cyber-security"},
+                "captured_at_unix_ms": {"type": "integer", "minimum": 0},
+                "scope": {"const": "operator_selected_local_pe_file"},
+                "file_name": {"type": "string", "minLength": 1, "maxLength": 260},
+                "file_size_bytes": {"type": "integer", "minimum": 1, "maximum": 67108864},
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "machine": {"type": "string"},
+                "pe_format": {"enum": ["PE32", "PE32+"]},
+                "is_dll": {"type": "boolean"},
+                "entry_point_rva": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+                "compile_timestamp_unix": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+                "future_timestamp": {"type": "boolean"},
+                "section_count": {"type": "integer", "minimum": 1, "maximum": 96},
+                "mean_entropy": {"type": "number", "minimum": 0, "maximum": 8},
+                "max_entropy": {"type": "number", "minimum": 0, "maximum": 8},
+                "high_entropy_sections": {"type": "integer", "minimum": 0, "maximum": 96},
+                "rwx_sections": {"type": "integer", "minimum": 0, "maximum": 96},
+                "unusual_sections": {"type": "integer", "minimum": 0, "maximum": 96},
+                "import_count": {"type": "integer", "minimum": 0, "maximum": 4096},
+                "suspicious_import_count": {"type": "integer", "minimum": 0, "maximum": 4096},
+                "suspicious_imports": {
+                  "type": "array",
+                  "maxItems": 64,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["library", "function", "mitre_technique"],
+                    "properties": {
+                      "library": {"type": "string", "maxLength": 256},
+                      "function": {"type": "string", "maxLength": 256},
+                      "mitre_technique": {"type": "string", "maxLength": 32}
+                    }
+                  }
+                },
+                "overlay_bytes": {"type": "integer", "minimum": 0, "maximum": 67108864},
+                "indicators": {
+                  "type": "array",
+                  "maxItems": 8,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["id", "severity", "title", "rationale", "mitre_techniques"],
+                    "properties": {
+                      "id": {"type": "string"},
+                      "severity": {"enum": ["low", "medium", "high"]},
+                      "title": {"type": "string", "maxLength": 256},
+                      "rationale": {"type": "string", "maxLength": 1024},
+                      "mitre_techniques": {"type": "array", "items": {"type": "string", "maxLength": 32}}
+                    }
+                  }
+                },
+                "risk_score": {"type": "number", "minimum": 0, "maximum": 1},
+                "complete": {"const": true},
+                "review_required": {"type": "boolean"},
+                "digest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              }
+            }
+          }
+        },
+        "activation": {"mode": "input"}
+      },
+      "ipp_executor": {
+        "integrity": {
+          "checksum_algorithm": "sha256",
+          "signature_required": false,
+          "verification_endpoint": null,
+          "payload_validation_schema": null
+        },
+        "policy": {
+          "max_cost_per_call_usd": 0,
+          "max_latency_ms": 30000,
+          "rate_limit_rps": 0,
+          "security_clearance": "local-read-only",
+          "retry_policy": {"max_retries": 0, "backoff_strategy": "constant"}
+        },
+        "provenance": {
+          "audit_level": "summary",
+          "log_endpoint": "local://stdout",
+          "chain_of_custody": false
+        },
+        "error_handling": {
+          "fallback_nodes": [],
+          "circuit_breaker": {"failure_threshold": 1, "recovery_timeout_ms": 1000},
+          "escalation_policy": {"max_escalation_depth": 0, "escalation_delay_ms": 0}
+        },
+        "edge_capabilities": {
+          "upstream_compatible": [],
+          "downstream_compatible": [],
+          "routing_modes": ["unicast"],
+          "constraint_envelope": {
+            "max_parallel_edges": 1,
+            "acknowledgment": "unsupported",
+            "backpressure_modes": ["drop"],
+            "resolution_policy": "open"
+          }
+        }
+      }
+    }
+  ],
+  "internal_topology": {
+    "edges": []
+  }
+}

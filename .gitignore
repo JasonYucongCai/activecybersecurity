@@ -1,0 +1,17 @@
+# Rust build output for this standalone arsenal.
+/cyber_security_tools/target/
+
+# Temporary/editor backup files.
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Operating-system metadata.
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini

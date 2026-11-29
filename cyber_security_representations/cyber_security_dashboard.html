@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="IWS Cyber Security local review workbench and simulated lab." />
+    <title>IWS Cyber Security Workbench</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: #0b1220;
+        color: #e6edf3;
+        font-synthesis: none;
+        --panel: #111b2b;
+        --panel-soft: #0e1828;
+        --border: #2a3a50;
+        --muted: #a9b8cb;
+        --teal: #70d7c6;
+        --amber: #f0c66a;
+        --red: #ff9a9a;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; }
+      button, input { font: inherit; }
+      button { cursor: pointer; }
+      button:focus-visible, input:focus-visible, a:focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 2px;
+      }
+      .skip-link {
+        position: absolute;
+        left: 12px;
+        top: -50px;
+        z-index: 2;
+        padding: 9px 12px;
+        border-radius: 6px;
+        color: #07131a;
+        background: var(--teal);
+      }
+      .skip-link:focus { top: 12px; }
+      header, main, footer { width: min(100% - 32px, 1120px); margin: 0 auto; }
+      header { padding: 34px 0 22px; border-bottom: 1px solid var(--border); }
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--teal);
+        font-size: .76rem;
+        font-weight: 750;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+      }
+      h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 5vw, 2.45rem); }
+      h2 { margin: 0 0 10px; font-size: 1.18rem; }
+      p { line-height: 1.5; }
+      .intro { max-width: 800px; margin: 0; color: var(--muted); }
+      .muted { color: var(--muted); }
+      main { padding: 22px 0 44px; }
+      footer { padding: 0 0 28px; color: var(--muted); font-size: .85rem; }
+      .safety-banner, .simulator-banner {
+        margin: 18px 0;
+        padding: 14px 16px;
+        border: 1px solid #4d653b;
+        border-left: 4px solid var(--teal);
+        border-radius: 9px;
+        background: #14251f;
+        color: #d3eee2;
+      }
+      .simulator-banner {
+        border-color: #8a593b;
+        border-left-color: #ed9b62;
+        background: #2a1c17;
+        color: #ffdfc9;
+      }
+      .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+      .tab, .button {
+        min-height: 42px;
+        padding: 9px 14px;
+        border: 1px solid #38506b;
+        border-radius: 8px;
+        color: #dce8f5;
+        background: #172437;
+      }
+      .tab[aria-selected="true"] { border-color: var(--teal); color: var(--teal); }
+      .button:hover:not(:disabled), .tab:hover { border-color: var(--teal); }
+      .button:disabled { cursor: not-allowed; opacity: .55; }
+      .panel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+      .card, .panel, .metric, .finding, .ledger-entry {
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        background: var(--panel);
+      }
+      .card { padding: 17px; }
+      .card p { min-height: 3.1em; margin: 0 0 14px; color: var(--muted); }
+      .panel { margin-top: 16px; padding: 18px; }
+      label { display: block; margin: 12px 0 8px; font-weight: 650; }
+      input[type="file"], select {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        padding: 9px 10px;
+        border: 1px solid #38506b;
+        border-radius: 7px;
+        color: #e6edf3;
+        background: #0b1220;
+      }
+      input[type="file"] { border-style: dashed; }
+      .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 13px; }
+      .status { min-height: 1.5em; margin: 14px 0 0; color: var(--muted); }
+      .status[data-kind="success"] { color: var(--teal); }
+      .status[data-kind="error"] { color: var(--red); }
+      .status[data-kind="warning"] { color: var(--amber); }
+      .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin: 15px 0; }
+      .metric { min-width: 0; padding: 13px; background: var(--panel-soft); }
+      .metric span, .metric strong { display: block; overflow-wrap: anywhere; }
+      .metric span { color: var(--muted); font-size: .84rem; }
+      .metric strong { margin-top: 7px; font-size: 1.15rem; }
+      .finding-list, .ledger { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+      .layer-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+      .finding, .ledger-entry { padding: 13px; background: var(--panel-soft); overflow-wrap: anywhere; }
+      .layer-card { padding: 14px; border: 1px solid var(--border); border-radius: 9px; background: var(--panel-soft); overflow-wrap: anywhere; }
+      .layer-card h4 { margin: 8px 0; }
+      .layer-card p { margin: 6px 0 0; color: var(--muted); }
+      .layer-status { display: inline-block; padding: 3px 7px; border: 1px solid #38506b; border-radius: 999px; color: var(--teal); font-size: .73rem; font-weight: 750; text-transform: uppercase; }
+      .layer-status[data-status="excluded"], .layer-status[data-status="not_supplied"], .layer-status[data-status="partial"], .layer-status[data-status="separate_command"] { color: var(--amber); }
+      .finding-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+      .badge { color: var(--amber); font-size: .75rem; font-weight: 800; letter-spacing: .06em; }
+      .finding code, .ledger code { display: block; margin-top: 8px; color: #c8d8ea; }
+      .finding p, .ledger p { margin: 8px 0 0; color: var(--muted); }
+      .note { padding: 12px 14px; border-left: 3px solid var(--amber); background: #1d2025; color: #e4d7b6; }
+      .command-card pre { margin: 10px 0 0; padding: 11px; border: 1px solid var(--border); border-radius: 7px; background: #080e18; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .command-card code { color: var(--teal); }
+      .comparison-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+      .comparison-columns section { min-width: 0; }
+      details { margin-top: 16px; border: 1px solid var(--border); border-radius: 9px; background: var(--panel-soft); }
+      summary { padding: 12px 14px; cursor: pointer; font-weight: 700; }
+      details > div { padding: 0 14px 14px; color: var(--muted); }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { padding: 9px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+      th { color: #dce8f5; }
+      td { color: var(--muted); }
+      code { color: #d7e8ff; overflow-wrap: anywhere; }
+      [hidden] { display: none !important; }
+      @media (max-width: 600px) {
+        header { padding-top: 26px; }
+        .card p { min-height: 0; }
+        .panel { padding: 14px; }
+        th, td { padding: 7px 5px; }
+      }
+    </style>
+    <script src="./cyber_security_dashboard.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to workbench</a>
+    <header>
+      <p class="eyebrow">IWS Arsenal · Standalone local representation</p>
+      <h1>Cyber Security Workbench</h1>
+      <p class="intro">Run the standalone Rust tools on selected local evidence, import their JSON results here, compare directory reports, or explore a deterministic honeypot-response simulation.</p>
+    </header>
+    <main id="main-content">
+      <div class="safety-banner" role="note">
+        <strong>Local-only.</strong> This page reads only files you select. It has no server/API dependency, makes no network requests, and does not execute evidence or change host settings.
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Cyber Security panels">
+        <button class="tab" id="tab-defense" role="tab" type="button" aria-controls="panel-defense" aria-selected="true" tabindex="0">Active Cyber Defense</button>
+        <button class="tab" id="tab-lab" role="tab" type="button" aria-controls="panel-lab" aria-selected="false" tabindex="-1">Active Cyber Offense · Lab Simulator</button>
+      </nav>
+
+      <section id="panel-defense" role="tabpanel" aria-labelledby="tab-defense">
+        <div class="panel-grid">
+          <article class="card command-card">
+            <p class="eyebrow">Basic defense · 5 deterministic layers</p>
+            <h2>Review a supplied local snapshot</h2>
+            <p>Run the Rust process on a versioned JSON snapshot. It evaluates system baseline, process, socket, security-posture, and persistence evidence without executing input data.</p>
+            <pre><code>cargo run -- review "&lt;snapshot.json&gt;" --json --output "&lt;new-report.json&gt;"</code></pre>
+            <p class="muted"><code>review-snapshot</code> and <code>run-once</code> are CLI aliases for this comprehensive review.</p>
+          </article>
+          <article class="card command-card">
+            <p class="eyebrow">Advanced · selected local file</p>
+            <h2>Static PE analysis</h2>
+            <p>Analyze one explicitly selected local PE file by bounded header/section parsing. The file is never executed; load the resulting JSON report below.</p>
+            <pre><code>cargo run -- analyze-pe "&lt;local-file.exe&gt;" --json --output "&lt;new-report.json&gt;"</code></pre>
+          </article>
+        </div>
+        <p class="note">This browser panel has no API or server connection. Run commands from <code>cyber_security_tools</code>, then select their JSON output; the browser renders supplied report fields as text only.</p>
+        <div class="panel-grid">
+          <article class="card">
+            <p class="eyebrow">Reports · local import only</p>
+            <h2>Load a Rust analysis report</h2>
+            <p>Render directory, snapshot/run-once, baseline-difference, or static-PE JSON output. Report digests are shown but not verified by this page.</p>
+            <label for="report-file">Select a local JSON report</label>
+            <input id="report-file" type="file" accept=".json,application/json" />
+            <div class="actions"><button id="load-report" class="button" type="button">Load report</button></div>
+          </article>
+          <article class="card">
+            <p class="eyebrow">Tier 2 · Baseline review</p>
+            <h2>Compare directory reports</h2>
+            <p>Compare two local scan reports by relative path and SHA-256 values. This browser comparison does not verify report digests.</p>
+            <label for="baseline-file">Baseline report (JSON)</label>
+            <input id="baseline-file" type="file" accept=".json,application/json" />
+            <label for="current-file">Current report (JSON)</label>
+            <input id="current-file" type="file" accept=".json,application/json" />
+            <div class="actions"><button id="compare-reports" class="button" type="button">Compare locally</button></div>
+          </article>
+        </div>
+        <p id="report-status" class="status" role="status" aria-live="polite">No report loaded.</p>
+        <section id="report-panel" class="panel" aria-labelledby="report-title" hidden>
+          <h2 id="report-title">Report summary</h2>
+          <div class="summary-grid">
+            <article class="metric"><span>Status</span><strong id="report-complete"></strong></article>
+            <article class="metric"><span id="item-label">Evidence items</span><strong id="report-items"></strong></article>
+            <article class="metric"><span>Review signals</span><strong id="report-findings-count"></strong></article>
+            <article class="metric"><span id="warning-label">Collection warnings</span><strong id="report-warnings-count"></strong></article>
+          </div>
+          <p id="report-source" class="status"></p>
+          <p id="report-digest" class="status"></p>
+          <p id="snapshot-info" class="status" hidden></p>
+          <p id="comparison-note" class="note" hidden>Browser comparison only: report digests were not verified. Use the Rust CLI `compare` command for digest-verified comparison.</p>
+          <section id="review-results" hidden aria-label="Comprehensive review results">
+            <h3>Basic defense layers</h3>
+            <ul id="basic-layer-results" class="layer-list"></ul>
+            <h3>Advanced deterministic modules</h3>
+            <ul id="advanced-module-results" class="layer-list"></ul>
+            <h3>Statistical baseline results</h3>
+            <p id="metrics-summary" class="status"></p>
+            <ul id="metric-results" class="finding-list"></ul>
+            <h3>MITRE ATT&amp;CK mapping</h3>
+            <p id="mitre-summary" class="status"></p>
+            <ul id="mitre-results" class="finding-list"></ul>
+            <h3>Built-in Sigma matches</h3>
+            <p id="sigma-summary" class="status"></p>
+            <ul id="sigma-results" class="finding-list"></ul>
+          </section>
+          <h3>Findings / differences</h3>
+          <div id="comparison-groups" class="comparison-columns" hidden></div>
+          <ul id="findings-list" class="finding-list"></ul>
+          <details id="warnings-section" hidden>
+            <summary>Collection / coverage warnings</summary>
+            <ul id="warnings-list" class="finding-list"></ul>
+          </details>
+        </section>
+
+        <details>
+          <summary>Source feature mapping and exclusions</summary>
+          <div>
+            <table>
+              <thead><tr><th>Reference feature</th><th>Independent Arsenal mapping</th></tr></thead>
+              <tbody>
+                <tr><td>Active Cyber Defense panel</td><td>Local directory audit, five named snapshot-review layers, baseline comparison, and imported standalone Rust reports.</td></tr>
+                <tr><td>Basic / advanced defense tiers</td><td>Five bounded snapshot layers plus statistical, static MITRE, built-in Sigma, offline cross-layer correlation, and a separate static-PE Rust command.</td></tr>
+                <tr><td>Active Cyber Offense / strike console</td><td>Isolated deterministic simulator only; no real target, scan, block, sinkhole, tarpit, payload, or retaliation.</td></tr>
+                <tr><td>Honeypot intake</td><td>Synthetic scenarios stored only in this browser’s localStorage; no listener or Rust JSONL file is written by this page.</td></tr>
+                <tr><td>Agentic LLM, remote threat-intel, memory/ETW collection</td><td>Excluded. The page renders only selected local report files; evidence-supplied commands are never executed.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section id="panel-lab" role="tabpanel" aria-labelledby="tab-lab" hidden>
+        <div class="simulator-banner" role="note">
+          <strong>Simulation only.</strong> Synthetic scenarios and safe response previews only. No target discovery, network request, exploit, block, sinkhole, tarpit, payload, or retaliation is performed.
+        </div>
+        <div class="panel-grid">
+          <article class="card">
+            <p class="eyebrow">Strike console substitute</p>
+            <h2>Preview a safe response</h2>
+            <p>Review deterministic recommendations for a fictional lab event. Nothing is executed or applied to this host.</p>
+            <label for="preview-scenario">Synthetic scenario</label>
+            <select id="preview-scenario">
+              <option value="simulated_login_burst">Simulated login burst</option>
+              <option value="simulated_web_probe">Simulated honeypot web probe</option>
+              <option value="simulated_file_drop">Simulated file-drop indicator</option>
+            </select>
+            <div class="actions"><button id="preview-response" class="button" type="button">Preview simulated response</button></div>
+            <div id="preview-result" class="finding" role="status" aria-live="polite" hidden></div>
+          </article>
+          <article class="card">
+            <p class="eyebrow">Honeypot intake substitute</p>
+            <h2>Record a synthetic event</h2>
+            <p>Records a selected scenario to this browser’s localStorage only. It is not a network listener or a Rust evidence log.</p>
+            <label for="event-scenario">Synthetic event</label>
+            <select id="event-scenario">
+              <option value="simulated_login_burst">Simulated login burst</option>
+              <option value="simulated_web_probe">Simulated honeypot web probe</option>
+              <option value="simulated_file_drop">Simulated file-drop indicator</option>
+            </select>
+            <div class="actions">
+              <button id="record-event" class="button" type="button">Record simulated event</button>
+              <button id="clear-events" class="button" type="button">Clear browser-local ledger</button>
+            </div>
+            <p id="lab-status" class="status" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+        <section class="panel" aria-labelledby="ledger-title">
+          <h2 id="ledger-title">Browser-local simulation ledger</h2>
+          <p class="muted">Events are synthetic, local to this browser origin, and capped at 100 entries.</p>
+          <ul id="lab-events" class="ledger"></ul>
+        </section>
+      </section>
+    </main>
+    <footer>
+      Standalone representation · local file inputs only · no agentic or live-defense control plane.
+    </footer>
+  </body>
+</html>

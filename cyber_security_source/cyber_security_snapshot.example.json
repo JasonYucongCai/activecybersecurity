@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "captured_at_unix_ms": 0,
+  "host": {
+    "os": "Windows 11",
+    "architecture": "x86_64"
+  },
+  "processes": [
+    {
+      "name": "explorer.exe",
+      "image_path": "C:\\Windows\\explorer.exe",
+      "signature_status": "valid"
+    }
+  ],
+  "security_controls": {
+    "defender_realtime_enabled": true,
+    "tamper_protection_enabled": true,
+    "firewall_profiles": [
+      {
+        "name": "Private",
+        "enabled": true,
+        "default_inbound_action": "block"
+      }
+    ]
+  },
+  "persistence_entries": [],
+  "event_summary": {
+    "window_hours": 24,
+    "failed_logons": 0,
+    "new_local_accounts": 0
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "captured_at_unix_ms": 0,
+  "host": {
+    "os": "Windows 11",
+    "architecture": "x86_64"
+  },
+  "system_baseline": {
+    "logical_cpu_cores": 8,
+    "physical_cpu_cores": 4,
+    "cpu_mhz": 3200.0,
+    "uptime_hours": 48.0,
+    "ram_total_bytes": 17179869184,
+    "ram_available_bytes": 8589934592,
+    "ram_used_percent": 50.0,
+    "swap_used_percent": 0.0,
+    "process_count": 3,
+    "thread_count": 90,
+    "disk_count": 1,
+    "disk_total_bytes": 1000000000,
+    "disk_free_bytes": 500000000,
+    "network_interface_count": 2,
+    "network_interfaces_up": 2,
+    "network_bytes_sent": 4096,
+    "network_bytes_received": 8192,
+    "network_errors": 0
+  },
+  "processes": [
+    {
+      "name": "powershell.exe",
+      "image_path": "C:\\Users\\Public\\Downloads\\powershell.exe",
+      "parent_name": "winword.exe",
+      "command_line": "powershell.exe -EncodedCommand REDACTED-SYNTHETIC-EVIDENCE",
+      "signature_status": "invalid"
+    },
+    {
+      "name": "svchost.exe",
+      "image_path": "C:\\Users\\Public\\svchost.exe",
+      "parent_name": "services.exe",
+      "signature_status": "unknown"
+    },
+    {
+      "name": "sample.exe",
+      "image_path": "C:\\ProgramData\\IWSLab\\sample.exe",
+      "signature_status": "invalid"
+    }
+  ],
+  "network_connections": [
+    {
+      "status": "established",
+      "local_port": 50100,
+      "remote_ip": "8.8.8.8",
+      "remote_port": 4444,
+      "process_name": "sample.exe",
+      "image_path": "C:\\ProgramData\\IWSLab\\sample.exe"
+    },
+    {
+      "status": "established",
+      "local_port": 50101,
+      "remote_ip": "8.8.8.8",
+      "remote_port": 4444,
+      "process_name": "sample.exe",
+      "image_path": "C:\\ProgramData\\IWSLab\\sample.exe"
+    },
+    {
+      "status": "established",
+      "local_port": 50102,
+      "remote_ip": "8.8.8.8",
+      "remote_port": 4444,
+      "process_name": "sample.exe",
+      "image_path": "C:\\ProgramData\\IWSLab\\sample.exe"
+    },
+    {
+      "status": "listen",
+      "local_port": 445,
+      "process_name": "services.exe"
+    }
+  ],
+  "security_controls": {
+    "defender_realtime_enabled": true,
+    "tamper_protection_enabled": true,
+    "defender": {
+      "antivirus_enabled": true,
+      "realtime_protection_enabled": true,
+      "behavior_monitor_enabled": true,
+      "ioav_protection_enabled": true,
+      "network_inspection_enabled": true,
+      "tamper_protection_enabled": true,
+      "signature_age_days": 1,
+      "quick_scan_age_days": 2
+    },
+    "prefs": {
+      "maps_enabled": true,
+      "pua_protection_enabled": true,
+      "asr_block_rules": 6,
+      "controlled_folder_access_enabled": true,
+      "network_protection_enabled": true,
+      "exclusion_path_count": 1,
+      "exclusion_extension_count": 0,
+      "exclusion_process_count": 0
+    },
+    "firewall_profiles": [
+      {
+        "name": "Domain",
+        "enabled": true,
+        "default_inbound_action": "block"
+      },
+      {
+        "name": "Private",
+        "enabled": true,
+        "default_inbound_action": "block"
+      },
+      {
+        "name": "Public",
+        "enabled": true,
+        "default_inbound_action": "block"
+      }
+    ],
+    "hardening": {
+      "lsa_protection_enabled": true,
+      "credential_guard_enabled": true,
+      "wdigest_credentials_enabled": false,
+      "lm_compatibility_level": 5,
+      "smb1_enabled": false,
+      "script_block_logging_enabled": true,
+      "module_logging_enabled": true,
+      "powershell_transcription_enabled": true,
+      "uac_enabled": true,
+      "admin_consent_prompt_enabled": true,
+      "autorun_enabled": false,
+      "smartscreen_enabled": true,
+      "rdp_enabled": false,
+      "winrm_unencrypted_allowed": false,
+      "secure_boot_enabled": true,
+      "tpm_present": true
+    }
+  },
+  "persistence_entries": [
+    {
+      "name": "SyntheticUpdater",
+      "source": "run_key",
+      "target_path": "C:\\Users\\Public\\AppData\\Roaming\\Updater.exe",
+      "command": "powershell.exe -EncodedCommand REDACTED-SYNTHETIC-EVIDENCE",
+      "enabled": true
+    },
+    {
+      "name": "SyntheticScheduledTask",
+      "source": "scheduled_task",
+      "target_path": "C:\\Program Files\\IWSLab\\Updater.exe",
+      "enabled": true
+    }
+  ],
+  "event_summary": {
+    "window_hours": 24,
+    "failed_logons": 30,
+    "new_local_accounts": 1
+  },
+  "event_records": [
+    {
+      "category": "process_creation",
+      "image": "C:\\Windows\\System32\\powershell.exe",
+      "parent_image": "C:\\Program Files\\Microsoft Office\\WINWORD.EXE",
+      "command_line": "powershell.exe -EncodedCommand REDACTED-SYNTHETIC-EVIDENCE",
+      "signature_status": "invalid"
+    },
+    {
+      "category": "registry_event",
+      "target_object": "HKLM\\Software\\Policies\\Windows Defender\\Exclusions",
+      "details": "Synthetic registry event"
+    },
+    {
+      "category": "security_event",
+      "event_id": 1102
+    }
+  ],
+  "metric_history": {
+    "total_processes": [3, 3, 4, 3, 3],
+    "total_threads": [80, 82, 81, 79, 80],
+    "memory_used_percent": [40, 42, 41, 43, 39],
+    "total_connections": [2, 3, 2, 2, 2],
+    "listening_ports": [1, 1, 1, 1, 1],
+    "network_bytes_sent": [3200, 3300, 3100, 3400, 3200],
+    "network_bytes_received": [6000, 6100, 5900, 6200, 6000]
+  },
+  "collection_warnings": []
+}
