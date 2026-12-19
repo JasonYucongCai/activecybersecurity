@@ -1,26 +1,28 @@
 #!/usr/bin/env python3
 """PySide6 UI for the Kali WSL cybersecurity platform.
 
-Connects to the running `_subsystem/kali_win_core` HTTP service and displays
-the 16 Kali tool categories and the tools available inside the Kali WSL
-distribution. The UI never talks to WSL/Kali directly; it only uses the core.
+Imports `_subsystem/kali_win_core/python/kali_core.py` in-process and calls it
+directly (no local HTTP server). Displays the 16 Kali tool categories, the
+tools available inside the Kali WSL distribution, and the OWASP VWAD
+resources from `_spear/owasp`.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any, Callable
 
-from PySide6.QtCore import Qt, QThread, QTimer, Signal
-from PySide6.QtGui import QColor, QFont
+from PySide6.QtCore import Qt, QThread, QTimer, QUrl, Signal
+from PySide6.QtGui import QColor, QDesktopServices, QFont
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
     QCheckBox,
+    QComboBox,
     QFrame,
     QGridLayout,
     QGroupBox,
@@ -36,16 +38,21 @@ from PySide6.QtWidgets import (
     QPushButton,
     QSplitter,
     QStatusBar,
+    QTabWidget,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
     QWidget,
 )
 
-from core_client import CoreClient, CoreError
-
 REPO_ROOT = Path(__file__).resolve().parents[2]
-CORE_SCRIPT = REPO_ROOT / "_subsystem" / "kali_win_core" / "python" / "kali_core.py"
+CORE_PYTHON_DIR = REPO_ROOT / "_subsystem" / "kali_win_core" / "python"
+if str(CORE_PYTHON_DIR) not in sys.path:
+    sys.path.insert(0, str(CORE_PYTHON_DIR))
+import kali_core  # noqa: E402
+
+OWASP_RESOURCES_FILE = REPO_ROOT / "_spear" / "owasp" / "owasp_resources.json"
+OWASP_VWAD_URL = "https://vwad.owasp.org/?as="
 
 STYLE = """
 QMainWindow, QWidget { background-color: #0f1419; color: #d9e2ec; font-family: 'Segoe UI', sans-serif; font-size: 10pt; }
@@ -73,6 +80,12 @@ QGroupBox { border: 1px solid #243140; border-radius: 6px; margin-top: 10px; pad
 QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; color: #9fb3c8; }
 QSplitter::handle { background-color: #243140; }
 QCheckBox { spacing: 6px; color: #b8c7d9; }
+QTabWidget::pane { border: 1px solid #243140; border-radius: 6px; background-color: #0f1419; }
+QTabBar::tab { background-color: #151d26; color: #9fb3c8; padding: 8px 18px; border: 1px solid #243140; border-bottom: none; border-top-left-radius: 6px; border-top-right-radius: 6px; margin-right: 4px; font-weight: 600; }
+QTabBar::tab:selected { background-color: #1e3a5f; color: #ffffff; }
+QTabBar::tab:hover { color: #ffffff; }
+QComboBox { background-color: #151d26; border: 1px solid #2b3b4d; border-radius: 6px; padding: 6px 10px; color: #e6eef7; }
+QComboBox QAbstractItemView { background-color: #151d26; color: #e6eef7; selection-background-color: #1e3a5f; }
 """
 
 
@@ -92,17 +105,22 @@ class ApiThread(QThread):
 
 
 class MainWindow(QMainWindow):
-    def __init__(self, core_url: str) -> None:
+    def __init__(self) -> None:
         super().__init__()
         self.setWindowTitle("Kali Windows Cyber Security Platform")
         self.resize(1480, 920)
-        self.client = CoreClient(core_url)
         self._threads: list[ApiThread] = []
         self._closing = False
         self._online = False
         self._categories: list[dict[str, Any]] = []
         self._selected_category: str | None = None
         self._current_tools: list[dict[str, Any]] = []
+        self._owasp_registry: dict[str, Any] = {}
+        self._owasp_rows: list[dict[str, Any]] = []
+        self._owasp_timer = QTimer(self)
+        self._owasp_timer.setSingleShot(True)
+        self._owasp_timer.setInterval(200)
+        self._owasp_timer.timeout.connect(self.refresh_owasp_table)
         self._filter_timer = QTimer(self)
         self._filter_timer.setSingleShot(True)
         self._filter_timer.setInterval(350)
@@ -141,12 +159,8 @@ class MainWindow(QMainWindow):
         self.stat_installed = self._stat(stats, 3, "Installed")
         header_layout.addLayout(stats)
 
-        self.status_label = QLabel("Core offline", objectName="StatusOffline")
+        self.status_label = QLabel("Kali offline", objectName="StatusOffline")
         header_layout.addWidget(self.status_label)
-        self.start_core_button = QPushButton("Start Core", objectName="Secondary")
-        self.start_core_button.setToolTip("Launch _subsystem/kali_win_core/python/kali_core.py serve with this venv")
-        self.start_core_button.clicked.connect(self.start_core_service)
-        header_layout.addWidget(self.start_core_button)
         refresh_button = QPushButton("Refresh")
         refresh_button.clicked.connect(self.manual_refresh)
         header_layout.addWidget(refresh_button)
@@ -236,9 +250,212 @@ class MainWindow(QMainWindow):
         splitter.setStretchFactor(0, 0)
         splitter.setStretchFactor(1, 1)
         splitter.setSizes([330, 1120])
-        root_layout.addWidget(splitter, 1)
+
+        tools_tab = QWidget()
+        tools_tab_layout = QVBoxLayout(tools_tab)
+        tools_tab_layout.setContentsMargins(0, 0, 0, 0)
+        tools_tab_layout.addWidget(splitter, 1)
+
+        self.tabs = QTabWidget()
+        self.tabs.addTab(tools_tab, "Kali Tools")
+        self.tabs.addTab(self._build_owasp_tab(), "OWASP Resources")
+        root_layout.addWidget(self.tabs, 1)
         self.setStatusBar(QStatusBar())
-        self.statusBar().showMessage(f"Core URL: {self.client.base_url}")
+        self.statusBar().showMessage("In-process kali_win_core (no local server)")
+
+    # ------------------------------------------------------------ OWASP tab
+    def _build_owasp_tab(self) -> QWidget:
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        layout.setContentsMargins(12, 12, 12, 12)
+        layout.setSpacing(10)
+
+        top_row = QHBoxLayout()
+        self.owasp_search_box = QLineEdit()
+        self.owasp_search_box.setPlaceholderText("Search OWASP VWAD resources, technologies, descriptions...")
+        self.owasp_search_box.textChanged.connect(self._schedule_owasp_filter)
+        top_row.addWidget(self.owasp_search_box, 1)
+
+        self.owasp_collection_box = QComboBox()
+        self.owasp_collection_box.addItems(["All collections", "hosted", "online", "offline", "container", "mobile", "platform"])
+        self.owasp_collection_box.currentIndexChanged.connect(self._schedule_owasp_filter)
+        top_row.addWidget(self.owasp_collection_box)
+
+        self.owasp_open_button = QPushButton("Open selected URL")
+        self.owasp_open_button.clicked.connect(self.open_owasp_selected)
+        top_row.addWidget(self.owasp_open_button)
+        vwad_button = QPushButton("Open VWAD", objectName="Secondary")
+        vwad_button.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(OWASP_VWAD_URL)))
+        top_row.addWidget(vwad_button)
+        layout.addLayout(top_row)
+
+        self.owasp_summary = QLabel(f"Loading {OWASP_RESOURCES_FILE} ...")
+        self.owasp_summary.setStyleSheet("color: #8fa3b8;")
+        layout.addWidget(self.owasp_summary)
+
+        owasp_splitter = QSplitter(Qt.Vertical)
+        table_box = QGroupBox("OWASP Vulnerable Web Applications Directory (VWAD) resources")
+        table_layout = QVBoxLayout(table_box)
+        self.owasp_table = QTableWidget(0, 5)
+        self.owasp_table.setHorizontalHeaderLabels(["Name", "Collections", "Technologies", "Stars", "URL"])
+        self.owasp_table.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.owasp_table.setSelectionMode(QAbstractItemView.SingleSelection)
+        self.owasp_table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.owasp_table.setAlternatingRowColors(True)
+        self.owasp_table.verticalHeader().setVisible(False)
+        self.owasp_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeToContents)
+        self.owasp_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeToContents)
+        self.owasp_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeToContents)
+        self.owasp_table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeToContents)
+        self.owasp_table.horizontalHeader().setSectionResizeMode(4, QHeaderView.Stretch)
+        self.owasp_table.itemSelectionChanged.connect(self._owasp_selected)
+        self.owasp_table.cellDoubleClicked.connect(lambda _row, _column: self.open_owasp_selected())
+        table_layout.addWidget(self.owasp_table)
+        owasp_splitter.addWidget(table_box)
+
+        details_box = QGroupBox("Resource details")
+        details_layout = QVBoxLayout(details_box)
+        self.owasp_details = QPlainTextEdit()
+        self.owasp_details.setReadOnly(True)
+        self.owasp_details.setPlaceholderText("Select a resource to view its description, notes and links.")
+        details_layout.addWidget(self.owasp_details)
+        owasp_splitter.addWidget(details_box)
+        owasp_splitter.setStretchFactor(0, 4)
+        owasp_splitter.setStretchFactor(1, 2)
+        layout.addWidget(owasp_splitter, 1)
+
+        self.load_owasp_resources()
+        return tab
+
+    def load_owasp_resources(self) -> None:
+        try:
+            self._owasp_registry = json.loads(OWASP_RESOURCES_FILE.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            self.owasp_summary.setText(f"Could not load OWASP resources from {OWASP_RESOURCES_FILE}: {exc}")
+            return
+        self._owasp_rows = []
+        for hosted in self._owasp_registry.get("hosted_websites", []):
+            self._owasp_rows.append(
+                {
+                    "name": hosted.get("name", ""),
+                    "url": hosted.get("url", ""),
+                    "collections": ["hosted"],
+                    "technologies": [],
+                    "categories": [],
+                    "stars": None,
+                    "description": hosted.get("description", ""),
+                    "notes": "",
+                    "author": "",
+                    "references": None,
+                    "hosted": True,
+                }
+            )
+        for entry in self._owasp_registry.get("resources", []):
+            self._owasp_rows.append({**entry, "hosted": False})
+        self.refresh_owasp_table()
+
+    def _schedule_owasp_filter(self, *_args: Any) -> None:
+        self._owasp_timer.start()
+
+    def refresh_owasp_table(self) -> None:
+        if not self.owasp_table:
+            return
+        query = self.owasp_search_box.text().strip().lower()
+        collection = self.owasp_collection_box.currentText()
+        collection_filter = "" if collection.startswith("All") else collection
+        matched: list[dict[str, Any]] = []
+        for row in self._owasp_rows:
+            collections = [str(item).lower() for item in row.get("collections", [])]
+            if collection_filter and collection_filter not in collections:
+                continue
+            if query:
+                haystack = " ".join(
+                    str(row.get(field, "") or "")
+                    for field in ("name", "url", "description", "notes", "author", "slug")
+                ) + " " + " ".join(str(item) for item in row.get("technologies", [])) + " " + " ".join(str(item) for item in row.get("categories", []))
+                if query not in haystack.lower():
+                    continue
+            matched.append(row)
+        self.owasp_table.setRowCount(0)
+        self.owasp_table.setRowCount(len(matched))
+        for index, row in enumerate(matched):
+            values = [
+                str(row.get("name", "")),
+                ", ".join(row.get("collections", [])),
+                ", ".join(row.get("technologies", [])[:4]) + ("..." if len(row.get("technologies", [])) > 4 else ""),
+                "" if row.get("stars") is None else str(row.get("stars")),
+                str(row.get("url", "")),
+            ]
+            for column, value in enumerate(values):
+                item = QTableWidgetItem(value)
+                item.setData(Qt.UserRole, row)
+                if column == 0:
+                    font = QFont()
+                    font.setBold(True)
+                    item.setFont(font)
+                if row.get("hosted") and column == 1:
+                    item.setForeground(QColor("#6ee7b7"))
+                self.owasp_table.setItem(index, column, item)
+        source = self._owasp_registry.get("source", {})
+        counts = self._owasp_registry.get("counts", {})
+        self.owasp_summary.setText(
+            f"Showing {len(matched)} resources • registry total {counts.get('resources', len(self._owasp_rows))} apps + "
+            f"{counts.get('hosted_websites', 0)} hosted websites • source: {source.get('url', OWASP_VWAD_URL)} "
+            f"(fetched {source.get('fetched_at', 'n/a')})"
+        )
+        if matched:
+            self.owasp_table.selectRow(0)
+        else:
+            self.owasp_details.setPlainText("")
+
+    def _owasp_selected(self) -> None:
+        selected = self.owasp_table.selectedItems()
+        if not selected:
+            return
+        row = selected[0].row()
+        item = self.owasp_table.item(row, 0)
+        entry = item.data(Qt.UserRole) if item else None
+        if not isinstance(entry, dict):
+            return
+        lines = [
+            f"Name: {entry.get('name', '')}",
+            f"URL: {entry.get('url', '')}",
+            f"Collections: {', '.join(entry.get('collections', []))}",
+            f"Technologies: {', '.join(entry.get('technologies', [])) or '—'}",
+            f"Categories: {', '.join(entry.get('categories', [])) or '—'}",
+        ]
+        if entry.get("stars") is not None:
+            lines.append(f"GitHub stars: {entry.get('stars')}")
+        if entry.get("author"):
+            lines.append(f"Author: {entry.get('author')}")
+        if entry.get("last_contributed"):
+            lines.append(f"Last contributed: {entry.get('last_contributed')}")
+        lines.append("")
+        lines.append("Description:")
+        lines.append(str(entry.get("description") or "—"))
+        if entry.get("notes"):
+            lines.append("")
+            lines.append("Notes:")
+            lines.append(str(entry.get("notes")))
+        references = entry.get("references")
+        if references:
+            lines.append("")
+            lines.append("References:")
+            if isinstance(references, list):
+                lines.extend(f"  - {item}" for item in references)
+            else:
+                lines.append(f"  - {references}")
+        self.owasp_details.setPlainText("\n".join(lines))
+
+    def open_owasp_selected(self) -> None:
+        selected = self.owasp_table.selectedItems()
+        if not selected:
+            return
+        item = self.owasp_table.item(selected[0].row(), 0)
+        entry = item.data(Qt.UserRole) if item else None
+        url = entry.get("url") if isinstance(entry, dict) else None
+        if url:
+            QDesktopServices.openUrl(QUrl(str(url)))
 
     def _stat(self, layout: QGridLayout, column: int, caption: str) -> QLabel:
         value = QLabel("—", objectName="StatValue")
@@ -292,6 +509,7 @@ class MainWindow(QMainWindow):
         self._closing = True
         self._status_timer.stop()
         self._filter_timer.stop()
+        self._owasp_timer.stop()
         self.wait_for_threads(4000)
         super().closeEvent(event)
 
@@ -550,11 +768,13 @@ def smoke_test(core_url: str) -> int:
     window._closing = True
     window._status_timer.stop()
     window._filter_timer.stop()
+    window._owasp_timer.stop()
     window.wait_for_threads(4000)
     online = window._online
     tools = len(window._current_tools)
-    print(f"UI smoke test finished. online={online} tools={tools} timed_out={timed_out}")
-    return 0 if online and not timed_out else 1
+    owasp = len(window._owasp_rows)
+    print(f"UI smoke test finished. online={online} tools={tools} owasp_resources={owasp} timed_out={timed_out}")
+    return 0 if online and not timed_out and owasp > 0 else 1
 
 
 def main(argv: list[str] | None = None) -> int:

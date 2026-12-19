@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Kali WSL core service.
+"""Kali WSL core.
 
 Python orchestration layer that controls the installed Kali Linux WSL
-distribution through wsl.exe and the compiled C++ native bridge. No Win-KeX or
-desktop environment is required. Runs on Windows Python or directly inside Kali.
+distribution through wsl.exe and the compiled C++ native bridge. No Win-KeX,
+desktop environment or local HTTP server is required: the PySide6 UI and the
+agent loops import this module and call its functions directly in-process.
+Runs on Windows Python or directly inside Kali.
 """
 
 from __future__ import annotations
@@ -15,18 +17,14 @@ import subprocess
 import sys
 import threading
 import time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlparse
 
 VERSION = "1.0.0"
 SERVICE = "kali_win_core"
 DEFAULT_DISTRO = os.environ.get("KALI_WIN_DISTRO", "kali-linux")
 DEFAULT_USER = os.environ.get("KALI_WIN_USER", "pallas")
 DEFAULT_BRIDGE = os.environ.get("KALI_WIN_BRIDGE", "/home/pallas/.local/bin/kali_bridge")
-DEFAULT_HOST = os.environ.get("KALI_CORE_HOST", "127.0.0.1")
-DEFAULT_PORT = int(os.environ.get("KALI_CORE_PORT", "8765"))
 REPO_ROOT = Path(__file__).resolve().parents[3]
 TOOLS_ROOT = REPO_ROOT / "_tools"
 CATEGORIES_FILE = TOOLS_ROOT / "categories.json"
@@ -258,6 +256,34 @@ def run_command(arguments: list[str], timeout: float = 120.0) -> dict[str, Any]:
     return payload
 
 
+def categories_payload(force: bool = False) -> dict[str, Any]:
+    inventory = get_inventory(force)
+    categories = get_categories(force)
+    return {
+        "service": SERVICE,
+        "total": len(categories),
+        "tools_total": inventory.get("total", 0),
+        "tools_available": inventory.get("available", 0),
+        "tools_installed": inventory.get("installed", 0),
+        "categories": categories,
+    }
+
+
+def refresh_core() -> dict[str, Any]:
+    invalidate_cache()
+    return core_status(force=True)
+
+
+def run_command_text(command: str, timeout: float = 120.0) -> dict[str, Any]:
+    import shlex
+
+    arguments = shlex.split(command)
+    if not arguments:
+        raise WslError("No command supplied")
+    timeout = max(1.0, min(float(timeout), 300.0))
+    return run_command(arguments, timeout=timeout)
+
+
 def write_manifests() -> dict[str, Any]:
     """Write a live tools.json manifest into each _tools/<category> folder."""
     inventory = get_inventory(force=True)
@@ -318,136 +344,6 @@ def start_wsl() -> dict[str, Any]:
     return core_status(force=True)
 
 
-class CoreHandler(BaseHTTPRequestHandler):
-    server_version = f"KaliWinCore/{VERSION}"
-
-    def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
-        sys.stderr.write(f"[{time.strftime('%H:%M:%S')}] {format % args}\n")
-
-    def send_json(self, status_code: int, payload: Any) -> None:
-        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-        self.send_response(status_code)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(body)
-
-    def read_json(self) -> dict[str, Any]:
-        length = int(self.headers.get("Content-Length", "0") or 0)
-        if length <= 0:
-            return {}
-        if length > 1024 * 1024:
-            raise ValueError("Request body too large")
-        raw = self.rfile.read(length)
-        return json.loads(raw.decode("utf-8"))
-
-    def do_OPTIONS(self) -> None:  # noqa: N802
-        self.send_response(204)
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        self.end_headers()
-
-    def do_GET(self) -> None:  # noqa: N802
-        try:
-            parsed = urlparse(self.path)
-            path = parsed.path.rstrip("/") or "/"
-            query = parse_qs(parsed.query)
-            if path == "/api/health":
-                self.send_json(200, {"status": "ok", "service": SERVICE, "version": VERSION, "timestamp": time.time()})
-                return
-            if path == "/api/status":
-                self.send_json(200, core_status(force=query.get("refresh", ["0"])[0] in ("1", "true")))
-                return
-            if path == "/api/sysinfo":
-                self.send_json(200, wsl_sysinfo())
-                return
-            if path == "/api/categories":
-                force = query.get("refresh", ["0"])[0] in ("1", "true")
-                inventory = get_inventory(force)
-                self.send_json(
-                    200,
-                    {
-                        "service": SERVICE,
-                        "total": len(load_categories()),
-                        "tools_total": inventory.get("total", 0),
-                        "tools_available": inventory.get("available", 0),
-                        "tools_installed": inventory.get("installed", 0),
-                        "categories": get_categories(force=force),
-                    },
-                )
-                return
-            if path == "/api/tools":
-                category = query.get("category", [None])[0]
-                search = query.get("search", [None])[0]
-                available_only = query.get("available", ["0"])[0] in ("1", "true", "yes")
-                force = query.get("refresh", ["0"])[0] in ("1", "true")
-                payload = get_tools(category, search, available_only, force)
-                payload["service"] = SERVICE
-                payload["category"] = category
-                self.send_json(200, payload)
-                return
-            if path == "/api/packages":
-                self.send_json(200, bridge_call("--packages", timeout=60.0))
-                return
-            self.send_json(404, {"error": "not found", "path": path})
-        except WslError as exc:
-            self.send_json(503, {"error": str(exc), "service": SERVICE})
-        except Exception as exc:  # noqa: BLE001
-            self.send_json(500, {"error": str(exc), "service": SERVICE})
-
-    def do_POST(self) -> None:  # noqa: N802
-        try:
-            parsed = urlparse(self.path)
-            path = parsed.path.rstrip("/") or "/"
-            if path == "/api/refresh":
-                invalidate_cache()
-                self.send_json(200, core_status(force=True))
-                return
-            if path == "/api/manifests":
-                self.send_json(200, write_manifests())
-                return
-            if path == "/api/wsl/start":
-                self.send_json(200, start_wsl())
-                return
-            if path == "/api/run":
-                payload = self.read_json()
-                command = payload.get("command")
-                if isinstance(command, str):
-                    import shlex
-
-                    arguments = shlex.split(command)
-                elif isinstance(command, list) and all(isinstance(item, str) for item in command):
-                    arguments = command
-                else:
-                    raise ValueError("command must be a string or list of strings")
-                timeout = float(payload.get("timeout", 120.0))
-                timeout = max(1.0, min(timeout, 300.0))
-                self.send_json(200, run_command(arguments, timeout=timeout))
-                return
-            self.send_json(404, {"error": "not found", "path": path})
-        except (ValueError, json.JSONDecodeError) as exc:
-            self.send_json(400, {"error": str(exc), "service": SERVICE})
-        except WslError as exc:
-            self.send_json(503, {"error": str(exc), "service": SERVICE})
-        except Exception as exc:  # noqa: BLE001
-            self.send_json(500, {"error": str(exc), "service": SERVICE})
-
-
-def serve(host: str, port: int) -> int:
-    server = ThreadingHTTPServer((host, port), CoreHandler)
-    print(f"{SERVICE} {VERSION} listening on http://{host}:{port} (WSL distro: {DEFAULT_DISTRO})", flush=True)
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("Shutting down.", flush=True)
-    finally:
-        server.server_close()
-    return 0
-
-
 def print_json(payload: Any) -> None:
     print(json.dumps(payload, indent=2, ensure_ascii=False))
 
@@ -455,10 +351,6 @@ def print_json(payload: Any) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command")
-
-    serve_parser = sub.add_parser("serve", help="Run the local HTTP core service")
-    serve_parser.add_argument("--host", default=DEFAULT_HOST)
-    serve_parser.add_argument("--port", type=int, default=DEFAULT_PORT)
 
     sub.add_parser("status", help="Show WSL/Kali core status")
     sub.add_parser("sysinfo", help="Show Kali system information")
@@ -484,8 +376,6 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     command = args.command or "status"
     try:
-        if command == "serve":
-            return serve(args.host, args.port)
         if command == "status":
             print_json(core_status())
             return 0

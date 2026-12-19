@@ -6,6 +6,10 @@ Kali tools discovered by the C++ bridge once the core has been started.
 
 ## Features
 
+- **OWASP Resources tab** listing the 227 OWASP Vulnerable Web Applications
+  Directory (VWAD) apps/labs plus the 5 openly hosted practice websites from
+  [`_spear/owasp`](../../_spear/owasp/README.md), with search, collection
+  filter, details panel and "Open selected URL" / "Open VWAD" buttons.
 - Live core connection status and Kali system summary (distro, kernel, user,
   host, categories, tools found/available/installed).
 - The 16 MITRE-aligned Kali tool categories created under `_tools`.

@@ -55,3 +55,7 @@ env/
 .env
 .env.*
 !.env.example
+
+# Actual token/credential info file for the IPP LLM backend.
+IWS_IPP_LLM_backend/.env.json
+IWS_IPP_LLM_backend/.env.json.*
