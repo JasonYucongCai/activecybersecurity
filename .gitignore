@@ -19,16 +19,37 @@ Desktop.ini
 # Rust build output at any level.
 target/
 
+# C/C++ and CMake build output.
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+
 # Runtime state stays local.
 runtime/
 
-# Python runtime.
+# External repositories and reference source checkouts.
+_source/
+
+# Python runtime and the single project virtual environment.
 __pycache__/
 *.py[cod]
 *.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .venv/
+/.venv/
 venv/
 env/
+
+# Local IDE and editor state.
+.vscode/
+.idea/
+
+# Local logs and generated reports.
+*.log
 
 # Environment / secrets.
 .env

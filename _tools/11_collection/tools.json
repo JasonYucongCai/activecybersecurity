@@ -1,0 +1,196 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "11_collection",
+    "name": "Collection",
+    "kali_menu_name": "11 - Collection",
+    "description": "Collection, harvesting and steganography/cryptography support tools."
+  },
+  "total": 15,
+  "available": 14,
+  "installed": 14,
+  "tools": [
+    {
+      "id": "kali-copy-router-config.pl",
+      "name": "copy-router-config.pl",
+      "package": "copy-router-config",
+      "command": "/usr/bin/copy-router-config.pl",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-cisco-tools",
+        "kali-collection"
+      ],
+      "comment": "Copies Cisco configs via SNMP"
+    },
+    {
+      "id": "ettercap-text-only",
+      "name": "ettercap",
+      "package": "ettercap-text-only",
+      "command": "ettercap -h",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-collection"
+      ],
+      "comment": "Multipurpose sniffer/content filter for man in the middle attacks"
+    },
+    {
+      "id": "ettercap",
+      "name": "ettercap-pkexec",
+      "package": "ettercap-graphical",
+      "command": "/usr/bin/ettercap-pkexec",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-collection"
+      ],
+      "comment": "Graphical pkexec-based launcher for ettercap"
+    },
+    {
+      "id": "kali-evilginx2",
+      "name": "evilginx2",
+      "package": "evilginx2",
+      "command": "/usr/bin/evilginx2",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-collection"
+      ],
+      "comment": "man-in-the-middle attack framework"
+    },
+    {
+      "id": "kali-ferret-sidejack",
+      "name": "ferret-sidejack",
+      "package": "ferret-sidejack",
+      "command": "ferret-sidejack -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-collection"
+      ],
+      "comment": "Monitors data and extracts interesting data"
+    },
+    {
+      "id": "kali-fiked",
+      "name": "fiked",
+      "package": "fiked",
+      "command": "fiked -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-collection"
+      ],
+      "comment": "A fake IKE PSK+XAUTH daemon based on vpnc"
+    },
+    {
+      "id": "kali-fluxion",
+      "name": "fluxion",
+      "package": "fluxion",
+      "command": "sudo fluxion",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-collection"
+      ],
+      "comment": "Fluxion is a security auditing and social-engineering research tool"
+    },
+    {
+      "id": "kali-hamster-sidejack",
+      "name": "hamster-sidejack",
+      "package": "hamster-sidejack",
+      "command": "/usr/bin/hamster-sidejack",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-collection"
+      ],
+      "comment": "Sidejacking tool"
+    },
+    {
+      "id": "kali-httrack",
+      "name": "httrack",
+      "package": "httrack",
+      "command": "/usr/bin/httrack",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-collection"
+      ],
+      "comment": "Offline browser : copy websites to a local directory"
+    },
+    {
+      "id": "kali-mitm6",
+      "name": "mitm6",
+      "package": "mitm6",
+      "command": "mitm6 -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-collection"
+      ],
+      "comment": "pwning IPv4 via IPv6"
+    },
+    {
+      "id": "kali-mitmproxy",
+      "name": "mitmproxy",
+      "package": "mitmproxy",
+      "command": "mitmproxy -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-collection"
+      ],
+      "comment": "SSL-capable man-in-the-middle HTTP proxy"
+    },
+    {
+      "id": "kali-ssldump",
+      "name": "ssldump",
+      "package": "ssldump",
+      "command": "ssldump -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-collection"
+      ],
+      "comment": "Dump SSL traffic on a network"
+    },
+    {
+      "id": "kali-sslsniff",
+      "name": "sslsniff",
+      "package": "sslsniff",
+      "command": "/usr/bin/sslsniff",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-collection"
+      ],
+      "comment": "SSL/TLS man-in-the-middle attack tool"
+    },
+    {
+      "id": "kali-sslsplit",
+      "name": "sslsplit",
+      "package": "sslsplit",
+      "command": "sslsplit -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-collection"
+      ],
+      "comment": "- transparent SSL/TLS interception"
+    },
+    {
+      "id": "kali-wifipumpkin3",
+      "name": "wifipumpkin3",
+      "package": "wifipumpkin3",
+      "command": "wifipumpkin3 -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-collection"
+      ],
+      "comment": "Powerful framework for rogue access point attack"
+    }
+  ]
+}

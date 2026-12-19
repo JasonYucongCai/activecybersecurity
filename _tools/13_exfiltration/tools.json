@@ -1,0 +1,66 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "13_exfiltration",
+    "name": "Exfiltration",
+    "kali_menu_name": "13 - Exfiltration",
+    "description": "Exfiltration and data-transfer tooling."
+  },
+  "total": 4,
+  "available": 4,
+  "installed": 4,
+  "tools": [
+    {
+      "id": "kali-goshs",
+      "name": "goshs",
+      "package": "goshs",
+      "command": "goshs -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-exfiltration"
+      ],
+      "comment": "SimpleHTTPServer written in Go"
+    },
+    {
+      "id": "kali-impacket-mssqlclient",
+      "name": "impacket-mssqlclient",
+      "package": "python3-impacket",
+      "command": "impacket-mssqlclient -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-databases",
+        "kali-lateral-movement",
+        "kali-exfiltration"
+      ],
+      "comment": "Python3 module to easily build and dissect network protocols"
+    },
+    {
+      "id": "kali-netcat",
+      "name": "netcat",
+      "package": "netcat-traditional",
+      "command": "netcat -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-non-application-layer-protocol",
+        "kali-exfiltration"
+      ],
+      "comment": "TCP/IP swiss army knife"
+    },
+    {
+      "id": "kali-raven",
+      "name": "raven",
+      "package": "raven",
+      "command": "raven -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-exfiltration"
+      ],
+      "comment": "Python tool that extends the capabilities of the http.server Python module"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "schema": "kali_win_core.tools.categories.v1",
+  "generated_from": "Kali Linux 2026.4 MITRE-aligned menu (applications-merged/kali-applications.menu)",
+  "categories": [
+    {
+      "id": "01_reconnaissance",
+      "order": 1,
+      "folder": "_tools/01_reconnaissance",
+      "name": "Reconnaissance",
+      "kali_menu_name": "01 - Reconnaissance",
+      "description": "Host, identity, network and DNS information gathering; web and vulnerability scanning; Bluetooth, WiFi and radio-frequency reconnaissance.",
+      "kali_categories": [
+        "kali-reconnaissance",
+        "kali-host-information",
+        "kali-identity-information",
+        "kali-network-information",
+        "kali-network-information-dns",
+        "kali-web-scanning",
+        "kali-vulnerability-scanning",
+        "kali-web-vulnerability-scanning",
+        "kali-bluetooth",
+        "kali-wifi",
+        "kali-radio-frequency"
+      ],
+      "apt_metapackages": [
+        "kali-tools-information-gathering",
+        "kali-tools-identify",
+        "kali-tools-802-11",
+        "kali-tools-bluetooth"
+      ]
+    },
+    {
+      "id": "02_resource_development",
+      "order": 2,
+      "folder": "_tools/02_resource_development",
+      "name": "Resource Development",
+      "kali_menu_name": "02 - Resource Development",
+      "description": "Tooling, payload, infrastructure and reverse-engineering resources used to prepare operations.",
+      "kali_categories": ["kali-resource-development"],
+      "apt_metapackages": ["kali-tools-reverse-engineering", "kali-tools-fuzzing"]
+    },
+    {
+      "id": "03_initial_access",
+      "order": 3,
+      "folder": "_tools/03_initial_access",
+      "name": "Initial Access",
+      "kali_menu_name": "03 - Initial Access",
+      "description": "Exploitation and social-engineering tools for gaining an initial foothold in authorized environments.",
+      "kali_categories": ["kali-initial-access"],
+      "apt_metapackages": ["kali-tools-exploitation", "kali-tools-social-engineering", "kali-tools-web"]
+    },
+    {
+      "id": "04_execution",
+      "order": 4,
+      "folder": "_tools/04_execution",
+      "name": "Execution",
+      "kali_menu_name": "04 - Execution",
+      "description": "Local and remote execution, payload delivery and command-running tools.",
+      "kali_categories": ["kali-execution"],
+      "apt_metapackages": ["kali-tools-exploitation"]
+    },
+    {
+      "id": "05_persistence",
+      "order": 5,
+      "folder": "_tools/05_persistence",
+      "name": "Persistence",
+      "kali_menu_name": "05 - Persistence",
+      "description": "Persistence and backdoor tooling.",
+      "kali_categories": ["kali-persistence"],
+      "apt_metapackages": ["kali-tools-post-exploitation"]
+    },
+    {
+      "id": "06_privilege_escalation",
+      "order": 6,
+      "folder": "_tools/06_privilege_escalation",
+      "name": "Privilege Escalation",
+      "kali_menu_name": "06 - Privilege Escalation",
+      "description": "Local and domain privilege-escalation tooling.",
+      "kali_categories": ["kali-privilege-escalation"],
+      "apt_metapackages": ["kali-tools-post-exploitation"]
+    },
+    {
+      "id": "07_defense_evasion",
+      "order": 7,
+      "folder": "_tools/07_defense_evasion",
+      "name": "Defense Evasion",
+      "kali_menu_name": "07 - Defense Evasion",
+      "description": "Evasion, pass-the-hash, obfuscation and payload-loading tools.",
+      "kali_categories": ["kali-defense-evasion", "kali-pass-the-hash"],
+      "apt_metapackages": ["kali-tools-post-exploitation", "kali-tools-crypto-stego"]
+    },
+    {
+      "id": "08_credential_access",
+      "order": 8,
+      "folder": "_tools/08_credential_access",
+      "name": "Credential Access",
+      "kali_menu_name": "08 - Credential Access",
+      "description": "Credential dumping, hash identification, password profiling and wordlists, brute force, password cracking, keyloggers and Kerberoasting.",
+      "kali_categories": [
+        "kali-credential-access",
+        "kali-os-credential-dumping",
+        "kali-hash-identification",
+        "kali-password-profiling-wordlists",
+        "kali-brute-force",
+        "kali-password-cracking",
+        "kali-unsecured-credentials",
+        "kali-wifi-credential-access",
+        "kali-keylogger",
+        "kali-voip-credential-access",
+        "kali-nfc",
+        "kali-kerberoasting"
+      ],
+      "apt_metapackages": ["kali-tools-passwords"]
+    },
+    {
+      "id": "09_discovery",
+      "order": 9,
+      "folder": "_tools/09_discovery",
+      "name": "Discovery",
+      "kali_menu_name": "09 - Discovery",
+      "description": "Network service, SSL/TLS, SNMP, sniffing, remote system, account, share, process, configuration, database, SMTP, Cisco, Active Directory and VoIP discovery.",
+      "kali_categories": [
+        "kali-discovery",
+        "kali-network-service-discovery",
+        "kali-ssl-tls",
+        "kali-snmp",
+        "kali-network-sniffing",
+        "kali-remote-system-discovery",
+        "kali-account-discovery",
+        "kali-network-share-discovery",
+        "kali-process-discovery",
+        "kali-system-network-configuration-discovery",
+        "kali-network-security-appliances",
+        "kali-databases",
+        "kali-smtp",
+        "kali-cisco-tools",
+        "kali-active-directory",
+        "kali-voip"
+      ],
+      "apt_metapackages": ["kali-tools-database", "kali-tools-sniffing-spoofing"]
+    },
+    {
+      "id": "10_lateral_movement",
+      "order": 10,
+      "folder": "_tools/10_lateral_movement",
+      "name": "Lateral Movement",
+      "kali_menu_name": "10 - Lateral Movement",
+      "description": "Pass-the-hash and remote movement tooling.",
+      "kali_categories": ["kali-lateral-movement", "kali-pass-the-hash"],
+      "apt_metapackages": ["kali-tools-post-exploitation"]
+    },
+    {
+      "id": "11_collection",
+      "order": 11,
+      "folder": "_tools/11_collection",
+      "name": "Collection",
+      "kali_menu_name": "11 - Collection",
+      "description": "Collection, harvesting and steganography/cryptography support tools.",
+      "kali_categories": ["kali-collection"],
+      "apt_metapackages": ["kali-tools-crypto-stego"]
+    },
+    {
+      "id": "12_command_and_control",
+      "order": 12,
+      "folder": "_tools/12_command_and_control",
+      "name": "Command and Control",
+      "kali_menu_name": "12 - Command and Control",
+      "description": "C2 frameworks, application-layer and non-application-layer protocols, and protocol tunneling.",
+      "kali_categories": [
+        "kali-command-and-control",
+        "kali-application-layer-protocol",
+        "kali-non-application-layer-protocol",
+        "kali-protocol-tunneling"
+      ],
+      "apt_metapackages": ["kali-tools-voip", "kali-tools-windows-resources"]
+    },
+    {
+      "id": "13_exfiltration",
+      "order": 13,
+      "folder": "_tools/13_exfiltration",
+      "name": "Exfiltration",
+      "kali_menu_name": "13 - Exfiltration",
+      "description": "Exfiltration and data-transfer tooling.",
+      "kali_categories": ["kali-exfiltration"],
+      "apt_metapackages": ["kali-tools-post-exploitation"]
+    },
+    {
+      "id": "14_impact",
+      "order": 14,
+      "folder": "_tools/14_impact",
+      "name": "Impact",
+      "kali_menu_name": "14 - Impact",
+      "description": "Impact testing, stress and disruption tools.",
+      "kali_categories": ["kali-impact"],
+      "apt_metapackages": ["kali-tools-fuzzing", "kali-tools-gpu"]
+    },
+    {
+      "id": "15_forensics",
+      "order": 15,
+      "folder": "_tools/15_forensics",
+      "name": "Forensics",
+      "kali_menu_name": "15 - Forensics",
+      "description": "Digital forensics, forensic carving, forensic imaging, PDF forensics and the Sleuth Kit suite.",
+      "kali_categories": [
+        "kali-forensics",
+        "kali-digital-forensics",
+        "kali-forensic-carving-tools",
+        "kali-forensic-imaging-tools",
+        "kali-pdf-forensics-tools",
+        "kali-sleuth-kit-suite"
+      ],
+      "apt_metapackages": ["kali-tools-forensics", "kali-tools-recover"]
+    },
+    {
+      "id": "16_services_and_other_tools",
+      "order": 16,
+      "folder": "_tools/16_services_and_other_tools",
+      "name": "Services and Other Tools",
+      "kali_menu_name": "16 - Services and Other Tools",
+      "description": "Reporting tools, laboratories, system services and Kali/OffSec links.",
+      "kali_categories": [
+        "kali-services-and-other-tools",
+        "kali-reporting-tools",
+        "kali-laboratories",
+        "kali-system-services",
+        "kali-kali-offsec-links"
+      ],
+      "apt_metapackages": ["kali-tools-reporting", "kali-tools-protect", "kali-tools-detect", "kali-tools-respond"]
+    }
+  ]
+}

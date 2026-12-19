@@ -1,0 +1,1124 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "09_discovery",
+    "name": "Discovery",
+    "kali_menu_name": "09 - Discovery",
+    "description": "Network service, SSL/TLS, SNMP, sniffing, remote system, account, share, process, configuration, database, SMTP, Cisco, Active Directory and VoIP discovery."
+  },
+  "total": 88,
+  "available": 88,
+  "installed": 87,
+  "tools": [
+    {
+      "id": "kali-0trace.sh",
+      "name": "0trace.sh",
+      "package": "0trace",
+      "command": "/usr/bin/0trace.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-system-network-configuration-discovery"
+      ],
+      "comment": "traceroute tool that can run within an existing TCP connection"
+    },
+    {
+      "id": "kali-above",
+      "name": "above",
+      "package": "above",
+      "command": "above -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-sniffing"
+      ],
+      "comment": "Network security sniffer for finding vulnerabilities in the network"
+    },
+    {
+      "id": "kali-amass",
+      "name": "amass",
+      "package": "amass",
+      "command": "amass -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-network-service-discovery",
+        "kali-discovery",
+        "kali-identify"
+      ],
+      "comment": "In-depth DNS Enumeration and Network Mapping"
+    },
+    {
+      "id": "kali-apache-users",
+      "name": "apache-users",
+      "package": "apache-users",
+      "command": "/usr/bin/apache-users",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-account-discovery"
+      ],
+      "comment": "Enumerate usernames on systems with Apache UserDir module"
+    },
+    {
+      "id": "kali-arp-scan",
+      "name": "arp-scan",
+      "package": "arp-scan",
+      "command": "arp-scan -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-remote-system-discovery"
+      ],
+      "comment": "Send ARP requests to target hosts and display responses"
+    },
+    {
+      "id": "kali-arping",
+      "name": "arping",
+      "package": "arping",
+      "command": "arping --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-remote-system-discovery",
+        "kali-discovery"
+      ],
+      "comment": "Sends arp and/or ip pings to a given host"
+    },
+    {
+      "id": "kali-iputils-arping",
+      "name": "arping",
+      "package": "iputils-arping",
+      "command": "/usr/sbin/arping",
+      "available": true,
+      "installed": false,
+      "kali_categories": [
+        "kali-remote-system-discovery"
+      ],
+      "comment": "Sends arp and/or ip pings to a given host"
+    },
+    {
+      "id": "kali-arpspoof",
+      "name": "arpspoof",
+      "package": "dsniff",
+      "command": "sudo arpspoof",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-sniffing"
+      ],
+      "comment": "Intercept packets on a switched LAN"
+    },
+    {
+      "id": "kali-arpwatch",
+      "name": "arpwatch",
+      "package": "arpwatch",
+      "command": "arpwatch -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-remote-system-discovery"
+      ],
+      "comment": "Keep track of ethernet/ip address pairings"
+    },
+    {
+      "id": "kali-ass",
+      "name": "ass",
+      "package": "irpas",
+      "command": "/usr/sbin/ass",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-system-network-configuration-discovery"
+      ],
+      "comment": "Autonomous system scanner"
+    },
+    {
+      "id": "kali-atk6-thcping6",
+      "name": "atk6-thcping6",
+      "package": "thc-ipv6",
+      "command": "atk6-thcping6 -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-remote-system-discovery"
+      ],
+      "comment": "The Hacker Choice's IPv6 Attack Toolkit"
+    },
+    {
+      "id": "kali-autorecon",
+      "name": "autorecon",
+      "package": "autorecon",
+      "command": "autorecon --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-network-service-discovery"
+      ],
+      "comment": "Multi-threaded network reconnaissance tool"
+    },
+    {
+      "id": "kali-azurehound",
+      "name": "azurehound",
+      "package": "azurehound",
+      "command": "/usr/bin/azurehound",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-active-directory"
+      ],
+      "comment": "BloodHound data collector for Microsoft Azure (program)"
+    },
+    {
+      "id": "kali-bloodhound-ce-python",
+      "name": "bloodhound-ce-python",
+      "package": "bloodhound-ce-python",
+      "command": "bloodhound-ce-python -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-active-directory"
+      ],
+      "comment": "Python based ingestor for BloodHound CE"
+    },
+    {
+      "id": "kali-bloodhound-python",
+      "name": "bloodhound-python",
+      "package": "bloodhound.py",
+      "command": "bloodhound-python -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-active-directory"
+      ],
+      "comment": "ingestor for BloodHound, based on Impacket (Python 3)"
+    },
+    {
+      "id": "kali-bloodhound-start",
+      "name": "bloodhound-start",
+      "package": "bloodhound",
+      "command": "/usr/bin/bloodhound-start",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-active-directory",
+        "kali-discovery",
+        "kali-system-services"
+      ],
+      "comment": "Six Degrees of Domain Admin, BloodHound CE"
+    },
+    {
+      "id": "kali-braa",
+      "name": "braa",
+      "package": "braa",
+      "command": "braa -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-snmp"
+      ],
+      "comment": "Mass SNMP scanner"
+    },
+    {
+      "id": "kali-cge.pl",
+      "name": "cge.pl",
+      "package": "cisco-global-exploiter",
+      "command": "/usr/bin/cge.pl",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-cisco-tools"
+      ],
+      "comment": "Simple and fast Cisco exploitation tool"
+    },
+    {
+      "id": "kali-cisco-ocs",
+      "name": "cisco-ocs",
+      "package": "cisco-ocs",
+      "command": "/usr/bin/cisco-ocs",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-cisco-tools"
+      ],
+      "comment": "Mass Cisco scanner"
+    },
+    {
+      "id": "kali-cisco-torch",
+      "name": "cisco-torch",
+      "package": "cisco-torch",
+      "command": "cisco-torch --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-cisco-tools"
+      ],
+      "comment": "Cisco device scanner"
+    },
+    {
+      "id": "kali-copy-router-config.pl",
+      "name": "copy-router-config.pl",
+      "package": "copy-router-config",
+      "command": "/usr/bin/copy-router-config.pl",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-cisco-tools",
+        "kali-collection"
+      ],
+      "comment": "Copies Cisco configs via SNMP"
+    },
+    {
+      "id": "kali-crackmapexec",
+      "name": "crackmapexec",
+      "package": "crackmapexec",
+      "command": "crackmapexec -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-brute-force",
+        "kali-network-share-discovery",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "Swiss army knife for pentesting networks"
+    },
+    {
+      "id": "kali-darkstat",
+      "name": "darkstat",
+      "package": "darkstat",
+      "command": "darkstat --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-sniffing"
+      ],
+      "comment": "Network statistics gatherer"
+    },
+    {
+      "id": "kali-dnschef",
+      "name": "dnschef",
+      "package": "dnschef",
+      "command": "dnschef -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-sniffing"
+      ],
+      "comment": "DNS proxy for penetration testers"
+    },
+    {
+      "id": "driftnet",
+      "name": "driftnet",
+      "package": "driftnet",
+      "command": "driftnet -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-sniffing"
+      ],
+      "comment": "Capture images from network traffic and display them in an X window; optionally, capture audio streams and play them."
+    },
+    {
+      "id": "kali-enum4linux",
+      "name": "enum4linux",
+      "package": "enum4linux",
+      "command": "enum4linux -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-share-discovery",
+        "kali-discovery"
+      ],
+      "comment": "Enumerates info from Windows and Samba systems"
+    },
+    {
+      "id": "kali-enum4linux-ng",
+      "name": "enum4linux-ng",
+      "package": "enum4linux-ng",
+      "command": "enum4linux-ng -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-share-discovery"
+      ],
+      "comment": "Next generation version of enum4linux"
+    },
+    {
+      "id": "kali-fierce",
+      "name": "fierce",
+      "package": "fierce",
+      "command": "fierce -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-remote-system-discovery",
+        "kali-discovery"
+      ],
+      "comment": "DNS scanner that helps locate non-contiguous IP space and hostnames against specified domains."
+    },
+    {
+      "id": "kali-firewalk",
+      "name": "firewalk",
+      "package": "firewalk",
+      "command": "firewalk -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-security-appliances"
+      ],
+      "comment": "Active Reconnaissance Network Security Tool with Extreme Prejudice"
+    },
+    {
+      "id": "kali-fping",
+      "name": "fping",
+      "package": "fping",
+      "command": "fping -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-remote-system-discovery"
+      ],
+      "comment": "Send ICMP ECHO_REQUEST packets to network hosts"
+    },
+    {
+      "id": "kali-hexinject",
+      "name": "hexinject",
+      "package": "hexinject",
+      "command": "hexinject -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-sniffing"
+      ],
+      "comment": "Versatile packet injector and sniffer"
+    },
+    {
+      "id": "kali-hping3",
+      "name": "hping3",
+      "package": "hping3",
+      "command": "hping3 -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-remote-system-discovery",
+        "kali-discovery"
+      ],
+      "comment": "Send (almost) arbitrary TCP/IP packets to network hosts"
+    },
+    {
+      "id": "kali-ike-scan",
+      "name": "ike-scan",
+      "package": "ike-scan",
+      "command": "ike-scan -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-service-discovery"
+      ],
+      "comment": "Discover and fingerprint IKE hosts (IPsec VPN servers)"
+    },
+    {
+      "id": "kali-impacket-mssqlclient",
+      "name": "impacket-mssqlclient",
+      "package": "python3-impacket",
+      "command": "impacket-mssqlclient -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-databases",
+        "kali-lateral-movement",
+        "kali-exfiltration"
+      ],
+      "comment": "Python3 module to easily build and dissect network protocols"
+    },
+    {
+      "id": "kali-intrace",
+      "name": "intrace",
+      "package": "intrace",
+      "command": "/usr/bin/intrace",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-system-network-configuration-discovery"
+      ],
+      "comment": "Traceroute-like application piggybacking on existing TCP connections"
+    },
+    {
+      "id": "kali-ldeep",
+      "name": "ldeep",
+      "package": "ldeep",
+      "command": "ldeep -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-active-directory"
+      ],
+      "comment": "In-depth ldap enumeration utility"
+    },
+    {
+      "id": "kali-masscan",
+      "name": "masscan",
+      "package": "masscan",
+      "command": "masscan --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-service-discovery",
+        "kali-discovery"
+      ],
+      "comment": "Fast scan of the Internet"
+    },
+    {
+      "id": "kali-mdb-sql",
+      "name": "mdb-sql",
+      "package": "mdbtools",
+      "command": "mdb-sql -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-databases"
+      ],
+      "comment": "SQL interface to MDB Tools"
+    },
+    {
+      "id": "kali-mxcheck",
+      "name": "mxcheck",
+      "package": "mxcheck",
+      "command": "mxcheck -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-smtp"
+      ],
+      "comment": "Info and security scanner for e-mail servers"
+    },
+    {
+      "id": "kali-mysql",
+      "name": "mysql",
+      "package": "mariadb-client-core",
+      "command": "mysql -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-databases"
+      ],
+      "comment": "The MariaDB command-line tool (mysql is now a symlink to mariadb)"
+    },
+    {
+      "id": "kali-naabu",
+      "name": "naabu",
+      "package": "naabu",
+      "command": "naabu -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-network-service-discovery"
+      ],
+      "comment": "fast port scanner with a focus on reliability and simplicity"
+    },
+    {
+      "id": "kali-nbtscan",
+      "name": "nbtscan",
+      "package": "nbtscan",
+      "command": "/usr/bin/nbtscan",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-share-discovery"
+      ],
+      "comment": "Scan networks for NetBIOS name information"
+    },
+    {
+      "id": "kali-netdiscover",
+      "name": "netdiscover",
+      "package": "netdiscover",
+      "command": "netdiscover -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-system-network-configuration-discovery",
+        "kali-discovery"
+      ],
+      "comment": "Active/passive ARP reconnaissance tool"
+    },
+    {
+      "id": "kali-netexec",
+      "name": "netexec",
+      "package": "netexec",
+      "command": "netexec -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-brute-force",
+        "kali-credential-access",
+        "kali-network-share-discovery",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "Network Execution Tool"
+    },
+    {
+      "id": "kali-netmask",
+      "name": "netmask",
+      "package": "netmask",
+      "command": "netmask -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-system-network-configuration-discovery"
+      ],
+      "comment": "A netmask generation and conversion program"
+    },
+    {
+      "id": "kali-netsniff-ng",
+      "name": "netsniff-ng",
+      "package": "netsniff-ng",
+      "command": "netsniff-ng -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-sniffing",
+        "kali-respond"
+      ],
+      "comment": "The packet sniffing beast"
+    },
+    {
+      "id": "kali-nmap",
+      "name": "nmap",
+      "package": "nmap",
+      "command": "nmap -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-vulnerability-scanning",
+        "kali-reconnaissance",
+        "kali-network-service-discovery",
+        "kali-discovery"
+      ],
+      "comment": "Network exploration tool and security / port scanner"
+    },
+    {
+      "id": "kali-ohrwurm",
+      "name": "ohrwurm",
+      "package": "ohrwurm",
+      "command": "sudo ohrwurm",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-voip"
+      ],
+      "comment": "RTP fuzzer"
+    },
+    {
+      "id": "kali-onesixtyone",
+      "name": "onesixtyone",
+      "package": "onesixtyone",
+      "command": "/usr/bin/onesixtyone",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-snmp"
+      ],
+      "comment": "Fast and simple SNMP scanner"
+    },
+    {
+      "id": "kali-oscanner",
+      "name": "oscanner",
+      "package": "oscanner",
+      "command": "/usr/bin/oscanner",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-databases"
+      ],
+      "comment": "Oracle assessment framework"
+    },
+    {
+      "id": "kali-p0f",
+      "name": "p0f",
+      "package": "p0f",
+      "command": "p0f -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-remote-system-discovery"
+      ],
+      "comment": "Identify remote systems passively"
+    },
+    {
+      "id": "kali-protos-sip",
+      "name": "protos-sip",
+      "package": "protos-sip",
+      "command": "protos-sip -help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-voip"
+      ],
+      "comment": "SIP test suite"
+    },
+    {
+      "id": "kali-pspy-binaries",
+      "name": "pspy-binaries",
+      "package": "pspy",
+      "command": "/usr/bin/pspy-binaries",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-process-discovery"
+      ],
+      "comment": "Monitor Linux processes without root permissions"
+    },
+    {
+      "id": "rekono",
+      "name": "rekono",
+      "package": "rekono",
+      "command": "rekono start --keep-open",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-reconnaissance",
+        "kali-network-information",
+        "kali-vulnerability-scanning",
+        "kali-web-scanning",
+        "kali-web-vulnerability-scanning",
+        "kali-network-service-discovery",
+        "kali-discovery"
+      ],
+      "comment": "offensive security platform that automates attack surface discovery"
+    },
+    {
+      "id": "kali-rtpbreak",
+      "name": "rtpbreak",
+      "package": "rtpbreak",
+      "command": "rtpbreak -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-voip"
+      ],
+      "comment": "Detects, reconstructs, and analyzes RTP sessions"
+    },
+    {
+      "id": "kali-rtpinsertsound",
+      "name": "rtpinsertsound",
+      "package": "rtpinsertsound",
+      "command": "rtpinsertsound -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-voip"
+      ],
+      "comment": "Inserts audio into a specified stream"
+    },
+    {
+      "id": "kali-rtpmixsound",
+      "name": "rtpmixsound",
+      "package": "rtpmixsound",
+      "command": "rtpmixsound -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-voip"
+      ],
+      "comment": "Mixes pre-recorded audio in real-time"
+    },
+    {
+      "id": "kali-rustscan",
+      "name": "rustscan",
+      "package": "rustscan",
+      "command": "rustscan -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-network-service-discovery"
+      ],
+      "comment": "Modern Port Scanner"
+    },
+    {
+      "id": "kali-sara",
+      "name": "sara",
+      "package": "sara",
+      "command": "sara -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-system-network-configuration-discovery"
+      ],
+      "comment": "RouterOS Security Inspector"
+    },
+    {
+      "id": "kali-scapy",
+      "name": "scapy",
+      "package": "python3-scapy",
+      "command": "/usr/bin/scapy",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-sniffing",
+        "kali-impact"
+      ],
+      "comment": "Interactive packet manipulation tool"
+    },
+    {
+      "id": "kali-sctpscan",
+      "name": "sctpscan",
+      "package": "sctpscan",
+      "command": "/usr/bin/sctpscan",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-service-discovery"
+      ],
+      "comment": "SCTP network scanner for discovery and security"
+    },
+    {
+      "id": "kali-sharphound",
+      "name": "sharphound",
+      "package": "sharphound",
+      "command": "/usr/bin/sharphound",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-active-directory"
+      ],
+      "comment": "C# Data Collector for BloodHound"
+    },
+    {
+      "id": "kali-sidguess",
+      "name": "sidguess",
+      "package": "sidguesser",
+      "command": "/usr/bin/sidguess",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-databases"
+      ],
+      "comment": "Guesses sids against an Oracle database"
+    },
+    {
+      "id": "kali-siparmyknife",
+      "name": "siparmyknife",
+      "package": "siparmyknife",
+      "command": "/usr/bin/siparmyknife",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-voip"
+      ],
+      "comment": "SIP fuzzing tool"
+    },
+    {
+      "id": "kali-sipp",
+      "name": "sipp",
+      "package": "sipp",
+      "command": "/usr/bin/sipp",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-voip"
+      ],
+      "comment": "Traffic generator for the SIP protocol"
+    },
+    {
+      "id": "kali-sippts",
+      "name": "sippts",
+      "package": "sippts",
+      "command": "sippts -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-voip"
+      ],
+      "comment": "Set of tools to audit SIP based VoIP Systems"
+    },
+    {
+      "id": "kali-sipsak",
+      "name": "sipsak",
+      "package": "sipsak",
+      "command": "sipsak -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-voip"
+      ],
+      "comment": "A utility for various tests on sip servers and user agents"
+    },
+    {
+      "id": "kali-smbclient",
+      "name": "smbclient",
+      "package": "smbclient",
+      "command": "/usr/bin/smbclient",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-share-discovery",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "Ftp-like client to access SMB/CIFS resources on servers"
+    },
+    {
+      "id": "kali-smbmap",
+      "name": "smbmap",
+      "package": "smbmap",
+      "command": "smbmap -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-network-share-discovery",
+        "kali-pass-the-hash"
+      ],
+      "comment": "SMB enumeration tool"
+    },
+    {
+      "id": "kali-smtp-user-enum",
+      "name": "smtp-user-enum",
+      "package": "smtp-user-enum",
+      "command": "smtp-user-enum -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-account-discovery",
+        "kali-smtp"
+      ],
+      "comment": "Username guessing tool for the SMTP service"
+    },
+    {
+      "id": "kali-snaffler",
+      "name": "snaffler",
+      "package": "snaffler-ng",
+      "command": "snaffler --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-share-discovery"
+      ],
+      "comment": "Discover credentials and sensitive data on SMB shares"
+    },
+    {
+      "id": "kali-snmp-check",
+      "name": "snmp-check",
+      "package": "snmpcheck",
+      "command": "snmp-check -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-snmp"
+      ],
+      "comment": "SNMP device enumerator"
+    },
+    {
+      "id": "sqlitebrowser",
+      "name": "sqlitebrowser",
+      "package": "sqlitebrowser",
+      "command": "/usr/bin/sqlitebrowser",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-databases"
+      ],
+      "comment": "Light GUI editor for SQLite databases"
+    },
+    {
+      "id": "kali-sslscan",
+      "name": "sslscan",
+      "package": "sslscan",
+      "command": "sslscan --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-ssl-tls"
+      ],
+      "comment": "Fast SSL/TLS scanner"
+    },
+    {
+      "id": "kali-sslyze",
+      "name": "sslyze",
+      "package": "sslyze",
+      "command": "sslyze -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-ssl-tls"
+      ],
+      "comment": "Fast and full-featured SSL scanner"
+    },
+    {
+      "id": "kali-svcrack",
+      "name": "svcrack",
+      "package": "sipvicious",
+      "command": "svcrack -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-voip-credential-access",
+        "kali-voip"
+      ],
+      "comment": "Online password guessing tool for SIP devices"
+    },
+    {
+      "id": "kali-swaks",
+      "name": "swaks",
+      "package": "swaks",
+      "command": "swaks --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-smtp"
+      ],
+      "comment": "Swiss Army Knife SMTP, the all-purpose SMTP transaction tester"
+    },
+    {
+      "id": "kali-tcpdump",
+      "name": "tcpdump",
+      "package": "tcpdump",
+      "command": "tcpdump -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-sniffing",
+        "kali-discovery"
+      ],
+      "comment": "Dump traffic on a network"
+    },
+    {
+      "id": "kali-tcpflow",
+      "name": "tcpflow",
+      "package": "tcpflow",
+      "command": "tcpflow -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-sniffing"
+      ],
+      "comment": "TCP flow recorder"
+    },
+    {
+      "id": "kali-tcpreplay",
+      "name": "tcpreplay",
+      "package": "tcpreplay",
+      "command": "tcpreplay -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-security-appliances"
+      ],
+      "comment": "Replay network traffic stored in pcap files"
+    },
+    {
+      "id": "kali-tlssled",
+      "name": "tlssled",
+      "package": "tlssled",
+      "command": "/usr/bin/tlssled",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-ssl-tls"
+      ],
+      "comment": "Evaluates the security of a target SSL/TLS (HTTPS) server"
+    },
+    {
+      "id": "kali-tnscmd10g",
+      "name": "tnscmd10g",
+      "package": "tnscmd10g",
+      "command": "/usr/bin/tnscmd10g",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-databases"
+      ],
+      "comment": "Tool to prod the oracle tnslsnr process"
+    },
+    {
+      "id": "kali-unicornscan",
+      "name": "unicornscan",
+      "package": "unicornscan",
+      "command": "unicornscan -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-network-service-discovery"
+      ],
+      "comment": "Userland distributed TCP/IP stack"
+    },
+    {
+      "id": "kali-voiphopper",
+      "name": "voiphopper",
+      "package": "voiphopper",
+      "command": "voiphopper -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-voip"
+      ],
+      "comment": "Runs a VLAN hop security test"
+    },
+    {
+      "id": "kali-wafw00f",
+      "name": "wafw00f",
+      "package": "wafw00f",
+      "command": "wafw00f -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-security-appliances"
+      ],
+      "comment": "Identify and fingerprint Web Application Firewall products"
+    },
+    {
+      "id": "org.wireshark.Wireshark",
+      "name": "wireshark",
+      "package": "wireshark",
+      "command": "/usr/share/kali-menu/helper-scripts/wireshark.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-sniffing",
+        "kali-discovery",
+        "kali-respond"
+      ],
+      "comment": "Interactively dump and analyze network traffic"
+    },
+    {
+      "id": "kali-yersinia",
+      "name": "yersinia",
+      "package": "yersinia",
+      "command": "sudo yersinia -I",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-system-network-configuration-discovery"
+      ],
+      "comment": "A Framework for layer 2 attacks"
+    },
+    {
+      "id": "zenmap",
+      "name": "zenmap",
+      "package": "zenmap",
+      "command": "/usr/bin/zenmap",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-vulnerability-scanning",
+        "kali-reconnaissance",
+        "kali-network-service-discovery",
+        "kali-discovery"
+      ],
+      "comment": "Graphical Nmap frontend and results viewer"
+    }
+  ]
+}

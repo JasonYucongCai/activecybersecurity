@@ -1,0 +1,458 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "02_resource_development",
+    "name": "Resource Development",
+    "kali_menu_name": "02 - Resource Development",
+    "description": "Tooling, payload, infrastructure and reverse-engineering resources used to prepare operations."
+  },
+  "total": 36,
+  "available": 35,
+  "installed": 35,
+  "tools": [
+    {
+      "id": "kali-afl-fuzz",
+      "name": "afl-fuzz",
+      "package": "afl++",
+      "command": "afl-fuzz -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "instrumentation-driven fuzzer for binary formats"
+    },
+    {
+      "id": "kali-apktool",
+      "name": "apktool",
+      "package": "apktool",
+      "command": "/usr/bin/apktool",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Tool for reverse engineering Android apk files"
+    },
+    {
+      "id": "kali-bed",
+      "name": "bed",
+      "package": "bed",
+      "command": "/usr/bin/bed",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "A network protocol fuzzer"
+    },
+    {
+      "id": "kali-bytecode-viewer",
+      "name": "bytecode-viewer",
+      "package": "bytecode-viewer",
+      "command": "/usr/bin/bytecode-viewer",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Java 8+ Jar & Android APK Reverse Engineering Suite"
+    },
+    {
+      "id": "kali-clang++",
+      "name": "clang++",
+      "package": "clang",
+      "command": "clang++ --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "C, C++ and Objective-C compiler (LLVM based), clang binary"
+    },
+    {
+      "id": "kali-code-oss",
+      "name": "code-oss",
+      "package": "code-oss",
+      "command": "/usr/bin/code-oss",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development",
+        "kali-services-and-other-tools"
+      ],
+      "comment": "Open Source package of vscode"
+    },
+    {
+      "id": "kali-cstool",
+      "name": "cstool",
+      "package": "capstone-tool",
+      "command": "cstool -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "lightweight multi-architecture disassembly framework - command line tool"
+    },
+    {
+      "id": "re.rizin.cutter",
+      "name": "cutter",
+      "package": "rizin-cutter",
+      "command": "/usr/bin/cutter",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "reverse engineering platform powered by rizin"
+    },
+    {
+      "id": "kali-d2j-dex2jar",
+      "name": "d2j-dex2jar",
+      "package": "dex2jar",
+      "command": "d2j-dex2jar -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Tools to work with android .dex and java .class files"
+    },
+    {
+      "id": "kali-donut",
+      "name": "donut",
+      "package": "donut",
+      "command": "/usr/bin/donut",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development",
+        "kali-defense-evasion"
+      ],
+      "comment": "Generates position-independent shellcode from memory and runs them"
+    },
+    {
+      "id": "edb",
+      "name": "edb",
+      "package": "edb-debugger",
+      "command": "/usr/bin/edb",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Graphical debugger and disassembler for executables"
+    },
+    {
+      "id": "kali-exploitdb-papers",
+      "name": "exploitdb-papers",
+      "package": "exploitdb-papers",
+      "command": "/usr/bin/exploitdb-papers",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development",
+        "kali-identify"
+      ],
+      "comment": "The Exploit Database's archive of papers & ezines"
+    },
+    {
+      "id": "kali-gdb",
+      "name": "gdb",
+      "package": "gdb",
+      "command": "/usr/bin/gdb",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "GNU Debugger"
+    },
+    {
+      "id": "kali-gef",
+      "name": "gef",
+      "package": "gef",
+      "command": "/usr/bin/gef",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "modern experience for GDB with advanced debugging capabilities"
+    },
+    {
+      "id": "kali-generic_chunked",
+      "name": "generic_chunked",
+      "package": "spike",
+      "command": "/usr/bin/generic_chunked",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Network protocol fuzzer"
+    },
+    {
+      "id": "kali-ghidra",
+      "name": "ghidra",
+      "package": "ghidra",
+      "command": "/usr/bin/ghidra",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development",
+        "kali-respond"
+      ],
+      "comment": "Software Reverse Engineering Framework"
+    },
+    {
+      "id": "kali-jadx-gui",
+      "name": "jadx-gui",
+      "package": "jadx",
+      "command": "/usr/bin/jadx-gui",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Dex to Java decompiler"
+    },
+    {
+      "id": "kali-javasnoop",
+      "name": "javasnoop",
+      "package": "javasnoop",
+      "command": "/usr/bin/javasnoop",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Intercept Java applications locally"
+    },
+    {
+      "id": "kali-jd-gui",
+      "name": "jd-gui",
+      "package": "jd-gui",
+      "command": "/usr/bin/jd-gui",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "GUI Java .class decompiler"
+    },
+    {
+      "id": "kali-metasploit-framework",
+      "name": "metasploit-framework",
+      "package": "metasploit-framework",
+      "command": "/usr/share/kali-menu/helper-scripts/metasploit-framework.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access",
+        "kali-execution",
+        "kali-privilege-escalation",
+        "kali-command-and-control",
+        "kali-resource-development",
+        "kali-defense-evasion"
+      ],
+      "comment": "Framework for exploit development and vulnerability research"
+    },
+    {
+      "id": "kali-msfpc",
+      "name": "msfpc",
+      "package": "msfpc",
+      "command": "/usr/bin/msfpc",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "MSFvenom Payload Creator (MSFPC)"
+    },
+    {
+      "id": "kali-olefile",
+      "name": "olefile",
+      "package": "oletools",
+      "command": "olefile -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "analyze MS OLE2 files and MS Office documents"
+    },
+    {
+      "id": "kali-ollydbg",
+      "name": "ollydbg",
+      "package": "ollydbg",
+      "command": "/usr/bin/ollydbg",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development",
+        "kali-respond"
+      ],
+      "comment": "32-bit assembler level analysing debugger"
+    },
+    {
+      "id": "kali-openocd",
+      "name": "openocd",
+      "package": "openocd",
+      "command": "openocd -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "A free and open on-chip debugging, in-system programming and boundary-scan testing tool for ARM and MIPS systems"
+    },
+    {
+      "id": "kali-phpggc",
+      "name": "phpggc",
+      "package": "phpggc",
+      "command": "phpggc -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Generate payloads that exploit unsafe object deserialization"
+    },
+    {
+      "id": "kali-pompem",
+      "name": "pompem",
+      "package": "pompem",
+      "command": "pompem -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Exploit and Vulnerability Finder"
+    },
+    {
+      "id": "kali-pyinstaller",
+      "name": "pyinstaller",
+      "package": "pyinstaller",
+      "command": "pyinstaller -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Bundle a Python application and all its dependencies into a single package"
+    },
+    {
+      "id": "kali-radare2",
+      "name": "radare2",
+      "package": "radare2",
+      "command": "radare2 -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Advanced command-line hexadecimal editor, disassembler and debugger"
+    },
+    {
+      "id": "kali-recstudio-cli",
+      "name": "recstudio-cli",
+      "package": "recstudio",
+      "command": "recstudio-cli",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Interactive decompiler"
+    },
+    {
+      "id": "kali-rizin",
+      "name": "rizin",
+      "package": "rizin",
+      "command": "rizin -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Advanced commandline hexadecimal editor, disassembler and debugger"
+    },
+    {
+      "id": "kali-searchsploit",
+      "name": "searchsploit",
+      "package": "exploitdb",
+      "command": "searchsploit -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development",
+        "kali-identify"
+      ],
+      "comment": "Exploit Database Archive Search"
+    },
+    {
+      "id": "kali-sfuzz",
+      "name": "sfuzz",
+      "package": "sfuzz",
+      "command": "sfuzz -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Black Box testing utilities"
+    },
+    {
+      "id": "kali-shellnoob",
+      "name": "shellnoob",
+      "package": "shellnoob",
+      "command": "shellnoob -i",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Shellcode writing toolkit"
+    },
+    {
+      "id": "kali-sickle-pdk",
+      "name": "sickle-pdk",
+      "package": "sickle-pdk",
+      "command": "sickle-pdk -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Payload development kit"
+    },
+    {
+      "id": "kali-sploitscan",
+      "name": "sploitscan",
+      "package": "sploitscan",
+      "command": "sploitscan -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "A tool to fetch and display vulnerability information and public exploits for given CVE IDs."
+    },
+    {
+      "id": "kali-wixl",
+      "name": "wixl",
+      "package": "wixl",
+      "command": "wixl -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development"
+      ],
+      "comment": "Build Windows Installer packages"
+    }
+  ]
+}

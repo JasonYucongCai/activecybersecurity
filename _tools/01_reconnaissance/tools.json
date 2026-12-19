@@ -1,0 +1,1211 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "01_reconnaissance",
+    "name": "Reconnaissance",
+    "kali_menu_name": "01 - Reconnaissance",
+    "description": "Host, identity, network and DNS information gathering; web and vulnerability scanning; Bluetooth, WiFi and radio-frequency reconnaissance."
+  },
+  "total": 96,
+  "available": 94,
+  "installed": 94,
+  "tools": [
+    {
+      "id": "kali-amass",
+      "name": "amass",
+      "package": "amass",
+      "command": "amass -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-network-service-discovery",
+        "kali-discovery",
+        "kali-identify"
+      ],
+      "comment": "In-depth DNS Enumeration and Network Mapping"
+    },
+    {
+      "id": "kali-arjun",
+      "name": "arjun",
+      "package": "arjun",
+      "command": "arjun -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "HTTP parameter discovery suite"
+    },
+    {
+      "id": "kali-assetfinder",
+      "name": "assetfinder",
+      "package": "assetfinder",
+      "command": "assetfinder -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning",
+        "kali-identify"
+      ],
+      "comment": "Find domains and subdomains related to a given domain"
+    },
+    {
+      "id": "kali-autorecon",
+      "name": "autorecon",
+      "package": "autorecon",
+      "command": "autorecon --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-network-service-discovery"
+      ],
+      "comment": "Multi-threaded network reconnaissance tool"
+    },
+    {
+      "id": "kali-bettercap",
+      "name": "bettercap",
+      "package": "bettercap",
+      "command": "bettercap -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-bluetooth",
+        "kali-wifi",
+        "kali-reconnaissance"
+      ],
+      "comment": "Complete, modular, portable and easily extensible MITM framework"
+    },
+    {
+      "id": "kali-bluelog",
+      "name": "bluelog",
+      "package": "bluelog",
+      "command": "bluelog -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-bluetooth"
+      ],
+      "comment": "Bluetooth Scanner and Logger"
+    },
+    {
+      "id": "kali-blueranger",
+      "name": "blueranger",
+      "package": "blueranger",
+      "command": "/usr/bin/blueranger",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-bluetooth"
+      ],
+      "comment": "Simple Bash script to locate Bluetooth devices"
+    },
+    {
+      "id": "kali-bluesnarfer",
+      "name": "bluesnarfer",
+      "package": "bluesnarfer",
+      "command": "/usr/sbin/bluesnarfer",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-bluetooth"
+      ],
+      "comment": "Bluesnarfing utility"
+    },
+    {
+      "id": "kali-btscanner",
+      "name": "btscanner",
+      "package": "btscanner",
+      "command": "btscanner --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-bluetooth"
+      ],
+      "comment": "Ncurses-based scanner for Bluetooth devices"
+    },
+    {
+      "id": "kali-burpsuite",
+      "name": "burpsuite",
+      "package": "burpsuite",
+      "command": "/usr/bin/burpsuite",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning",
+        "kali-reconnaissance"
+      ],
+      "comment": "platform for security testing of web applications"
+    },
+    {
+      "id": "caido",
+      "name": "caido",
+      "package": "caido",
+      "command": "/usr/bin/caido",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning",
+        "kali-reconnaissance"
+      ],
+      "comment": "security auditing toolkit (desktop)"
+    },
+    {
+      "id": "kali-caido-cli",
+      "name": "caido-cli",
+      "package": "caido-cli",
+      "command": "caido-cli -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "security auditing toolkit (CLI)"
+    },
+    {
+      "id": "kali-CAT",
+      "name": "CAT",
+      "package": "cisco-auditing-tool",
+      "command": "CAT --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-vulnerability-scanning",
+        "kali-brute-force",
+        "kali-identify"
+      ],
+      "comment": "Concatenate files and print on the standard output"
+    },
+    {
+      "id": "chirp",
+      "name": "chirpw",
+      "package": "chirp",
+      "command": "/usr/bin/chirpw",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-radio-frequency"
+      ],
+      "comment": "A tool for programming two-way radio equipment"
+    },
+    {
+      "id": "kali-crlfuzz",
+      "name": "crlfuzz",
+      "package": "crlfuzz",
+      "command": "crlfuzz -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "Fast tool to scan CRLF vulnerability written in Go"
+    },
+    {
+      "id": "kali-dalfox",
+      "name": "dalfox",
+      "package": "dalfox",
+      "command": "dalfox -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "Powerful open-source XSS scanner"
+    },
+    {
+      "id": "kali-davtest",
+      "name": "davtest",
+      "package": "davtest",
+      "command": "/usr/bin/davtest",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "Testing tool for WebDAV servers"
+    },
+    {
+      "id": "kali-dirb",
+      "name": "dirb",
+      "package": "dirb",
+      "command": "/usr/bin/dirb",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning",
+        "kali-reconnaissance"
+      ],
+      "comment": "Web Content Scanner"
+    },
+    {
+      "id": "kali-dirbuster",
+      "name": "dirbuster",
+      "package": "dirbuster",
+      "command": "/usr/bin/dirbuster",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning",
+        "kali-reconnaissance"
+      ],
+      "comment": "Web server directory brute-forcer"
+    },
+    {
+      "id": "kali-dirsearch",
+      "name": "dirsearch",
+      "package": "dirsearch",
+      "command": "dirsearch -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "An advanced command-line tool designed to brute force directories and files in webservers"
+    },
+    {
+      "id": "kali-dmitry",
+      "name": "dmitry",
+      "package": "dmitry",
+      "command": "/usr/bin/dmitry",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information"
+      ],
+      "comment": "Deepmagic Information Gathering Tool"
+    },
+    {
+      "id": "kali-dnsenum",
+      "name": "dnsenum",
+      "package": "dnsenum",
+      "command": "dnsenum -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information-dns"
+      ],
+      "comment": "- multithread script to enumerate information on a domain and to discover non-contiguous IP blocks"
+    },
+    {
+      "id": "kali-dnsmap",
+      "name": "dnsmap",
+      "package": "dnsmap",
+      "command": "/usr/bin/dnsmap",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information-dns"
+      ],
+      "comment": "Scan for subdomains using bruteforcing techniques"
+    },
+    {
+      "id": "kali-dnsrecon",
+      "name": "dnsrecon",
+      "package": "dnsrecon",
+      "command": "dnsrecon -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information-dns"
+      ],
+      "comment": "DNS Enumeration and Scanning Tool"
+    },
+    {
+      "id": "kali-dnstracer",
+      "name": "dnstracer",
+      "package": "dnstracer",
+      "command": "/usr/bin/dnstracer",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information-dns"
+      ],
+      "comment": "Trace a chain of DNS servers to the source"
+    },
+    {
+      "id": "kali-dnswalk",
+      "name": "dnswalk",
+      "package": "dnswalk",
+      "command": "dnswalk --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information-dns"
+      ],
+      "comment": "A DNS database debugger"
+    },
+    {
+      "id": "kali-dnsx",
+      "name": "dnsx",
+      "package": "dnsx",
+      "command": "dnsx -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information-dns"
+      ],
+      "comment": "perform multiple dns queries"
+    },
+    {
+      "id": "kali-email2phonenumber",
+      "name": "email2phonenumber",
+      "package": "email2phonenumber",
+      "command": "email2phonenumber -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-identity-information"
+      ],
+      "comment": "OSINT tool to obtain a target's phone number by having their email address"
+    },
+    {
+      "id": "kali-emailharvester",
+      "name": "emailharvester",
+      "package": "emailharvester",
+      "command": "emailharvester -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-identity-information"
+      ],
+      "comment": "Email addresses harvester"
+    },
+    {
+      "id": "kali-fang",
+      "name": "fang",
+      "package": "redfang",
+      "command": "fang -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-bluetooth"
+      ],
+      "comment": "Locates non-discoverable bluetooth devices"
+    },
+    {
+      "id": "kali-feroxbuster",
+      "name": "feroxbuster",
+      "package": "feroxbuster",
+      "command": "feroxbuster -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "Manual page for feroxbuster 2.13.1"
+    },
+    {
+      "id": "kali-ffuf",
+      "name": "ffuf",
+      "package": "ffuf",
+      "command": "ffuf -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning",
+        "kali-reconnaissance"
+      ],
+      "comment": "Fast web fuzzer written in Go"
+    },
+    {
+      "id": "kali-finalrecon",
+      "name": "finalrecon",
+      "package": "finalrecon",
+      "command": "finalrecon -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "fast and simple Python script for web reconnaissance"
+    },
+    {
+      "id": "kali-findomain",
+      "name": "findomain",
+      "package": "findomain",
+      "command": "findomain -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "Fastest and most complete solution for domain recognition"
+    },
+    {
+      "id": "kali-gitxray",
+      "name": "gitxray",
+      "package": "gitxray",
+      "command": "/usr/bin/gitxray",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-reconnaissance"
+      ],
+      "comment": "Scan GitHub repositories and contributors to collect data"
+    },
+    {
+      "id": "gnuradio-grc",
+      "name": "gnuradio-companion",
+      "package": "gnuradio",
+      "command": "gnuradio-companion",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-radio-frequency"
+      ],
+      "comment": "GNU Radio Companion (GRC) is a graphical tool for creating GNU Radio signal flowgraphs."
+    },
+    {
+      "id": "kali-gobuster",
+      "name": "gobuster",
+      "package": "gobuster",
+      "command": "gobuster help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning",
+        "kali-reconnaissance"
+      ],
+      "comment": "Directory/file, DNS and virtual host brute-forcing tool written in Go"
+    },
+    {
+      "id": "kali-gospider",
+      "name": "gospider",
+      "package": "gospider",
+      "command": "gospider -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "Fast web spider written in Go"
+    },
+    {
+      "id": "dk.gqrx.gqrx",
+      "name": "gqrx",
+      "package": "gqrx-sdr",
+      "command": "gqrx",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-radio-frequency"
+      ],
+      "comment": "Software Defined Radio GUI application"
+    },
+    {
+      "id": "kali-gvm-check-setup",
+      "name": "gvm-check-setup",
+      "package": "gvm",
+      "command": "sudo gvm-check-setup",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-system-services",
+        "kali-identify",
+        "kali-vulnerability-scanning"
+      ],
+      "comment": "remote network security auditor - metapackage and useful scripts"
+    },
+    {
+      "id": "kali-hackrf_info",
+      "name": "hackrf_info",
+      "package": "hackrf",
+      "command": "/usr/bin/hackrf_info",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-radio-frequency"
+      ],
+      "comment": "Probe device and show configuration"
+    },
+    {
+      "id": "kali-heartleech",
+      "name": "heartleech",
+      "package": "heartleech",
+      "command": "/usr/bin/heartleech",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-vulnerability-scanning"
+      ],
+      "comment": "Exploits OpenSSL heartbleed vulnerability"
+    },
+    {
+      "id": "kali-instaloader",
+      "name": "instaloader",
+      "package": "instaloader",
+      "command": "instaloader --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-identity-information"
+      ],
+      "comment": "Instagram automatic photo downloader"
+    },
+    {
+      "id": "kali-joomscan",
+      "name": "joomscan",
+      "package": "joomscan",
+      "command": "joomscan -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "OWASP Joomla Vulnerability Scanner Project"
+    },
+    {
+      "id": "kali-katana",
+      "name": "katana",
+      "package": "katana",
+      "command": "katana -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "Next-generation crawling and spidering framework."
+    },
+    {
+      "id": "kali-kismet",
+      "name": "kismet",
+      "package": "kismet-core",
+      "command": "kismet -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi"
+      ],
+      "comment": "Wireless sniffer and monitor"
+    },
+    {
+      "id": "kali-lbd",
+      "name": "lbd",
+      "package": "lbd",
+      "command": "/usr/bin/lbd",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "Load balancer detector"
+    },
+    {
+      "id": "kali-legion",
+      "name": "legion",
+      "package": "legion",
+      "command": "/usr/bin/legion",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-reconnaissance"
+      ],
+      "comment": "semi-automated network penetration testing tool"
+    },
+    {
+      "id": "kali-linkedin2username",
+      "name": "linkedin2username",
+      "package": "linkedin2username",
+      "command": "linkedin2username -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-identity-information"
+      ],
+      "comment": "Generate username lists for companies on LinkedIn"
+    },
+    {
+      "id": "kali-maltego",
+      "name": "maltego",
+      "package": "maltego",
+      "command": "/usr/bin/maltego",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-reconnaissance",
+        "kali-reporting-tools",
+        "kali-identify"
+      ],
+      "comment": "Open source intelligence and forensics application"
+    },
+    {
+      "id": "kali-massdns",
+      "name": "massdns",
+      "package": "massdns",
+      "command": "massdns -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information-dns"
+      ],
+      "comment": "High-performance DNS stub resolver for bulk lookups and reconnaissance"
+    },
+    {
+      "id": "kali-metagoofil",
+      "name": "metagoofil",
+      "package": "metagoofil",
+      "command": "metagoofil -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-host-information"
+      ],
+      "comment": "Tool designed for extracting metadata of public documents"
+    },
+    {
+      "id": "kali-naabu",
+      "name": "naabu",
+      "package": "naabu",
+      "command": "naabu -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-network-service-discovery"
+      ],
+      "comment": "fast port scanner with a focus on reliability and simplicity"
+    },
+    {
+      "id": "kali-nikto",
+      "name": "nikto",
+      "package": "nikto",
+      "command": "nikto --Help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "Scan web server for known vulnerabilities"
+    },
+    {
+      "id": "kali-nmap",
+      "name": "nmap",
+      "package": "nmap",
+      "command": "nmap -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-vulnerability-scanning",
+        "kali-reconnaissance",
+        "kali-network-service-discovery",
+        "kali-discovery"
+      ],
+      "comment": "Network exploration tool and security / port scanner"
+    },
+    {
+      "id": "kali-nuclei",
+      "name": "nuclei",
+      "package": "nuclei",
+      "command": "nuclei -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "Fast and customizable vulnerability scanner based on simple YAML based DSL"
+    },
+    {
+      "id": "kali-owasp-mantra-ff",
+      "name": "owasp-mantra-ff",
+      "package": "owasp-mantra-ff",
+      "command": "/usr/bin/owasp-mantra-ff",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-vulnerability-scanning"
+      ],
+      "comment": "Web application security testing framework built on top of Firefox"
+    },
+    {
+      "id": "kali-paros",
+      "name": "paros",
+      "package": "paros",
+      "command": "/usr/bin/paros",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "Web application proxy"
+    },
+    {
+      "id": "kali-parsero",
+      "name": "parsero",
+      "package": "parsero",
+      "command": "parsero -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "Robots.txt audit tool"
+    },
+    {
+      "id": "kali-photon",
+      "name": "photon",
+      "package": "photon",
+      "command": "photon -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-identity-information",
+        "kali-reconnaissance"
+      ],
+      "comment": "Incredibly fast crawler designed for open source intelligence"
+    },
+    {
+      "id": "kali-qsreplace",
+      "name": "qsreplace",
+      "package": "qsreplace",
+      "command": "qsreplace -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "Accept URLs on stdin, replace all query string values with a user-supplied value"
+    },
+    {
+      "id": "kali-reaver",
+      "name": "reaver",
+      "package": "reaver",
+      "command": "reaver -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi-credential-access",
+        "kali-wifi"
+      ],
+      "comment": "WPS Cracker"
+    },
+    {
+      "id": "kali-recon-ng",
+      "name": "recon-ng",
+      "package": "recon-ng",
+      "command": "/usr/bin/recon-ng",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning",
+        "kali-reconnaissance"
+      ],
+      "comment": "Web Reconnaissance framework"
+    },
+    {
+      "id": "rekono",
+      "name": "rekono",
+      "package": "rekono",
+      "command": "rekono start --keep-open",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-reconnaissance",
+        "kali-network-information",
+        "kali-vulnerability-scanning",
+        "kali-web-scanning",
+        "kali-web-vulnerability-scanning",
+        "kali-network-service-discovery",
+        "kali-discovery"
+      ],
+      "comment": "offensive security platform that automates attack surface discovery"
+    },
+    {
+      "id": "kali-rfcat",
+      "name": "rfcat",
+      "package": "rfcat",
+      "command": "rfcat -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-radio-frequency"
+      ],
+      "comment": "Swiss army knife of sub-GHz radio"
+    },
+    {
+      "id": "kali-rustscan",
+      "name": "rustscan",
+      "package": "rustscan",
+      "command": "rustscan -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-network-service-discovery"
+      ],
+      "comment": "Modern Port Scanner"
+    },
+    {
+      "id": "sdrangel",
+      "name": "sdrangel",
+      "package": "sdrangel",
+      "command": "/usr/bin/sdrangel",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-radio-frequency"
+      ],
+      "comment": "Qt-based SDR front-end for various devices"
+    },
+    {
+      "id": "kali-sherlock",
+      "name": "sherlock",
+      "package": "sherlock",
+      "command": "sherlock -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-identity-information"
+      ],
+      "comment": "Find usernames across social networks"
+    },
+    {
+      "id": "kali-skipfish",
+      "name": "skipfish",
+      "package": "skipfish",
+      "command": "skipfish -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "Web application security scanner"
+    },
+    {
+      "id": "kali-sparrow-wifi",
+      "name": "sparrow-wifi",
+      "package": "sparrow-wifi",
+      "command": "/usr/bin/sparrow-wifi",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi"
+      ],
+      "comment": "Graphical Wi-Fi Analyzer for Linux"
+    },
+    {
+      "id": "kali-spiderfoot-cli",
+      "name": "spiderfoot-cli",
+      "package": "spiderfoot",
+      "command": "/usr/bin/spiderfoot-cli",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-host-information",
+        "kali-identify"
+      ],
+      "comment": "OSINT collection and reconnaissance tool"
+    },
+    {
+      "id": "kali-spooftooph",
+      "name": "spooftooph",
+      "package": "spooftooph",
+      "command": "spooftooph -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-bluetooth"
+      ],
+      "comment": "Automates spoofing or cloning Bluetooth devices"
+    },
+    {
+      "id": "kali-sstimap",
+      "name": "sstimap",
+      "package": "sstimap",
+      "command": "sstimap -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "Automatic SSTI detection tool with interactive interface"
+    },
+    {
+      "id": "kali-subfinder",
+      "name": "subfinder",
+      "package": "subfinder",
+      "command": "subfinder -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "subdomain discovery tool"
+    },
+    {
+      "id": "kali-subjack",
+      "name": "subjack",
+      "package": "subjack",
+      "command": "/usr/bin/subjack",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "Subdomain Takeover tool"
+    },
+    {
+      "id": "kali-sublist3r",
+      "name": "sublist3r",
+      "package": "sublist3r",
+      "command": "sublist3r -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "Tool designed to enumerate subdomains of websites using OSINT"
+    },
+    {
+      "id": "kali-syft",
+      "name": "syft",
+      "package": "syft",
+      "command": "syft -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-vulnerability-scanning",
+        "kali-identify"
+      ],
+      "comment": "CLI tool for generating a SBOM from container images and filesystems"
+    },
+    {
+      "id": "kali-theHarvester",
+      "name": "theHarvester",
+      "package": "theharvester",
+      "command": "theHarvester -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information"
+      ],
+      "comment": "tool for gathering e-mail accounts and subdomain names from public sources"
+    },
+    {
+      "id": "kali-tinja",
+      "name": "tinja",
+      "package": "tinja",
+      "command": "/usr/bin/tinja",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "CLI tool for testing web pages for template injection"
+    },
+    {
+      "id": "kali-tookie-osint",
+      "name": "tookie-osint",
+      "package": "tookie-osint",
+      "command": "tookie-osint -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-identity-information"
+      ],
+      "comment": "OSINT information gathering tool for finding social media accounts"
+    },
+    {
+      "id": "kali-ubertooth-util",
+      "name": "ubertooth-util",
+      "package": "ubertooth",
+      "command": "/usr/bin/ubertooth-util",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-bluetooth"
+      ],
+      "comment": "General purpose Ubertooth utility"
+    },
+    {
+      "id": "kali-unicornscan",
+      "name": "unicornscan",
+      "package": "unicornscan",
+      "command": "unicornscan -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-network-service-discovery"
+      ],
+      "comment": "Userland distributed TCP/IP stack"
+    },
+    {
+      "id": "kali-uniscan-gui",
+      "name": "uniscan-gui",
+      "package": "uniscan",
+      "command": "/usr/bin/uniscan-gui",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "LFI, RFI, and RCE vulnerability scanner"
+    },
+    {
+      "id": "kali-urlcrazy",
+      "name": "urlcrazy",
+      "package": "urlcrazy",
+      "command": "urlcrazy -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "Domain typo generator"
+    },
+    {
+      "id": "kali-uro",
+      "name": "uro",
+      "package": "uro",
+      "command": "uro -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "Declutter URLs for crawling/pentesting"
+    },
+    {
+      "id": "kali-wapiti",
+      "name": "wapiti",
+      "package": "wapiti",
+      "command": "wapiti -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning",
+        "kali-identify"
+      ],
+      "comment": "A web application vulnerability scanner in Python"
+    },
+    {
+      "id": "kali-watobo",
+      "name": "watobo",
+      "package": "watobo",
+      "command": "/usr/bin/watobo",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "Semi-automated web application scanner"
+    },
+    {
+      "id": "kali-waybackpy",
+      "name": "waybackpy",
+      "package": "waybackpy",
+      "command": "waybackpy --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "Access Wayback Machine's API using Python"
+    },
+    {
+      "id": "kali-wcvs",
+      "name": "wcvs",
+      "package": "web-cache-vulnerability-scanner",
+      "command": "wcvs -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "Go-based CLI tool for testing for web cache poisoning"
+    },
+    {
+      "id": "kali-webscarab",
+      "name": "webscarab",
+      "package": "webscarab",
+      "command": "/usr/bin/webscarab",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "Web application review tool"
+    },
+    {
+      "id": "kali-wfuzz",
+      "name": "wfuzz",
+      "package": "wfuzz",
+      "command": "wfuzz -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "A web application bruteforcer"
+    },
+    {
+      "id": "kali-whatweb",
+      "name": "whatweb",
+      "package": "whatweb",
+      "command": "whatweb -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "Next generation Web scanner. Identify technologies used by websites."
+    },
+    {
+      "id": "kali-wpprobe",
+      "name": "wpprobe",
+      "package": "wpprobe",
+      "command": "wpprobe -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-scanning"
+      ],
+      "comment": "Fast WordPress plugin enumeration tool"
+    },
+    {
+      "id": "kali-wpscan",
+      "name": "wpscan",
+      "package": "wpscan",
+      "command": "wpscan -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning"
+      ],
+      "comment": "WordPress Security Scanner"
+    },
+    {
+      "id": "kali-zaproxy",
+      "name": "zaproxy",
+      "package": "zaproxy",
+      "command": "/usr/bin/zaproxy",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-web-vulnerability-scanning",
+        "kali-identify"
+      ],
+      "comment": "Testing tool for finding vulnerabilities in web applications"
+    },
+    {
+      "id": "zenmap",
+      "name": "zenmap",
+      "package": "zenmap",
+      "command": "/usr/bin/zenmap",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-information",
+        "kali-vulnerability-scanning",
+        "kali-reconnaissance",
+        "kali-network-service-discovery",
+        "kali-discovery"
+      ],
+      "comment": "Graphical Nmap frontend and results viewer"
+    }
+  ]
+}

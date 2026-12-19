@@ -1,0 +1,130 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "04_execution",
+    "name": "Execution",
+    "kali_menu_name": "04 - Execution",
+    "description": "Local and remote execution, payload delivery and command-running tools."
+  },
+  "total": 9,
+  "available": 9,
+  "installed": 9,
+  "tools": [
+    {
+      "id": "kali-armitage",
+      "name": "armitage",
+      "package": "armitage",
+      "command": "/usr/share/kali-menu/helper-scripts/armitage.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-execution",
+        "kali-command-and-control"
+      ],
+      "comment": "Cyber attack management for Metasploit"
+    },
+    {
+      "id": "kali-beef-xss-start",
+      "name": "beef-xss-start",
+      "package": "beef-xss",
+      "command": "/usr/bin/beef-xss-start",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-execution",
+        "kali-system-services"
+      ],
+      "comment": "Browser Exploitation Framework (BeEF)"
+    },
+    {
+      "id": "kali-evilgrade",
+      "name": "evilgrade",
+      "package": "isr-evilgrade",
+      "command": "/usr/bin/evilgrade",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-execution"
+      ],
+      "comment": "Evilgrade framework"
+    },
+    {
+      "id": "kali-metasploit-framework",
+      "name": "metasploit-framework",
+      "package": "metasploit-framework",
+      "command": "/usr/share/kali-menu/helper-scripts/metasploit-framework.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access",
+        "kali-execution",
+        "kali-privilege-escalation",
+        "kali-command-and-control",
+        "kali-resource-development",
+        "kali-defense-evasion"
+      ],
+      "comment": "Framework for exploit development and vulnerability research"
+    },
+    {
+      "id": "kali-nishang",
+      "name": "nishang",
+      "package": "nishang",
+      "command": "/usr/bin/nishang",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-execution"
+      ],
+      "comment": "Collection of PowerShell scripts and payloads"
+    },
+    {
+      "id": "kali-powersploit",
+      "name": "powersploit",
+      "package": "powersploit",
+      "command": "/usr/bin/powersploit",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-execution"
+      ],
+      "comment": "PowerShell Post-Exploitation Framework"
+    },
+    {
+      "id": "kali-wmic",
+      "name": "wmic",
+      "package": "wmi-client",
+      "command": "wmic --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-execution"
+      ],
+      "comment": "DCOM/WMI client implementation"
+    },
+    {
+      "id": "xsser",
+      "name": "xsser",
+      "package": "xsser",
+      "command": "/usr/bin/xsser",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-execution"
+      ],
+      "comment": "XSS testing framework"
+    },
+    {
+      "id": "kali-xsstrike",
+      "name": "xsstrike",
+      "package": "xsstrike",
+      "command": "xsstrike -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-execution"
+      ],
+      "comment": "Most advanced XSS scanner"
+    }
+  ]
+}

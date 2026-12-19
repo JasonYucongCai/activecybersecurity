@@ -1,0 +1,165 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "03_initial_access",
+    "name": "Initial Access",
+    "kali_menu_name": "03 - Initial Access",
+    "description": "Exploitation and social-engineering tools for gaining an initial foothold in authorized environments."
+  },
+  "total": 12,
+  "available": 12,
+  "installed": 12,
+  "tools": [
+    {
+      "id": "kali-commix",
+      "name": "commix",
+      "package": "commix",
+      "command": "commix --wizard",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access"
+      ],
+      "comment": "Automated All-in-One OS Command Injection and Exploitation Tool"
+    },
+    {
+      "id": "kali-dns-rebind",
+      "name": "dns-rebind",
+      "package": "rebind",
+      "command": "/usr/bin/dns-rebind",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access"
+      ],
+      "comment": "DNS rebinding tool"
+    },
+    {
+      "id": "kali-gophish-start",
+      "name": "gophish-start",
+      "package": "gophish",
+      "command": "/usr/bin/gophish-start",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access",
+        "kali-system-services"
+      ],
+      "comment": "Open-Source Phishing Toolkit"
+    },
+    {
+      "id": "kali-jboss-linux",
+      "name": "jboss-linux",
+      "package": "jboss-autopwn",
+      "command": "jboss-linux -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access"
+      ],
+      "comment": "JBoss script for obtaining remote shell access"
+    },
+    {
+      "id": "kali-jsql",
+      "name": "jsql",
+      "package": "jsql-injection",
+      "command": "/usr/bin/jsql",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access"
+      ],
+      "comment": "Java tool for automatic database injection"
+    },
+    {
+      "id": "kali-metasploit-framework",
+      "name": "metasploit-framework",
+      "package": "metasploit-framework",
+      "command": "/usr/share/kali-menu/helper-scripts/metasploit-framework.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access",
+        "kali-execution",
+        "kali-privilege-escalation",
+        "kali-command-and-control",
+        "kali-resource-development",
+        "kali-defense-evasion"
+      ],
+      "comment": "Framework for exploit development and vulnerability research"
+    },
+    {
+      "id": "kali-padbuster",
+      "name": "padbuster",
+      "package": "padbuster",
+      "command": "/usr/bin/padbuster",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access"
+      ],
+      "comment": "Script for performing Padding Oracle attacks"
+    },
+    {
+      "id": "kali-phishery",
+      "name": "phishery",
+      "package": "phishery",
+      "command": "phishery -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access"
+      ],
+      "comment": "Basic Auth Credential Harvester with Word Doc Template Injector"
+    },
+    {
+      "id": "kali-setoolkit",
+      "name": "setoolkit",
+      "package": "set",
+      "command": "sudo setoolkit",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access"
+      ],
+      "comment": "Social-Engineer Toolkit"
+    },
+    {
+      "id": "kali-sqlmap",
+      "name": "sqlmap",
+      "package": "sqlmap",
+      "command": "sqlmap --wizard",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access"
+      ],
+      "comment": "Automatic SQL injection tool"
+    },
+    {
+      "id": "kali-sqlninja",
+      "name": "sqlninja",
+      "package": "sqlninja",
+      "command": "/usr/bin/sqlninja",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access"
+      ],
+      "comment": "SQL server injection and takeover tool"
+    },
+    {
+      "id": "kali-sqlsus",
+      "name": "sqlsus",
+      "package": "sqlsus",
+      "command": "sqlsus -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access"
+      ],
+      "comment": "MySQL injection tool"
+    }
+  ]
+}

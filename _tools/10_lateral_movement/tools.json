@@ -1,0 +1,201 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "10_lateral_movement",
+    "name": "Lateral Movement",
+    "kali_menu_name": "10 - Lateral Movement",
+    "description": "Pass-the-hash and remote movement tooling."
+  },
+  "total": 13,
+  "available": 13,
+  "installed": 13,
+  "tools": [
+    {
+      "id": "kali-crackmapexec",
+      "name": "crackmapexec",
+      "package": "crackmapexec",
+      "command": "crackmapexec -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-brute-force",
+        "kali-network-share-discovery",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "Swiss army knife for pentesting networks"
+    },
+    {
+      "id": "kali-evil-winrm",
+      "name": "evil-winrm",
+      "package": "evil-winrm",
+      "command": "evil-winrm -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "ultimate WinRM shell for hacking/pentesting"
+    },
+    {
+      "id": "kali-evil-winrm-py",
+      "name": "evil-winrm-py",
+      "package": "evil-winrm-py",
+      "command": "evil-winrm-py -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-pass-the-hash"
+      ],
+      "comment": "Execute commands on remote Windows machines using WinRM"
+    },
+    {
+      "id": "kali-impacket-mssqlclient",
+      "name": "impacket-mssqlclient",
+      "package": "python3-impacket",
+      "command": "impacket-mssqlclient -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-databases",
+        "kali-lateral-movement",
+        "kali-exfiltration"
+      ],
+      "comment": "Python3 module to easily build and dissect network protocols"
+    },
+    {
+      "id": "kali-impacket-scripts",
+      "name": "impacket-scripts",
+      "package": "impacket-scripts",
+      "command": "/usr/share/kali-menu/helper-scripts/impacket-scripts.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-pass-the-hash",
+        "kali-application-layer-protocol",
+        "kali-respond"
+      ],
+      "comment": "Links to useful impacket scripts examples"
+    },
+    {
+      "id": "kali-krbrelayx",
+      "name": "krbrelayx",
+      "package": "krbrelayx",
+      "command": "krbrelayx -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-lateral-movement"
+      ],
+      "comment": "Kerberos relaying and unconstrained delegation abuse toolkit"
+    },
+    {
+      "id": "kali-mimikatz",
+      "name": "mimikatz",
+      "package": "mimikatz",
+      "command": "/usr/bin/mimikatz",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-os-credential-dumping",
+        "kali-pass-the-hash"
+      ],
+      "comment": "Uses admin rights on Windows to display passwords in plaintext"
+    },
+    {
+      "id": "kali-netexec",
+      "name": "netexec",
+      "package": "netexec",
+      "command": "netexec -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-brute-force",
+        "kali-credential-access",
+        "kali-network-share-discovery",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "Network Execution Tool"
+    },
+    {
+      "id": "kali-passing-the-hash",
+      "name": "passing-the-hash",
+      "package": "passing-the-hash",
+      "command": "/usr/share/kali-menu/helper-scripts/passing-the-hash.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-pass-the-hash"
+      ],
+      "comment": "Patched tools to use password hashes as authentication input"
+    },
+    {
+      "id": "kali-rdesktop",
+      "name": "rdesktop",
+      "package": "rdesktop",
+      "command": "/usr/bin/rdesktop",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-lateral-movement"
+      ],
+      "comment": "Remote Desktop Protocol client"
+    },
+    {
+      "id": "kali-rubeus",
+      "name": "rubeus",
+      "package": "rubeus",
+      "command": "/usr/bin/rubeus",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-os-credential-dumping",
+        "kali-pass-the-hash"
+      ],
+      "comment": "Raw Kerberos interaction and abuses"
+    },
+    {
+      "id": "kali-smbmap",
+      "name": "smbmap",
+      "package": "smbmap",
+      "command": "smbmap -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-network-share-discovery",
+        "kali-pass-the-hash"
+      ],
+      "comment": "SMB enumeration tool"
+    },
+    {
+      "id": "xfreerdp",
+      "name": "xfreerdp",
+      "package": "freerdp-x11",
+      "command": "/usr/bin/xfreerdp",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "FreeRDP X11 client"
+    }
+  ]
+}

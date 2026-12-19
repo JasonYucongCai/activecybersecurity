@@ -1,0 +1,148 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "14_impact",
+    "name": "Impact",
+    "kali_menu_name": "14 - Impact",
+    "description": "Impact testing, stress and disruption tools."
+  },
+  "total": 11,
+  "available": 11,
+  "installed": 11,
+  "tools": [
+    {
+      "id": "kali-dhcpig",
+      "name": "dhcpig",
+      "package": "dhcpig",
+      "command": "dhcpig -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-impact"
+      ],
+      "comment": "DHCP exhaustion script using scapy network library"
+    },
+    {
+      "id": "kali-goldeneye",
+      "name": "goldeneye",
+      "package": "goldeneye",
+      "command": "goldeneye -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-impact"
+      ],
+      "comment": "HTTP DoS test tool"
+    },
+    {
+      "id": "kali-iaxflood",
+      "name": "iaxflood",
+      "package": "iaxflood",
+      "command": "/usr/bin/iaxflood",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-impact"
+      ],
+      "comment": "VoIP flooder tool"
+    },
+    {
+      "id": "kali-inviteflood",
+      "name": "inviteflood",
+      "package": "inviteflood",
+      "command": "inviteflood -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-impact"
+      ],
+      "comment": "SIP/SDP INVITE message flooding over UDP/IP"
+    },
+    {
+      "id": "kali-mdk3",
+      "name": "mdk3",
+      "package": "mdk3",
+      "command": "sudo mdk3 --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-impact"
+      ],
+      "comment": "Wireless attack tool for IEEE 802.11 networks"
+    },
+    {
+      "id": "kali-rtpflood",
+      "name": "rtpflood",
+      "package": "rtpflood",
+      "command": "/usr/bin/rtpflood",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-impact"
+      ],
+      "comment": "Tool to flood any RTP device"
+    },
+    {
+      "id": "kali-scapy",
+      "name": "scapy",
+      "package": "python3-scapy",
+      "command": "/usr/bin/scapy",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-sniffing",
+        "kali-impact"
+      ],
+      "comment": "Interactive packet manipulation tool"
+    },
+    {
+      "id": "kali-siege",
+      "name": "siege",
+      "package": "siege",
+      "command": "siege -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-impact"
+      ],
+      "comment": "An HTTP/FTP load tester and benchmarking utility."
+    },
+    {
+      "id": "kali-slowhttptest",
+      "name": "slowhttptest",
+      "package": "slowhttptest",
+      "command": "slowhttptest -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-impact"
+      ],
+      "comment": "Denial Of Service attacks simulator"
+    },
+    {
+      "id": "kali-t50",
+      "name": "t50",
+      "package": "t50",
+      "command": "t50 --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-impact"
+      ],
+      "comment": "Network packet injector"
+    },
+    {
+      "id": "kali-thc-ssl-dos",
+      "name": "thc-ssl-dos",
+      "package": "thc-ssl-dos",
+      "command": "thc-ssl-dos -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-impact"
+      ],
+      "comment": "Stress tester for the SSL handshake"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "05_persistence",
+    "name": "Persistence",
+    "kali_menu_name": "05 - Persistence",
+    "description": "Persistence and backdoor tooling."
+  },
+  "total": 7,
+  "available": 6,
+  "installed": 6,
+  "tools": [
+    {
+      "id": "kali-backdoor-factory",
+      "name": "backdoor-factory",
+      "package": "backdoor-factory",
+      "command": "backdoor-factory -h",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-persistence"
+      ],
+      "comment": "Patch 32/64 bits ELF & win32/64 binaries with shellcode"
+    },
+    {
+      "id": "kali-cymothoa",
+      "name": "cymothoa",
+      "package": "cymothoa",
+      "command": "cymothoa -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-persistence"
+      ],
+      "comment": "Stealth backdooring tool"
+    },
+    {
+      "id": "kali-laudanum",
+      "name": "laudanum",
+      "package": "laudanum",
+      "command": "/usr/bin/laudanum",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-persistence"
+      ],
+      "comment": "Collection of injectable web files"
+    },
+    {
+      "id": "kali-seclists",
+      "name": "seclists",
+      "package": "seclists",
+      "command": "/usr/bin/seclists",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-persistence",
+        "kali-password-profiling-wordlists"
+      ],
+      "comment": "Collection of multiple types of security lists"
+    },
+    {
+      "id": "kali-webacoo",
+      "name": "webacoo",
+      "package": "webacoo",
+      "command": "webacoo -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-persistence"
+      ],
+      "comment": "Web backdoor cookie script kit"
+    },
+    {
+      "id": "kali-webshells",
+      "name": "webshells",
+      "package": "webshells",
+      "command": "/usr/bin/webshells",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-persistence"
+      ],
+      "comment": "Collection of webshells"
+    },
+    {
+      "id": "kali-weevely",
+      "name": "weevely",
+      "package": "weevely",
+      "command": "weevely terminal -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-persistence"
+      ],
+      "comment": "Weaponized web shell"
+    }
+  ]
+}

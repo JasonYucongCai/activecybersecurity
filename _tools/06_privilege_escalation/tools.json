@@ -1,0 +1,80 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "06_privilege_escalation",
+    "name": "Privilege Escalation",
+    "kali_menu_name": "06 - Privilege Escalation",
+    "description": "Local and domain privilege-escalation tooling."
+  },
+  "total": 5,
+  "available": 5,
+  "installed": 5,
+  "tools": [
+    {
+      "id": "kali-bloodyad",
+      "name": "bloodyad",
+      "package": "bloodyad",
+      "command": "bloodyad -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-privilege-escalation"
+      ],
+      "comment": "Active Directory privilege escalation framework"
+    },
+    {
+      "id": "kali-linpeas",
+      "name": "linpeas",
+      "package": "peass",
+      "command": "/usr/bin/linpeas",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-privilege-escalation"
+      ],
+      "comment": "Privilege Escalation Awesome Scripts SUITE"
+    },
+    {
+      "id": "lynis",
+      "name": "lynis",
+      "package": "lynis",
+      "command": "sudo lynis audit system",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-privilege-escalation"
+      ],
+      "comment": "System and security auditing tool"
+    },
+    {
+      "id": "kali-metasploit-framework",
+      "name": "metasploit-framework",
+      "package": "metasploit-framework",
+      "command": "/usr/share/kali-menu/helper-scripts/metasploit-framework.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access",
+        "kali-execution",
+        "kali-privilege-escalation",
+        "kali-command-and-control",
+        "kali-resource-development",
+        "kali-defense-evasion"
+      ],
+      "comment": "Framework for exploit development and vulnerability research"
+    },
+    {
+      "id": "kali-unix-privesc-check",
+      "name": "unix-privesc-check",
+      "package": "unix-privesc-check",
+      "command": "/usr/bin/unix-privesc-check",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-privilege-escalation"
+      ],
+      "comment": "Script to check for simple privilege escalation vectors"
+    }
+  ]
+}

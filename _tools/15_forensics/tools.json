@@ -1,0 +1,603 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "15_forensics",
+    "name": "Forensics",
+    "kali_menu_name": "15 - Forensics",
+    "description": "Digital forensics, forensic carving, forensic imaging, PDF forensics and the Sleuth Kit suite."
+  },
+  "total": 47,
+  "available": 47,
+  "installed": 47,
+  "tools": [
+    {
+      "id": "kali-affcat",
+      "name": "affcat",
+      "package": "afflib-tools",
+      "command": "/usr/bin/affcat",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-imaging-tools"
+      ],
+      "comment": "Output contents of an image file to stdout."
+    },
+    {
+      "id": "kali-autopsy",
+      "name": "autopsy",
+      "package": "autopsy",
+      "command": "sudo autopsy",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-sleuth-kit-suite",
+        "kali-forensics"
+      ],
+      "comment": "Autopsy Forensic Browser"
+    },
+    {
+      "id": "kali-binwalk",
+      "name": "binwalk",
+      "package": "binwalk",
+      "command": "binwalk -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensics"
+      ],
+      "comment": "Tool for searching binary images for embedded files and executable code"
+    },
+    {
+      "id": "kali-binwalk3",
+      "name": "binwalk3",
+      "package": "binwalk3",
+      "command": "binwalk3 -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensics"
+      ],
+      "comment": "tool library for analyzing binary blobs and executable code"
+    },
+    {
+      "id": "kali-blkcalc",
+      "name": "blkcalc",
+      "package": "sleuthkit",
+      "command": "/usr/bin/blkcalc",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-sleuth-kit-suite",
+        "kali-respond"
+      ],
+      "comment": "Converts between unallocated disk unit numbers and regular disk unit numbers."
+    },
+    {
+      "id": "kali-bulk_extractor",
+      "name": "bulk_extractor",
+      "package": "bulk-extractor",
+      "command": "bulk_extractor -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensics"
+      ],
+      "comment": "Scans a disk image for regular expressions and other content."
+    },
+    {
+      "id": "kali-chainsaw",
+      "name": "chainsaw",
+      "package": "chainsaw",
+      "command": "chainsaw -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics"
+      ],
+      "comment": "Rapidly search and hunt through Windows forensic artefacts"
+    },
+    {
+      "id": "kali-chkrootkit",
+      "name": "chkrootkit",
+      "package": "chkrootkit",
+      "command": "chkrootkit -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensics"
+      ],
+      "comment": "Scan the system for signs of rootkits"
+    },
+    {
+      "id": "kali-dc3dd",
+      "name": "dc3dd",
+      "package": "dc3dd",
+      "command": "dc3dd --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics",
+        "kali-forensic-imaging-tools",
+        "kali-respond"
+      ],
+      "comment": "Convert and copy a file"
+    },
+    {
+      "id": "kali-dcfldd",
+      "name": "dcfldd",
+      "package": "dcfldd",
+      "command": "dcfldd --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics",
+        "kali-forensic-imaging-tools"
+      ],
+      "comment": "Enhanced version of dd for forensics and security"
+    },
+    {
+      "id": "kali-dd_rescue",
+      "name": "dd_rescue",
+      "package": "ddrescue",
+      "command": "dd_rescue -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-imaging-tools",
+        "kali-recover"
+      ],
+      "comment": "Data recovery and protection tool"
+    },
+    {
+      "id": "io.github.horsicq.detect-it-easy",
+      "name": "detect-it-easy",
+      "package": "detect-it-easy",
+      "command": "/usr/bin/die",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics"
+      ],
+      "comment": "Program for determining types of files"
+    },
+    {
+      "id": "kali-ewfacquire",
+      "name": "ewfacquire",
+      "package": "ewf-tools",
+      "command": "ewfacquire -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-imaging-tools",
+        "kali-respond"
+      ],
+      "comment": "Acquires data in the EWF format"
+    },
+    {
+      "id": "kali-ext3grep",
+      "name": "ext3grep",
+      "package": "ext3grep",
+      "command": "ext3grep --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-carving-tools",
+        "kali-recover"
+      ],
+      "comment": "Ext3 file recovery tool"
+    },
+    {
+      "id": "kali-ext4magic",
+      "name": "ext4magic",
+      "package": "ext4magic",
+      "command": "/usr/sbin/ext4magic",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-carving-tools",
+        "kali-recover"
+      ],
+      "comment": "Recover deleted files on ext3/4 filesystems"
+    },
+    {
+      "id": "kali-extundelete",
+      "name": "extundelete",
+      "package": "extundelete",
+      "command": "extundelete --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-carving-tools",
+        "kali-recover"
+      ],
+      "comment": "Utility to undelete files from an ext3 or ext4 partition."
+    },
+    {
+      "id": "kali-foremost",
+      "name": "foremost",
+      "package": "foremost",
+      "command": "foremost -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-carving-tools",
+        "kali-forensics",
+        "kali-respond"
+      ],
+      "comment": "Recover files using their headers, footers, and data structures"
+    },
+    {
+      "id": "kali-galleta",
+      "name": "galleta",
+      "package": "galleta",
+      "command": "/usr/bin/galleta",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensics",
+        "kali-respond"
+      ],
+      "comment": "Tool to extract information from MSIE cookie files"
+    },
+    {
+      "id": "kali-grokevt-addlog",
+      "name": "grokevt-addlog",
+      "package": "grokevt",
+      "command": "/usr/bin/grokevt-addlog",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics",
+        "kali-detect"
+      ],
+      "comment": "A tool for adding a raw event log to an existing GrokEVT database."
+    },
+    {
+      "id": "guymager",
+      "name": "guymager",
+      "package": "guymager",
+      "command": "/usr/bin/guymager",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-imaging-tools",
+        "kali-respond"
+      ],
+      "comment": "A forensic acquisition program"
+    },
+    {
+      "id": "kali-hashdeep",
+      "name": "hashdeep",
+      "package": "hashdeep",
+      "command": "hashdeep -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensics"
+      ],
+      "comment": "Compute, compare, or audit multiple message digests"
+    },
+    {
+      "id": "kali-hexwalk",
+      "name": "hexwalk",
+      "package": "hexwalk",
+      "command": "/usr/bin/hexwalk",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics"
+      ],
+      "comment": "Hex analyzer, editor and viewer"
+    },
+    {
+      "id": "kali-magicrescue",
+      "name": "magicrescue",
+      "package": "magicrescue",
+      "command": "/usr/bin/magicrescue",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-carving-tools"
+      ],
+      "comment": "Scans a block device and extracts known file types by looking at magic bytes."
+    },
+    {
+      "id": "kali-missidentify",
+      "name": "missidentify",
+      "package": "missidentify",
+      "command": "missidentify -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics"
+      ],
+      "comment": "Find executable files without an executable extension"
+    },
+    {
+      "id": "kali-myrescue",
+      "name": "myrescue",
+      "package": "myrescue",
+      "command": "myrescue -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-carving-tools",
+        "kali-recover"
+      ],
+      "comment": "Harddisc Rescue"
+    },
+    {
+      "id": "kali-pasco",
+      "name": "pasco",
+      "package": "pasco",
+      "command": "/usr/bin/pasco",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics"
+      ],
+      "comment": "Tool to extract information from MS IE cache files"
+    },
+    {
+      "id": "kali-pdf-parser",
+      "name": "pdf-parser",
+      "package": "pdf-parser",
+      "command": "pdf-parser -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pdf-forensics-tools"
+      ],
+      "comment": "Parses PDF files to identify fundamental elements"
+    },
+    {
+      "id": "kali-pdfid",
+      "name": "pdfid",
+      "package": "pdfid",
+      "command": "pdfid -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pdf-forensics-tools"
+      ],
+      "comment": "Scans PDF files for certain PDF keywords"
+    },
+    {
+      "id": "kali-photorec",
+      "name": "photorec",
+      "package": "testdisk",
+      "command": "photorec -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-carving-tools"
+      ],
+      "comment": "Recover lost files from harddisk, digital camera and cdrom"
+    },
+    {
+      "id": "kali-readpe",
+      "name": "readpe",
+      "package": "readpe",
+      "command": "/usr/share/kali-menu/helper-scripts/readpe.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics"
+      ],
+      "comment": "Displays information about PE files"
+    },
+    {
+      "id": "kali-readpst",
+      "name": "readpst",
+      "package": "pst-utils",
+      "command": "readpst -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics"
+      ],
+      "comment": "Convert PST (MS Outlook Personal Folders) files to mbox and other formats"
+    },
+    {
+      "id": "kali-recoverdm",
+      "name": "recoverdm",
+      "package": "recoverdm",
+      "command": "/usr/bin/recoverdm",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-carving-tools",
+        "kali-recover"
+      ],
+      "comment": "Recover files on disks with damaged sectors"
+    },
+    {
+      "id": "kali-recoverjpeg",
+      "name": "recoverjpeg",
+      "package": "recoverjpeg",
+      "command": "recoverjpeg -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-carving-tools",
+        "kali-recover"
+      ],
+      "comment": "Recover jpeg pictures from a filesystem image"
+    },
+    {
+      "id": "kali-reglookup",
+      "name": "reglookup",
+      "package": "reglookup",
+      "command": "/usr/bin/reglookup",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics"
+      ],
+      "comment": "Windows NT+ registry reader/lookup tool"
+    },
+    {
+      "id": "kali-regripper",
+      "name": "regripper",
+      "package": "regripper",
+      "command": "regripper -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics"
+      ],
+      "comment": "Forensic analysis of Registry hives"
+    },
+    {
+      "id": "kali-rifiuti",
+      "name": "rifiuti",
+      "package": "rifiuti",
+      "command": "/usr/bin/rifiuti",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics"
+      ],
+      "comment": "Tool to extract information from MS recycle bins info2 files."
+    },
+    {
+      "id": "kali-rifiuti2",
+      "name": "rifiuti2",
+      "package": "rifiuti2",
+      "command": "rifiuti2 -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics"
+      ],
+      "comment": "Windows recycle bin analysis tool"
+    },
+    {
+      "id": "kali-rkhunter",
+      "name": "rkhunter",
+      "package": "rkhunter",
+      "command": "rkhunter -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensics",
+        "kali-respond"
+      ],
+      "comment": "RootKit Hunter"
+    },
+    {
+      "id": "kali-safecopy",
+      "name": "safecopy",
+      "package": "safecopy",
+      "command": "safecopy -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-carving-tools"
+      ],
+      "comment": "Rescue data from a source that causes IO errors"
+    },
+    {
+      "id": "kali-scalpel",
+      "name": "scalpel",
+      "package": "scalpel",
+      "command": "scalpel -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-carving-tools"
+      ],
+      "comment": "Recover files using a header/footer database"
+    },
+    {
+      "id": "kali-scrounge-ntfs",
+      "name": "scrounge-ntfs",
+      "package": "scrounge-ntfs",
+      "command": "scrounge-ntfs -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensic-carving-tools",
+        "kali-recover"
+      ],
+      "comment": "Helps retrieve data from corrupted NTFS partitions"
+    },
+    {
+      "id": "kali-ssdeep",
+      "name": "ssdeep",
+      "package": "ssdeep",
+      "command": "ssdeep -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensics"
+      ],
+      "comment": "Computes context triggered piecewise hashes (fuzzy hashes)"
+    },
+    {
+      "id": "kali-undbx",
+      "name": "undbx",
+      "package": "undbx",
+      "command": "undbx -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics",
+        "kali-recover"
+      ],
+      "comment": "A tool to extract e-mails from Outlook Express .dbx files."
+    },
+    {
+      "id": "kali-unhide",
+      "name": "unhide",
+      "package": "unhide",
+      "command": "sudo unhide -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensics",
+        "kali-respond"
+      ],
+      "comment": "Forensic tool to find hidden processes"
+    },
+    {
+      "id": "kali-vinetto",
+      "name": "vinetto",
+      "package": "vinetto",
+      "command": "vinetto -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-digital-forensics"
+      ],
+      "comment": "Extract thumbnails and associated metadata from Thumbs.db files"
+    },
+    {
+      "id": "kali-xplico-webui-start",
+      "name": "xplico-webui-start",
+      "package": "xplico",
+      "command": "/usr/bin/xplico-webui-start",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensics",
+        "kali-system-services"
+      ],
+      "comment": "Network Forensic Analysis Tool (NFAT)"
+    },
+    {
+      "id": "kali-yara",
+      "name": "yara",
+      "package": "yara",
+      "command": "yara --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensics",
+        "kali-respond"
+      ],
+      "comment": "Find files matching patterns and rules written in a special-purpose language."
+    }
+  ]
+}

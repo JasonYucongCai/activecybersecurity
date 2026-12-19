@@ -1,0 +1,560 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "12_command_and_control",
+    "name": "Command and Control",
+    "kali_menu_name": "12 - Command and Control",
+    "description": "C2 frameworks, application-layer and non-application-layer protocols, and protocol tunneling."
+  },
+  "total": 43,
+  "available": 43,
+  "installed": 43,
+  "tools": [
+    {
+      "id": "kali-adaptixclient",
+      "name": "adaptixclient",
+      "package": "adaptixc2",
+      "command": "/usr/bin/adaptixclient",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-command-and-control"
+      ],
+      "comment": "extensible post-exploitation and adversarial emulation framework"
+    },
+    {
+      "id": "kali-armitage",
+      "name": "armitage",
+      "package": "armitage",
+      "command": "/usr/share/kali-menu/helper-scripts/armitage.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-execution",
+        "kali-command-and-control"
+      ],
+      "comment": "Cyber attack management for Metasploit"
+    },
+    {
+      "id": "kali-cadaver",
+      "name": "cadaver",
+      "package": "cadaver",
+      "command": "/usr/bin/cadaver",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-application-layer-protocol"
+      ],
+      "comment": "A command-line WebDAV client for Unix."
+    },
+    {
+      "id": "kali-chisel",
+      "name": "chisel",
+      "package": "chisel",
+      "command": "chisel --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "fast TCP/UDP tunnel over HTTP (program)"
+    },
+    {
+      "id": "kali-chisel-common-binaries",
+      "name": "chisel-common-binaries",
+      "package": "chisel-common-binaries",
+      "command": "/usr/bin/chisel-common-binaries",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "Prebuilt binaries for chisel"
+    },
+    {
+      "id": "kali-crackmapexec",
+      "name": "crackmapexec",
+      "package": "crackmapexec",
+      "command": "crackmapexec -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-brute-force",
+        "kali-network-share-discovery",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "Swiss army knife for pentesting networks"
+    },
+    {
+      "id": "kali-dbd",
+      "name": "dbd",
+      "package": "dbd",
+      "command": "dbd -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-non-application-layer-protocol"
+      ],
+      "comment": "Netcat clone with encryption"
+    },
+    {
+      "id": "kali-dns2tcpc",
+      "name": "dns2tcpc",
+      "package": "dns2tcp",
+      "command": "/usr/bin/dns2tcpc",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "A tunneling tool that encapsulate TCP traffic over DNS."
+    },
+    {
+      "id": "kali-dnscat",
+      "name": "dnscat",
+      "package": "dnscat2-client",
+      "command": "dnscat -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "DNS tunnel, the client part"
+    },
+    {
+      "id": "kali-evil-winrm",
+      "name": "evil-winrm",
+      "package": "evil-winrm",
+      "command": "evil-winrm -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "ultimate WinRM shell for hacking/pentesting"
+    },
+    {
+      "id": "kali-havoc",
+      "name": "havoc",
+      "package": "havoc",
+      "command": "/usr/share/kali-menu/helper-scripts/havoc.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-command-and-control"
+      ],
+      "comment": "Modern and malleable post-exploitation C2 framework"
+    },
+    {
+      "id": "kali-hoaxshell",
+      "name": "hoaxshell",
+      "package": "hoaxshell",
+      "command": "hoaxshell -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-command-and-control"
+      ],
+      "comment": "Windows reverse shell payload generator and handler that abuses http(s)"
+    },
+    {
+      "id": "kali-impacket-scripts",
+      "name": "impacket-scripts",
+      "package": "impacket-scripts",
+      "command": "/usr/share/kali-menu/helper-scripts/impacket-scripts.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-pass-the-hash",
+        "kali-application-layer-protocol",
+        "kali-respond"
+      ],
+      "comment": "Links to useful impacket scripts examples"
+    },
+    {
+      "id": "kali-iodine-client-start",
+      "name": "iodine-client-start",
+      "package": "iodine",
+      "command": "/usr/sbin/iodine-client-start",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "Start an iodine IPv4-over-DNS tunnel"
+    },
+    {
+      "id": "kali-koadic",
+      "name": "koadic",
+      "package": "koadic",
+      "command": "/usr/bin/koadic",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-command-and-control"
+      ],
+      "comment": "Windows post-exploitation rootkit"
+    },
+    {
+      "id": "kali-ligolo-agent",
+      "name": "ligolo-agent",
+      "package": "ligolo-ng",
+      "command": "ligolo-agent -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "Advanced, yet simple, tunneling/pivoting tool that uses a TUN interface"
+    },
+    {
+      "id": "kali-ligolo-mp-client",
+      "name": "ligolo-mp-client",
+      "package": "ligolo-mp",
+      "command": "ligolo-mp-client -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "Multiplayer pivoting solution"
+    },
+    {
+      "id": "kali-ligolo-ng-common-binaries",
+      "name": "ligolo-ng-common-binaries",
+      "package": "ligolo-ng-common-binaries",
+      "command": "/usr/bin/ligolo-ng-common-binaries",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "Prebuilt binaries for Advanced ligolo-ng"
+    },
+    {
+      "id": "kali-metasploit-framework",
+      "name": "metasploit-framework",
+      "package": "metasploit-framework",
+      "command": "/usr/share/kali-menu/helper-scripts/metasploit-framework.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access",
+        "kali-execution",
+        "kali-privilege-escalation",
+        "kali-command-and-control",
+        "kali-resource-development",
+        "kali-defense-evasion"
+      ],
+      "comment": "Framework for exploit development and vulnerability research"
+    },
+    {
+      "id": "minicom",
+      "name": "minicom",
+      "package": "minicom",
+      "command": "minicom -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-application-layer-protocol"
+      ],
+      "comment": "Friendly serial communication program"
+    },
+    {
+      "id": "kali-miredo",
+      "name": "miredo",
+      "package": "miredo",
+      "command": "miredo -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "Teredo IPv6 tunneling for Unix"
+    },
+    {
+      "id": "kali-ncat",
+      "name": "ncat",
+      "package": "ncat",
+      "command": "ncat -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-non-application-layer-protocol"
+      ],
+      "comment": "Concatenate and redirect sockets"
+    },
+    {
+      "id": "kali-netcat",
+      "name": "netcat",
+      "package": "netcat-traditional",
+      "command": "netcat -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-non-application-layer-protocol",
+        "kali-exfiltration"
+      ],
+      "comment": "TCP/IP swiss army knife"
+    },
+    {
+      "id": "kali-netexec",
+      "name": "netexec",
+      "package": "netexec",
+      "command": "netexec -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-brute-force",
+        "kali-credential-access",
+        "kali-network-share-discovery",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "Network Execution Tool"
+    },
+    {
+      "id": "kali-penelope",
+      "name": "penelope",
+      "package": "penelope",
+      "command": "/usr/bin/penelope",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-non-application-layer-protocol"
+      ],
+      "comment": "Advanced shell handler for penetration testing and CTFs"
+    },
+    {
+      "id": "kali-powercat",
+      "name": "powercat",
+      "package": "powercat",
+      "command": "powercat -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-non-application-layer-protocol"
+      ],
+      "comment": "netcat features all in powershell v2"
+    },
+    {
+      "id": "kali-powershell-empire",
+      "name": "powershell-empire",
+      "package": "powershell-empire",
+      "command": "powershell-empire -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-command-and-control",
+        "kali-system-services"
+      ],
+      "comment": "PowerShell and Python post-exploitation agent"
+    },
+    {
+      "id": "kali-proxychains4",
+      "name": "proxychains4",
+      "package": "proxychains4",
+      "command": "/usr/bin/proxychains4",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "Redirect connections through proxy servers"
+    },
+    {
+      "id": "kali-proxytunnel",
+      "name": "proxytunnel",
+      "package": "proxytunnel",
+      "command": "proxytunnel -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "Program to tunnel a connection through a standard HTTPS proxy"
+    },
+    {
+      "id": "kali-ptunnel",
+      "name": "ptunnel",
+      "package": "ptunnel",
+      "command": "ptunnel -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "Tunnel TCP connections over ICMP echo request/reply packets."
+    },
+    {
+      "id": "kali-pwnat",
+      "name": "pwnat",
+      "package": "pwnat",
+      "command": "pwnat -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "Proxy server that works behind both client and server NATs"
+    },
+    {
+      "id": "kali-sbd",
+      "name": "sbd",
+      "package": "sbd",
+      "command": "sbd -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-non-application-layer-protocol"
+      ],
+      "comment": "Secure backdoor for Linux and Windows"
+    },
+    {
+      "id": "kali-sliver-client",
+      "name": "sliver-client",
+      "package": "sliver",
+      "command": "/usr/bin/sliver-client",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-command-and-control"
+      ],
+      "comment": "Implant framework"
+    },
+    {
+      "id": "kali-smbclient",
+      "name": "smbclient",
+      "package": "smbclient",
+      "command": "/usr/bin/smbclient",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-network-share-discovery",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "Ftp-like client to access SMB/CIFS resources on servers"
+    },
+    {
+      "id": "kali-socat",
+      "name": "socat",
+      "package": "socat",
+      "command": "socat -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-non-application-layer-protocol"
+      ],
+      "comment": "Multipurpose relay (SOcket CAT)"
+    },
+    {
+      "id": "kali-sshuttle",
+      "name": "sshuttle",
+      "package": "sshuttle",
+      "command": "sshuttle -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "Sshuttle documentation"
+    },
+    {
+      "id": "kali-sslh",
+      "name": "sslh",
+      "package": "sslh",
+      "command": "sslh -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "Protocol demultiplexer"
+    },
+    {
+      "id": "kali-stunnel4",
+      "name": "stunnel4",
+      "package": "stunnel",
+      "command": "stunnel4 -help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "TLS offloading and load-balancing proxy"
+    },
+    {
+      "id": "kali-termineter",
+      "name": "termineter",
+      "package": "termineter",
+      "command": "/usr/bin/termineter",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-non-application-layer-protocol"
+      ],
+      "comment": "Smart meter testing framework"
+    },
+    {
+      "id": "kali-udptunnel",
+      "name": "udptunnel",
+      "package": "udptunnel",
+      "command": "udptunnel -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "Tunnel UDP packets over a TCP connection"
+    },
+    {
+      "id": "kali-villain",
+      "name": "villain",
+      "package": "villain",
+      "command": "/usr/bin/villain",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-command-and-control"
+      ],
+      "comment": "High level C2 framework"
+    },
+    {
+      "id": "kali-vopono",
+      "name": "vopono",
+      "package": "vopono",
+      "command": "vopono -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protocol-tunneling"
+      ],
+      "comment": "Run applications through VPN tunnels with temporary network namespaces"
+    },
+    {
+      "id": "xfreerdp",
+      "name": "xfreerdp",
+      "package": "freerdp-x11",
+      "command": "/usr/bin/xfreerdp",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "FreeRDP X11 client"
+    }
+  ]
+}

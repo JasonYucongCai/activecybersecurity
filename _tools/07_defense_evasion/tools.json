@@ -1,0 +1,337 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "07_defense_evasion",
+    "name": "Defense Evasion",
+    "kali_menu_name": "07 - Defense Evasion",
+    "description": "Evasion, pass-the-hash, obfuscation and payload-loading tools."
+  },
+  "total": 24,
+  "available": 23,
+  "installed": 23,
+  "tools": [
+    {
+      "id": "kali-ccrypt",
+      "name": "ccrypt",
+      "package": "ccrypt",
+      "command": "ccrypt -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-defense-evasion"
+      ],
+      "comment": "Encrypt and decrypt files and streams"
+    },
+    {
+      "id": "kali-crackmapexec",
+      "name": "crackmapexec",
+      "package": "crackmapexec",
+      "command": "crackmapexec -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-brute-force",
+        "kali-network-share-discovery",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "Swiss army knife for pentesting networks"
+    },
+    {
+      "id": "kali-donut",
+      "name": "donut",
+      "package": "donut",
+      "command": "/usr/bin/donut",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development",
+        "kali-defense-evasion"
+      ],
+      "comment": "Generates position-independent shellcode from memory and runs them"
+    },
+    {
+      "id": "kali-evil-winrm",
+      "name": "evil-winrm",
+      "package": "evil-winrm",
+      "command": "evil-winrm -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "ultimate WinRM shell for hacking/pentesting"
+    },
+    {
+      "id": "kali-evil-winrm-py",
+      "name": "evil-winrm-py",
+      "package": "evil-winrm-py",
+      "command": "evil-winrm-py -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-pass-the-hash"
+      ],
+      "comment": "Execute commands on remote Windows machines using WinRM"
+    },
+    {
+      "id": "kali-exe2hex",
+      "name": "exe2hex",
+      "package": "exe2hexbat",
+      "command": "exe2hex -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-defense-evasion"
+      ],
+      "comment": "Convert EXE to bat"
+    },
+    {
+      "id": "kali-fragrouter",
+      "name": "fragrouter",
+      "package": "fragrouter",
+      "command": "/usr/bin/fragrouter",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-defense-evasion"
+      ],
+      "comment": "Network intrusion detection evasion toolkit"
+    },
+    {
+      "id": "kali-ftest",
+      "name": "ftest",
+      "package": "ftester",
+      "command": "/usr/bin/ftest",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-defense-evasion"
+      ],
+      "comment": "Tool for testing firewalls and Intrusion Detection System (IDS)"
+    },
+    {
+      "id": "kali-impacket-scripts",
+      "name": "impacket-scripts",
+      "package": "impacket-scripts",
+      "command": "/usr/share/kali-menu/helper-scripts/impacket-scripts.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-pass-the-hash",
+        "kali-application-layer-protocol",
+        "kali-respond"
+      ],
+      "comment": "Links to useful impacket scripts examples"
+    },
+    {
+      "id": "kali-macchanger",
+      "name": "macchanger",
+      "package": "macchanger",
+      "command": "macchanger -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-defense-evasion"
+      ],
+      "comment": "MAC Changer"
+    },
+    {
+      "id": "kali-metasploit-framework",
+      "name": "metasploit-framework",
+      "package": "metasploit-framework",
+      "command": "/usr/share/kali-menu/helper-scripts/metasploit-framework.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access",
+        "kali-execution",
+        "kali-privilege-escalation",
+        "kali-command-and-control",
+        "kali-resource-development",
+        "kali-defense-evasion"
+      ],
+      "comment": "Framework for exploit development and vulnerability research"
+    },
+    {
+      "id": "kali-mimikatz",
+      "name": "mimikatz",
+      "package": "mimikatz",
+      "command": "/usr/bin/mimikatz",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-os-credential-dumping",
+        "kali-pass-the-hash"
+      ],
+      "comment": "Uses admin rights on Windows to display passwords in plaintext"
+    },
+    {
+      "id": "kali-netexec",
+      "name": "netexec",
+      "package": "netexec",
+      "command": "netexec -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-brute-force",
+        "kali-credential-access",
+        "kali-network-share-discovery",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "Network Execution Tool"
+    },
+    {
+      "id": "kali-outguess",
+      "name": "outguess",
+      "package": "outguess",
+      "command": "outguess -h",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-defense-evasion"
+      ],
+      "comment": "Universal steganographic tool"
+    },
+    {
+      "id": "kali-passing-the-hash",
+      "name": "passing-the-hash",
+      "package": "passing-the-hash",
+      "command": "/usr/share/kali-menu/helper-scripts/passing-the-hash.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-pass-the-hash"
+      ],
+      "comment": "Patched tools to use password hashes as authentication input"
+    },
+    {
+      "id": "kali-rubeus",
+      "name": "rubeus",
+      "package": "rubeus",
+      "command": "/usr/bin/rubeus",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-os-credential-dumping",
+        "kali-pass-the-hash"
+      ],
+      "comment": "Raw Kerberos interaction and abuses"
+    },
+    {
+      "id": "kali-shellter",
+      "name": "shellter",
+      "package": "shellter",
+      "command": "/usr/bin/shellter",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-defense-evasion"
+      ],
+      "comment": "Dynamic shellcode injection tool and dynamic PE infector"
+    },
+    {
+      "id": "kali-smbmap",
+      "name": "smbmap",
+      "package": "smbmap",
+      "command": "smbmap -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-network-share-discovery",
+        "kali-pass-the-hash"
+      ],
+      "comment": "SMB enumeration tool"
+    },
+    {
+      "id": "kali-sniffjoke",
+      "name": "sniffjoke",
+      "package": "sniffjoke",
+      "command": "sudo sniffjoke --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-defense-evasion"
+      ],
+      "comment": "Transparent TCP connection scrambler"
+    },
+    {
+      "id": "kali-steghide",
+      "name": "steghide",
+      "package": "steghide",
+      "command": "steghide -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-defense-evasion"
+      ],
+      "comment": "A steganography program"
+    },
+    {
+      "id": "org.stegosuite",
+      "name": "stegosuite",
+      "package": "stegosuite",
+      "command": "/usr/bin/stegosuite",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-defense-evasion"
+      ],
+      "comment": "A steganography tool"
+    },
+    {
+      "id": "kali-stegsnow",
+      "name": "stegsnow",
+      "package": "stegsnow",
+      "command": "stegsnow -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-defense-evasion"
+      ],
+      "comment": "Whitespace steganography program"
+    },
+    {
+      "id": "kali-veil",
+      "name": "veil",
+      "package": "veil",
+      "command": "/usr/bin/veil",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-defense-evasion"
+      ],
+      "comment": "Generates payloads to bypass anti-virus solutions"
+    },
+    {
+      "id": "xfreerdp",
+      "name": "xfreerdp",
+      "package": "freerdp-x11",
+      "command": "/usr/bin/xfreerdp",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "FreeRDP X11 client"
+    }
+  ]
+}

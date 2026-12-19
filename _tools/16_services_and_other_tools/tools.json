@@ -1,0 +1,575 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "16_services_and_other_tools",
+    "name": "Services and Other Tools",
+    "kali_menu_name": "16 - Services and Other Tools",
+    "description": "Reporting tools, laboratories, system services and Kali/OffSec links."
+  },
+  "total": 45,
+  "available": 40,
+  "installed": 40,
+  "tools": [
+    {
+      "id": "kali-arsenal-ng",
+      "name": "arsenal-ng",
+      "package": "arsenal-ng",
+      "command": "/usr/bin/arsenal-ng",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-services-and-other-tools"
+      ],
+      "comment": "Go-based command library equipped with 200+ cybersecurity cheat-sheets"
+    },
+    {
+      "id": "kali-beef-xss-start",
+      "name": "beef-xss-start",
+      "package": "beef-xss",
+      "command": "/usr/bin/beef-xss-start",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-execution",
+        "kali-system-services"
+      ],
+      "comment": "Browser Exploitation Framework (BeEF)"
+    },
+    {
+      "id": "kali-bloodhound-start",
+      "name": "bloodhound-start",
+      "package": "bloodhound",
+      "command": "/usr/bin/bloodhound-start",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-active-directory",
+        "kali-discovery",
+        "kali-system-services"
+      ],
+      "comment": "Six Degrees of Domain Admin, BloodHound CE"
+    },
+    {
+      "id": "cherrytree",
+      "name": "cherrytree",
+      "package": "cherrytree",
+      "command": "/usr/bin/cherrytree",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-reporting-tools"
+      ],
+      "comment": "A hierarchical note taking application"
+    },
+    {
+      "id": "kali-clamscan",
+      "name": "clamscan",
+      "package": "clamav",
+      "command": "clamscan -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protect"
+      ],
+      "comment": "Scan files and directories for viruses"
+    },
+    {
+      "id": "kali-code-oss",
+      "name": "code-oss",
+      "package": "code-oss",
+      "command": "/usr/bin/code-oss",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-resource-development",
+        "kali-services-and-other-tools"
+      ],
+      "comment": "Open Source package of vscode"
+    },
+    {
+      "id": "kali-cryptsetup",
+      "name": "cryptsetup",
+      "package": "cryptsetup-bin",
+      "command": "cryptsetup --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protect"
+      ],
+      "comment": "Utility for configuring and managing encrypted storage devices"
+    },
+    {
+      "id": "kali-cutycapt",
+      "name": "cutycapt",
+      "package": "cutycapt",
+      "command": "cutycapt --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-reporting-tools"
+      ],
+      "comment": "Utility to capture WebKit's rendering of a web page"
+    },
+    {
+      "id": "kali-defectdojo-start",
+      "name": "defectdojo-start",
+      "package": "defectdojo",
+      "command": "/usr/bin/defectdojo-start",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-system-services",
+        "kali-identify"
+      ],
+      "comment": "security orchestration and vulnerability management platform"
+    },
+    {
+      "id": "kali-dradis-start",
+      "name": "dradis-start",
+      "package": "dradis",
+      "command": "/usr/bin/dradis-start",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-reporting-tools",
+        "kali-system-services"
+      ],
+      "comment": "Collaboration tools for penetration testing"
+    },
+    {
+      "id": "kali-dvwa-start",
+      "name": "dvwa-start",
+      "package": "dvwa",
+      "command": "dvwa-start",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-laboratories",
+        "kali-system-services"
+      ],
+      "comment": "Damn Vulnerable Web Application"
+    },
+    {
+      "id": "exploit-database",
+      "name": "Exploit Database",
+      "package": "kali-menu",
+      "command": "/usr/bin/x-www-browser",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-kali-offsec-links",
+        "kali-services-and-other-tools"
+      ],
+      "comment": "Archive of public exploits that is CVE compliant"
+    },
+    {
+      "id": "kali-eyewitness",
+      "name": "eyewitness",
+      "package": "eyewitness",
+      "command": "eyewitness -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-reporting-tools"
+      ],
+      "comment": "Rapid web application triage tool"
+    },
+    {
+      "id": "kali-faraday-start",
+      "name": "faraday-start",
+      "package": "faraday",
+      "command": "/usr/bin/faraday-start",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-reporting-tools",
+        "kali-system-services"
+      ],
+      "comment": "Collaborative Penetration Test IDE"
+    },
+    {
+      "id": "fwbuilder",
+      "name": "fwbuilder",
+      "package": "fwbuilder",
+      "command": "/usr/bin/fwbuilder",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-protect"
+      ],
+      "comment": "Multiplatform firewall configuration tool"
+    },
+    {
+      "id": "kali-gemini-cli",
+      "name": "gemini-cli",
+      "package": "gemini-cli",
+      "command": "gemini-cli -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-services-and-other-tools"
+      ],
+      "comment": "open-source AI agent"
+    },
+    {
+      "id": "kali-gophish-start",
+      "name": "gophish-start",
+      "package": "gophish",
+      "command": "/usr/bin/gophish-start",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-initial-access",
+        "kali-system-services"
+      ],
+      "comment": "Open-Source Phishing Toolkit"
+    },
+    {
+      "id": "kali-gvm-check-setup",
+      "name": "gvm-check-setup",
+      "package": "gvm",
+      "command": "sudo gvm-check-setup",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-system-services",
+        "kali-identify",
+        "kali-vulnerability-scanning"
+      ],
+      "comment": "remote network security auditor - metapackage and useful scripts"
+    },
+    {
+      "id": "kali-hashrat",
+      "name": "hashrat",
+      "package": "hashrat",
+      "command": "hashrat --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-respond"
+      ],
+      "comment": "Hashing tool supporting several hashes and recursivity"
+    },
+    {
+      "id": "kali-hb-honeypot",
+      "name": "hb-honeypot",
+      "package": "hb-honeypot",
+      "command": "sudo hb-honeypot",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-identify"
+      ],
+      "comment": "Heartbleed Honeypot Script"
+    },
+    {
+      "id": "kali-hexstrike_server",
+      "name": "hexstrike_server",
+      "package": "hexstrike-ai",
+      "command": "hexstrike_server -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-services-and-other-tools"
+      ],
+      "comment": "AI-Powered MCP Cybersecurity Automation Platform"
+    },
+    {
+      "id": "kali-juice-shop-start",
+      "name": "juice-shop-start",
+      "package": "juice-shop",
+      "command": "juice-shop-start",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-laboratories",
+        "kali-system-services"
+      ],
+      "comment": "insecure web application"
+    },
+    {
+      "id": "kali-tweaks",
+      "name": "Kali Tweaks",
+      "package": "kali-tweaks",
+      "command": "/usr/bin/x-terminal-emulator",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-services-and-other-tools"
+      ],
+      "comment": "Tool to adjust advanced configuration settings for Kali Linux"
+    },
+    {
+      "id": "kali-server-mcp",
+      "name": "kali-server-mcp",
+      "package": "mcp-kali-server",
+      "command": "kali-server-mcp -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-services-and-other-tools"
+      ],
+      "comment": "Kali Linux MCP API Server"
+    },
+    {
+      "id": "kali-mac-robber",
+      "name": "mac-robber",
+      "package": "mac-robber",
+      "command": "/usr/bin/mac-robber",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-respond"
+      ],
+      "comment": "Collects data about allocated files in mounted filesystems"
+    },
+    {
+      "id": "kali-maltego",
+      "name": "maltego",
+      "package": "maltego",
+      "command": "/usr/bin/maltego",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-reconnaissance",
+        "kali-reporting-tools",
+        "kali-identify"
+      ],
+      "comment": "Open source intelligence and forensics application"
+    },
+    {
+      "id": "kali-maryam",
+      "name": "maryam",
+      "package": "maryam",
+      "command": "/usr/bin/maryam",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-identify"
+      ],
+      "comment": "OWASP Maryam is a modular/optional open source framework bas"
+    },
+    {
+      "id": "kali-metasploitmcp",
+      "name": "metasploitmcp",
+      "package": "metasploitmcp",
+      "command": "metasploitmcp -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-services-and-other-tools"
+      ],
+      "comment": "MCP Server for Metasploit"
+    },
+    {
+      "id": "kali-nipper",
+      "name": "nipper",
+      "package": "nipper-ng",
+      "command": "nipper --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-identify"
+      ],
+      "comment": "Network Infrastructure Parser. Produces reports based of network device configuration file settings."
+    },
+    {
+      "id": "obsidian",
+      "name": "obsidian",
+      "package": "obsidian",
+      "command": "/usr/bin/obsidian",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-reporting-tools"
+      ],
+      "comment": "Private and flexible writing app that adapts to the way you think"
+    },
+    {
+      "id": "kali-osrframework-cli",
+      "name": "osrframework-cli",
+      "package": "osrframework",
+      "command": "osrframework-cli -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-identify"
+      ],
+      "comment": "Open Sources Research Framework"
+    },
+    {
+      "id": "kali-portspoof-start",
+      "name": "portspoof-start",
+      "package": "portspoof",
+      "command": "/usr/bin/portspoof-start",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-system-services",
+        "kali-protect"
+      ],
+      "comment": "enhance OS security through a set of techniques"
+    },
+    {
+      "id": "kali-pwsh",
+      "name": "PowerShell",
+      "package": "powershell",
+      "command": "/usr/bin/pwsh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-services-and-other-tools"
+      ],
+      "comment": "PowerShell command-line shell and .NET REPL"
+    },
+    {
+      "id": "kali-powershell-empire",
+      "name": "powershell-empire",
+      "package": "powershell-empire",
+      "command": "powershell-empire -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-command-and-control",
+        "kali-system-services"
+      ],
+      "comment": "PowerShell and Python post-exploitation agent"
+    },
+    {
+      "id": "kali-recordmydesktop",
+      "name": "recordmydesktop",
+      "package": "recordmydesktop",
+      "command": "recordmydesktop -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-reporting-tools"
+      ],
+      "comment": "Record desktop sessions to an Ogg Theora video file with Vorbis audio"
+    },
+    {
+      "id": "kali-redeye-start",
+      "name": "redeye-start",
+      "package": "redeye",
+      "command": "redeye-start",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-reporting-tools",
+        "kali-system-services"
+      ],
+      "comment": "tool to help you manage your data during a pentest operation"
+    },
+    {
+      "id": "kali-sentrypeer",
+      "name": "sentrypeer",
+      "package": "sentrypeer",
+      "command": "sentrypeer -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-detect"
+      ],
+      "comment": "A distributed list of bad IP addresses and phone numbers collected via a SIP Honeypot"
+    },
+    {
+      "id": "kali-shell-gpt",
+      "name": "shell-gpt",
+      "package": "shell-gpt",
+      "command": "shell-gpt",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-services-and-other-tools"
+      ],
+      "comment": "Command-line productivity tool powered by AI large language models"
+    },
+    {
+      "id": "snapper-gui",
+      "name": "snapper-gui",
+      "package": "snapper-gui",
+      "command": "snapper-gui",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-services-and-other-tools"
+      ],
+      "comment": "graphical user interface for snapper"
+    },
+    {
+      "id": "kali-snort",
+      "name": "snort",
+      "package": "snort",
+      "command": "snort --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-detect"
+      ],
+      "comment": "flexible Network Intrusion Detection System"
+    },
+    {
+      "id": "kali-tailscale",
+      "name": "tailscale",
+      "package": "tailscale",
+      "command": "/usr/sbin/tailscale",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-services-and-other-tools"
+      ],
+      "comment": "secure connectivity platform"
+    },
+    {
+      "id": "kali-thehive-start",
+      "name": "thehive-start",
+      "package": "thehive",
+      "command": "thehive-start",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-system-services"
+      ],
+      "comment": "3-in-1 Security Incident Response Platform"
+    },
+    {
+      "id": "tiger",
+      "name": "tiger",
+      "package": "tiger",
+      "command": "tiger -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-identify"
+      ],
+      "comment": "UNIX Security Checker"
+    },
+    {
+      "id": "kali-witnessme",
+      "name": "witnessme",
+      "package": "witnessme",
+      "command": "witnessme -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-reporting-tools",
+        "kali-identify"
+      ],
+      "comment": "Web Inventory tool"
+    },
+    {
+      "id": "kali-xplico-webui-start",
+      "name": "xplico-webui-start",
+      "package": "xplico",
+      "command": "/usr/bin/xplico-webui-start",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-forensics",
+        "kali-system-services"
+      ],
+      "comment": "Network Forensic Analysis Tool (NFAT)"
+    }
+  ]
+}

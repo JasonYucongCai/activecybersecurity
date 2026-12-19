@@ -1,0 +1,825 @@
+{
+  "schema": "kali_win_core.tools.manifest.v1",
+  "generated_at": "2026-12-19T14:28:58Z",
+  "category": {
+    "id": "08_credential_access",
+    "name": "Credential Access",
+    "kali_menu_name": "08 - Credential Access",
+    "description": "Credential dumping, hash identification, password profiling and wordlists, brute force, password cracking, keyloggers and Kerberoasting."
+  },
+  "total": 65,
+  "available": 60,
+  "installed": 60,
+  "tools": [
+    {
+      "id": "kali-aircrack-ng",
+      "name": "aircrack-ng",
+      "package": "aircrack-ng",
+      "command": "aircrack-ng --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi-credential-access"
+      ],
+      "comment": "A 802.11 WEP / WPA-PSK key cracker"
+    },
+    {
+      "id": "kali-airgeddon",
+      "name": "airgeddon",
+      "package": "airgeddon",
+      "command": "sudo airgeddon",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi-credential-access"
+      ],
+      "comment": "multi-use bash script for Linux systems to audit wireless networks"
+    },
+    {
+      "id": "kali-asleap",
+      "name": "asleap",
+      "package": "asleap",
+      "command": "asleap -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi-credential-access"
+      ],
+      "comment": "A tool for exploiting Cisco LEAP networks"
+    },
+    {
+      "id": "kali-bopscrk",
+      "name": "bopscrk",
+      "package": "bopscrk",
+      "command": "bopscrk -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-profiling-wordlists"
+      ],
+      "comment": "Generate smart and powerful wordlists"
+    },
+    {
+      "id": "kali-bully",
+      "name": "bully",
+      "package": "bully",
+      "command": "bully -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi-credential-access"
+      ],
+      "comment": "Implementation of the WPS brute force attack, written in C"
+    },
+    {
+      "id": "kali-CAT",
+      "name": "CAT",
+      "package": "cisco-auditing-tool",
+      "command": "CAT --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-vulnerability-scanning",
+        "kali-brute-force",
+        "kali-identify"
+      ],
+      "comment": "Concatenate files and print on the standard output"
+    },
+    {
+      "id": "kali-cewl",
+      "name": "cewl",
+      "package": "cewl",
+      "command": "cewl -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-profiling-wordlists",
+        "kali-credential-access"
+      ],
+      "comment": "Custom word list generator"
+    },
+    {
+      "id": "kali-chntpw",
+      "name": "chntpw",
+      "package": "chntpw",
+      "command": "chntpw -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-os-credential-dumping"
+      ],
+      "comment": "Utility to overwrite passwords of Windows systems"
+    },
+    {
+      "id": "kali-cmospwd",
+      "name": "cmospwd",
+      "package": "cmospwd",
+      "command": "cmospwd -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-cracking"
+      ],
+      "comment": "A cmos/bios password recovery tool"
+    },
+    {
+      "id": "kali-cowpatty",
+      "name": "cowpatty",
+      "package": "cowpatty",
+      "command": "cowpatty -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi-credential-access"
+      ],
+      "comment": "Brute-force dictionary attack against WPA-PSK"
+    },
+    {
+      "id": "kali-crackle",
+      "name": "crackle",
+      "package": "crackle",
+      "command": "/usr/bin/crackle",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-cracking"
+      ],
+      "comment": "Crack and decrypt BLE encryption"
+    },
+    {
+      "id": "kali-crackmapexec",
+      "name": "crackmapexec",
+      "package": "crackmapexec",
+      "command": "crackmapexec -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-brute-force",
+        "kali-network-share-discovery",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "Swiss army knife for pentesting networks"
+    },
+    {
+      "id": "kali-creddump7",
+      "name": "creddump7",
+      "package": "creddump7",
+      "command": "/usr/bin/creddump7",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-os-credential-dumping"
+      ],
+      "comment": "Python tool to extract credentials and secrets from Windows registry hives"
+    },
+    {
+      "id": "kali-crowbar",
+      "name": "crowbar",
+      "package": "crowbar",
+      "command": "crowbar --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-brute-force"
+      ],
+      "comment": "Brute forcing tool"
+    },
+    {
+      "id": "kali-crunch",
+      "name": "crunch",
+      "package": "crunch",
+      "command": "/usr/bin/crunch",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-profiling-wordlists",
+        "kali-credential-access"
+      ],
+      "comment": "Generate wordlists from a character set"
+    },
+    {
+      "id": "kali-eapmd5pass",
+      "name": "eapmd5pass",
+      "package": "eapmd5pass",
+      "command": "eapmd5pass -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi-credential-access"
+      ],
+      "comment": "Tool for extracting and cracking EAP-MD5"
+    },
+    {
+      "id": "kali-enumiax",
+      "name": "enumiax",
+      "package": "enumiax",
+      "command": "enumiax -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-voip-credential-access"
+      ],
+      "comment": "IAX protocol username enumerator"
+    },
+    {
+      "id": "kali-fcrackzip",
+      "name": "fcrackzip",
+      "package": "fcrackzip",
+      "command": "fcrackzip -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-cracking"
+      ],
+      "comment": "A Free/Fast Zip Password Cracker"
+    },
+    {
+      "id": "kali-fern-wifi-cracker",
+      "name": "fern-wifi-cracker",
+      "package": "fern-wifi-cracker",
+      "command": "/usr/bin/fern-wifi-cracker",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi-credential-access"
+      ],
+      "comment": "Automated Wi-Fi cracker"
+    },
+    {
+      "id": "kali-freeradius",
+      "name": "freeradius",
+      "package": "freeradius",
+      "command": "freeradius -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi-credential-access"
+      ],
+      "comment": "Authentication, Authorization and Accounting server"
+    },
+    {
+      "id": "kali-hash-identifier",
+      "name": "hash-identifier",
+      "package": "hash-identifier",
+      "command": "/usr/bin/hash-identifier",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-hash-identification"
+      ],
+      "comment": "Tool to identify hash types"
+    },
+    {
+      "id": "kali-hashcat",
+      "name": "hashcat",
+      "package": "hashcat",
+      "command": "hashcat -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-cracking",
+        "kali-credential-access"
+      ],
+      "comment": "Advanced CPU-based password recovery utility"
+    },
+    {
+      "id": "kali-hashid",
+      "name": "hashid",
+      "package": "hashid",
+      "command": "hashid -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-hash-identification"
+      ],
+      "comment": "Identify the different types of hashes used to encrypt data"
+    },
+    {
+      "id": "kali-hydra",
+      "name": "hydra",
+      "package": "hydra",
+      "command": "/usr/share/kali-menu/helper-scripts/hydra.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-brute-force",
+        "kali-credential-access"
+      ],
+      "comment": "A very fast network logon cracker which supports many different services"
+    },
+    {
+      "id": "kali-john",
+      "name": "john",
+      "package": "john",
+      "command": "/usr/share/kali-menu/helper-scripts/john.sh",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-cracking",
+        "kali-credential-access"
+      ],
+      "comment": "A tool to find weak passwords of your users"
+    },
+    {
+      "id": "kali-johnny",
+      "name": "johnny",
+      "package": "johnny",
+      "command": "/usr/bin/johnny",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-cracking"
+      ],
+      "comment": "GUI for John the Ripper"
+    },
+    {
+      "id": "kali-kerberoast",
+      "name": "kerberoast",
+      "package": "kerberoast",
+      "command": "/usr/bin/kerberoast",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-kerberoasting"
+      ],
+      "comment": "tools for attacking MS Kerberos implementations"
+    },
+    {
+      "id": "kali-legba",
+      "name": "legba",
+      "package": "legba",
+      "command": "legba -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-brute-force"
+      ],
+      "comment": "Multiprotocol credentials bruteforcer / password sprayer and enumerator"
+    },
+    {
+      "id": "kali-maskgen",
+      "name": "maskgen",
+      "package": "pack",
+      "command": "maskgen -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-profiling-wordlists"
+      ],
+      "comment": "Password analysis and cracking kit"
+    },
+    {
+      "id": "kali-medusa",
+      "name": "medusa",
+      "package": "medusa",
+      "command": "/usr/bin/medusa",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-brute-force",
+        "kali-credential-access"
+      ],
+      "comment": "Parallel Network Login Auditor"
+    },
+    {
+      "id": "kali-mfcuk",
+      "name": "mfcuk",
+      "package": "mfcuk",
+      "command": "mfcuk",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-nfc"
+      ],
+      "comment": "MiFare Classic Universal toolKit"
+    },
+    {
+      "id": "kali-mfoc",
+      "name": "mfoc",
+      "package": "mfoc",
+      "command": "mfoc -h",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-nfc"
+      ],
+      "comment": "MIFARE Classic offline cracker"
+    },
+    {
+      "id": "kali-mfterm",
+      "name": "mfterm",
+      "package": "mfterm",
+      "command": "mfterm -h",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-nfc"
+      ],
+      "comment": "Terminal for working with Mifare Classic 1-4k Tags"
+    },
+    {
+      "id": "kali-mifare-classic-format",
+      "name": "mifare-classic-format",
+      "package": "libfreefare-bin",
+      "command": "mifare-classic-format -h",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-nfc"
+      ],
+      "comment": "MIFARE card manipulations binaries"
+    },
+    {
+      "id": "kali-mimikatz",
+      "name": "mimikatz",
+      "package": "mimikatz",
+      "command": "/usr/bin/mimikatz",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-os-credential-dumping",
+        "kali-pass-the-hash"
+      ],
+      "comment": "Uses admin rights on Windows to display passwords in plaintext"
+    },
+    {
+      "id": "kali-ncrack",
+      "name": "ncrack",
+      "package": "ncrack",
+      "command": "ncrack -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-brute-force",
+        "kali-credential-access"
+      ],
+      "comment": "Network authentication cracking tool"
+    },
+    {
+      "id": "kali-netexec",
+      "name": "netexec",
+      "package": "netexec",
+      "command": "netexec -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-brute-force",
+        "kali-credential-access",
+        "kali-network-share-discovery",
+        "kali-pass-the-hash",
+        "kali-lateral-movement",
+        "kali-application-layer-protocol"
+      ],
+      "comment": "Network Execution Tool"
+    },
+    {
+      "id": "kali-nfc-list",
+      "name": "nfc-list",
+      "package": "libnfc-bin",
+      "command": "nfc-list -h",
+      "available": false,
+      "installed": false,
+      "kali_categories": [
+        "kali-nfc"
+      ],
+      "comment": "List NFC targets"
+    },
+    {
+      "id": "ophcrack",
+      "name": "ophcrack",
+      "package": "ophcrack",
+      "command": "/usr/bin/ophcrack",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-cracking",
+        "kali-credential-access"
+      ],
+      "comment": "A Microsoft Windows password cracker using rainbow tables."
+    },
+    {
+      "id": "kali-ophcrack-cli",
+      "name": "ophcrack-cli",
+      "package": "ophcrack-cli",
+      "command": "ophcrack-cli -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-cracking"
+      ],
+      "comment": "A Microsoft Windows password cracker using rainbow tables."
+    },
+    {
+      "id": "kali-patator",
+      "name": "patator",
+      "package": "patator",
+      "command": "/usr/bin/patator",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-brute-force"
+      ],
+      "comment": "Multi-purpose brute-forcer"
+    },
+    {
+      "id": "kali-pipal",
+      "name": "pipal",
+      "package": "pipal",
+      "command": "pipal -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-profiling-wordlists"
+      ],
+      "comment": "Statistical analysis on password dumps"
+    },
+    {
+      "id": "kali-pixiewps",
+      "name": "pixiewps",
+      "package": "pixiewps",
+      "command": "pixiewps --help",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi-credential-access"
+      ],
+      "comment": "Offline Wi-Fi Protected Setup bruteforce tool"
+    },
+    {
+      "id": "kali-rcrack",
+      "name": "rcrack",
+      "package": "rainbowcrack",
+      "command": "/usr/bin/rcrack",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-cracking"
+      ],
+      "comment": "Rainbow table password cracker"
+    },
+    {
+      "id": "kali-rcracki_mt",
+      "name": "rcracki_mt",
+      "package": "rcracki-mt",
+      "command": "/usr/bin/rcracki_mt",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-cracking"
+      ],
+      "comment": "Version of rcrack that supports hybrid and indexed tables"
+    },
+    {
+      "id": "kali-reaver",
+      "name": "reaver",
+      "package": "reaver",
+      "command": "reaver -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi-credential-access",
+        "kali-wifi"
+      ],
+      "comment": "WPS Cracker"
+    },
+    {
+      "id": "kali-responder",
+      "name": "responder",
+      "package": "responder",
+      "command": "responder -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-credential-access"
+      ],
+      "comment": "LLMNR/NBT-NS/mDNS Poisoner"
+    },
+    {
+      "id": "kali-rsmangler",
+      "name": "rsmangler",
+      "package": "rsmangler",
+      "command": "rsmangler -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-profiling-wordlists"
+      ],
+      "comment": "Wordlist mangling tool"
+    },
+    {
+      "id": "kali-rubeus",
+      "name": "rubeus",
+      "package": "rubeus",
+      "command": "/usr/bin/rubeus",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-pass-the-hash",
+        "kali-os-credential-dumping",
+        "kali-pass-the-hash"
+      ],
+      "comment": "Raw Kerberos interaction and abuses"
+    },
+    {
+      "id": "kali-samdump2",
+      "name": "samdump2",
+      "package": "samdump2",
+      "command": "samdump2 -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-os-credential-dumping"
+      ],
+      "comment": "Retrieves syskey and extract hashes from Windows 2k/NT/XP/Vista SAM."
+    },
+    {
+      "id": "kali-seclists",
+      "name": "seclists",
+      "package": "seclists",
+      "command": "/usr/bin/seclists",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-persistence",
+        "kali-password-profiling-wordlists"
+      ],
+      "comment": "Collection of multiple types of security lists"
+    },
+    {
+      "id": "kali-sipcrack",
+      "name": "sipcrack",
+      "package": "sipcrack",
+      "command": "/usr/bin/sipcrack",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-cracking"
+      ],
+      "comment": "A suite of tools to sniff and crack the digest authentications within the SIP protocol."
+    },
+    {
+      "id": "kali-sqldict",
+      "name": "sqldict",
+      "package": "sqldict",
+      "command": "/usr/bin/sqldict",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-brute-force"
+      ],
+      "comment": "Dictionary attack tool for SQL Server"
+    },
+    {
+      "id": "kali-sucrack",
+      "name": "sucrack",
+      "package": "sucrack",
+      "command": "sucrack -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-brute-force"
+      ],
+      "comment": "Is a multithreaded Linux/UNIX tool for brute-force cracking of local user accounts via su."
+    },
+    {
+      "id": "kali-svcrack",
+      "name": "svcrack",
+      "package": "sipvicious",
+      "command": "svcrack -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-voip-credential-access",
+        "kali-voip"
+      ],
+      "comment": "Online password guessing tool for SIP devices"
+    },
+    {
+      "id": "kali-thc-pptp-bruter",
+      "name": "thc-pptp-bruter",
+      "package": "thc-pptp-bruter",
+      "command": "/usr/bin/thc-pptp-bruter",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-brute-force"
+      ],
+      "comment": "THC PPTP Brute Force"
+    },
+    {
+      "id": "kali-truecrack",
+      "name": "truecrack",
+      "package": "truecrack",
+      "command": "truecrack -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-cracking"
+      ],
+      "comment": "Brute-force password cracker for TrueCrypt (Copyright) volumes."
+    },
+    {
+      "id": "kali-trufflehog",
+      "name": "trufflehog",
+      "package": "trufflehog",
+      "command": "/usr/bin/trufflehog",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-unsecured-credentials"
+      ],
+      "comment": "Searches through git repositories for secrets"
+    },
+    {
+      "id": "kali-twofi",
+      "name": "twofi",
+      "package": "twofi",
+      "command": "twofi -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-profiling-wordlists"
+      ],
+      "comment": "Twitter words of interest"
+    },
+    {
+      "id": "kali-wifi-honey",
+      "name": "wifi-honey",
+      "package": "wifi-honey",
+      "command": "wifi-honey -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi-credential-access"
+      ],
+      "comment": "Wi-Fi honeypot"
+    },
+    {
+      "id": "kali-wifiphisher",
+      "name": "wifiphisher",
+      "package": "wifiphisher",
+      "command": "wifiphisher -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi-credential-access"
+      ],
+      "comment": "Automated phishing attacks against Wi-Fi networks"
+    },
+    {
+      "id": "kali-wifite",
+      "name": "wifite",
+      "package": "wifite",
+      "command": "wifite -h",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-wifi-credential-access"
+      ],
+      "comment": "Python script to automate wireless auditing using aircrack-ng tools"
+    },
+    {
+      "id": "kali-wordlists",
+      "name": "wordlists",
+      "package": "wordlists",
+      "command": "/usr/bin/wordlists",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-password-profiling-wordlists",
+        "kali-credential-access"
+      ],
+      "comment": "Contains the rockyou wordlist"
+    },
+    {
+      "id": "hydra-gtk",
+      "name": "xhydra",
+      "package": "hydra-gtk",
+      "command": "/usr/bin/xhydra",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-brute-force",
+        "kali-credential-access"
+      ],
+      "comment": "Gtk+3 frontend for thc-hydra"
+    },
+    {
+      "id": "kali-xspy",
+      "name": "xspy",
+      "package": "xspy",
+      "command": "/usr/bin/xspy",
+      "available": true,
+      "installed": true,
+      "kali_categories": [
+        "kali-keylogger"
+      ],
+      "comment": "X server sniffer"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+OWASP Vulnerable Web Applications Directory (VWAD)
+
+https://vwad.owasp.org/?as=
+
+ Openly hosted vulnerable websites
+
+    ginandjuice.shop: This is a deliberately vulnerable website hosted by PortSwigger (the makers of Burp Suite). PortSwigger explicitly says you can use it to practice the processes in their penetration testing tutorials. It is a live, internet-facing target designed for you to attack.
+
+    PortSwigger Web Security Academy: The labs are browser-based and hosted online. Each lab launches a vulnerable web application in a sandbox that you attack directly through your browser, with no local installation required. This is widely considered the highest-quality free web-security training resource.
+
+    HackTheBox: HTB hosts vulnerable machines and web challenges on its own servers. You access them over a VPN, so the vulnerable applications are not on your local machine—they are openly hosted by HTB for practice.
+
+    TryHackMe: Similar to HTB, TryHackMe hosts guided "rooms" and labs online. Many are browser-based, and the vulnerable targets run on TryHackMe's infrastructure.
+
+    Root Me: A platform with hundreds of challenges, including online virtual machines you can attack directly.
