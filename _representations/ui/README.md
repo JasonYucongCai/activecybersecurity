@@ -7,6 +7,15 @@ local HTTP server and no TypeScript/React frontend.
 
 ## Features
 
+- **Methodologies tab** displaying the three executable methodology documents:
+  - Reconnaissance standard (`_methodologies/reconnaissance_01/reconnaissance_standard.md`)
+  - Attack 01 standard server/website (`_methodologies/Attack_01/attack_01_standard.md`)
+  - Attack 02 advanced server/website (`_methodologies/Attack_02/attack_02_advanced.md`)
+
+  The tab renders the markdown, shows the associated Python runner script and
+  dry-run command, supports reloading, and can open the document in the
+  default editor. The same methodologies drive the `reconnaissance`,
+  `attack_01`, and `attack_02` agents in `cyber_agent/_loops`.
 - **OWASP Resources tab** listing the 227 OWASP Vulnerable Web Applications
   Directory (VWAD) apps/labs plus the 5 openly hosted practice websites from
   [`_spear/owasp`](../../_spear/owasp/README.md), with search, collection

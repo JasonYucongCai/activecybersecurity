@@ -9,10 +9,13 @@ server, no Win-KeX).
 
 | File | Purpose |
 | --- | --- |
-| `agent_loop.py` | OpenAI SDK tool-calling loop (`run_agent`), supports chat-completions and responses API types. |
+| `agent_loop.py` | OpenAI SDK tool-calling loop (`run_agent`), supports chat-completions and responses API types and optional custom system prompt/tools/dispatcher. |
 | `kali_tools.py` | OpenAI tool schemas + dispatcher: `list_kali_tools`, `run_kali_tool`, `run_kali_command`, `list_kali_categories`. Resolves tools from `_tools`/Kali inventory and executes them via `kali_core`. |
 | `llm_config.py` | Loads provider/model/api key from `IWS_IPP_LLM_backend/.env.json` (secrets redacted from output) or `OPENAI_API_KEY` env vars. |
-| `run_agent.py` | CLI entry point. |
+| `methodology_agents.py` | Methodology sub-agents `reconnaissance`, `attack_01`, and `attack_02`; loads the `_methodologies/*.md` documents into each agent's system prompt. |
+| `orchestrator_loop.py` | Orchestrator agentic loop: supervisor tools `call_reconnaissance_agent` / `call_attack_01_agent` / `call_attack_02_agent`, plus `auto_execute_attack_01` (recon -> Attack_01 -> Attack_02). |
+| `run_agent.py` | CLI entry point for the single agent loop. |
+| `run_orchestrator.py` | CLI entry point for the orchestrator and automatic Attack_01 pipeline. |
 
 ## Prerequisites
 
@@ -57,9 +60,45 @@ print(result.final_answer)
 4. Tool results are appended to the conversation and the loop continues until
    the model returns a final answer or `max_iterations` is reached.
 
+## Orchestrator and methodology agents
+
+The orchestrator loop coordinates three methodology sub-agents whose
+instructions come from the documents under `_methodologies/`:
+
+| Agent id | Methodology document | Runner |
+| --- | --- | --- |
+| `reconnaissance` | `_methodologies/reconnaissance_01/reconnaissance_standard.md` | `run_recon.py` |
+| `attack_01` | `_methodologies/Attack_01/attack_01_standard.md` | `run_attack_01.py` |
+| `attack_02` | `_methodologies/Attack_02/attack_02_advanced.md` | `run_attack_02.py` |
+
+```powershell
+# List the methodology agents
+.\.venv\Scripts\python.exe .\cyber_agent\_loops\run_orchestrator.py --list-methodologies
+
+# Automatically execute Attack_01: reconnaissance -> attack_01 -> attack_02
+.\.venv\Scripts\python.exe .\cyber_agent\_loops\run_orchestrator.py "http://127.0.0.1" --authorized-lab --auto-attack-01
+
+# Skip the Attack_02 phase
+.\.venv\Scripts\python.exe .\cyber_agent\_loops\run_orchestrator.py "http://127.0.0.1" --authorized-lab --auto-attack-01 --no-attack-02
+
+# Supervisor mode: the LLM decides which sub-agent tools to call
+.\.venv\Scripts\python.exe .\cyber_agent\_loops\run_orchestrator.py "Run the standard Attack 01 workflow on http://127.0.0.1" --authorized-lab
+```
+
+Python API:
+
+```python
+from cyber_agent._loops.orchestrator_loop import auto_execute_attack_01, run_orchestrator
+
+result = auto_execute_attack_01("http://127.0.0.1", include_attack_02=True)
+print(result.final_answer)
+```
+
 ## Safety
 
-- The CLI requires `--authorized-lab` before running.
+- The CLIs require `--authorized-lab` before running.
 - `run_kali_tool` only runs tools that are currently `available` in Kali.
 - `run_kali_command` uses `/bin/sh -c` inside Kali for pipelines; only use it
   against systems you are authorized to test.
+- Methodology runners refuse to execute without `--authorized-lab`; use
+  `--dry-run` to preview commands.
