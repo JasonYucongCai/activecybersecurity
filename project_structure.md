@@ -22,6 +22,10 @@ flowchart TB
     AGENT["Agent loops\ncyber_agent/_loops"] -->|in-process import| CORE
     RUNNERS["Methodology runners\n_methodologies/*/run_*.py"] -->|in-process import| AGENT
     ORCH["Orchestrator loop\ncyber_agent/_loops/orchestrator_loop.py"] --> AGENT
+    ARTEX["ARTEX-style loop\ncyber_agent/_loops/artex_agent"] --> AGENT
+    ARTEX --> GRAPH["Dual-graph store\ncyber_agent/_special_tools/artex_graph.py"]
+    ARTEXUI["PySide6 ARTEX UI\n_representations/ui/artex_ui.py"] --> ARTEX
+    ARTEXUI --> GRAPH
     AGENT --> LLM["OpenAI SDK client\nIWS_IPP_LLM_backend/.env.json"]
     CORE -->|wsl.exe -d kali-linux -u pallas --| BRIDGE["C++ bridge\nkali_bridge"]
     BRIDGE --> KALI["Kali Linux WSL 2"]
@@ -68,9 +72,11 @@ cyber_security/
 ├── _representations/                   # ACTIVE platform UI + optional legacy helper
 │   ├── ui/
 │   │   ├── kali_ui.py                  # PySide6 main window (3 tabs)
+│   │   ├── artex_ui.py                 # PySide6 ARTEX dual-graph demo UI
 │   │   ├── README.md
 │   │   ├── requirements.txt            # PySide6>=6.7
 │   │   ├── run_ui.ps1                  # launcher using .venv
+│   │   ├── run_artex_ui.ps1            # launcher for artex_ui.py
 │   │   ├── platform_ui.png
 │   │   └── owasp_resources_tab.png
 │   └── kex_win/                        # legacy Win-KeX helper (unused by platform)
@@ -100,8 +106,19 @@ cyber_security/
 │   │   ├── methodology_agents.py       # reconnaissance/attack_01/attack_02 agents
 │   │   ├── orchestrator_loop.py        # supervisor + auto Attack_01 pipeline
 │   │   ├── run_agent.py                # CLI for single agent loop
-│   │   └── run_orchestrator.py         # CLI for orchestrator/pipeline
-│   └── _special_tools/                 # empty (reserved)
+│   │   ├── run_orchestrator.py         # CLI for orchestrator/pipeline
+│   │   ├── run_artex.py                # CLI for ARTEX-style engine
+│   │   └── artex_agent/                # ARTEX loop: engine/planner/worker/subagents/tools/cli
+│   │       ├── README.md
+│   │       ├── engine.py               # event-driven planner/worker/subagent loop
+│   │       ├── planner.py              # planner loop + durable todolist + prove_goal
+│   │       ├── worker.py               # one-intent worker loop + Kali _tools execution
+│   │       ├── subagents.py            # node-scoped goal/asset/intent/fact/finding/trace agents
+│   │       ├── tools.py                # graph + trace + Kali tool schemas/dispatcher
+│   │       └── cli.py                  # command line interface
+│   └── _special_tools/
+│       ├── __init__.py
+│       └── artex_graph.py              # thread-safe dual-graph store, anchors, todolist, traces
 │
 ├── _tools/                             # ACTIVE Kali tool category inventory
 │   ├── README.md
@@ -141,8 +158,9 @@ cyber_security/
 │   └── .env.json                       # REAL keys (gitignored, do not commit)
 │
 ├── runtime/                            # gitignored runtime state
-│   └── inbox/
-│       └── README.md                   # legacy local selector contract
+│   ├── inbox/
+│   │   └── README.md                   # legacy local selector contract
+│   └── artex/tasks/                    # persisted ARTEX dual-graph task JSON
 │
 ├── build/                              # generated CMake output (gitignored)
 │   ├── CMakeCache.txt
@@ -227,6 +245,14 @@ Background calls use `ApiThread` (`QThread`), with an in-flight status-poll
 guard and shutdown cleanup. `run_ui.ps1` launches the UI with
 `.venv\Scripts\python.exe`. `--smoke-test` runs an offscreen self-check.
 
+`artex_ui.py` is a separate PySide6 window for the ARTEX-style agent. It
+renders the exploration graph and asset graph with `QGraphicsView`, and shows
+the durable todolist, node-scoped subagent runs, searchable worker traces,
+findings/facts, the `_tools` inventory search and the engine event log. It
+runs the offline deterministic demo or the LLM engine in a background thread.
+`run_artex_ui.ps1` launches it; `--smoke-test` runs an offscreen end-to-end
+self-check (demo run, graph render, trace search, `_tools` search).
+
 ### 3. Methodologies (`_methodologies`)
 
 | Document | Runner | Steps (selected) |
@@ -250,6 +276,8 @@ require `--authorized-lab` to execute, support `--dry-run`, `--list-steps`,
 | `orchestrator_loop.py` | `run_orchestrator(...)` supervisor loop with tools `call_reconnaissance_agent`, `call_attack_01_agent`, `call_attack_02_agent`; `auto_execute_attack_01(...)` runs recon → Attack_01 → Attack_02 and consolidates reports. |
 | `run_agent.py` | CLI for one agent (`--list-tools`, `--show-config`, `--dry-run`, `--authorized-lab`, `--profile`, `--model`). |
 | `run_orchestrator.py` | CLI for the orchestrator (`--auto-attack-01`, `--no-attack-02`, `--list-methodologies`, `--dry-run`, `--show-config`, `--authorized-lab`). |
+| `run_artex.py` | CLI for the ARTEX-style engine (`--demo`, `--demo-live-tools`, `--list-subagents`, `--list-tools`, `--max-rounds`, `--max-workers`, `--max-iterations`, `--max-subagents`, `--no-subagents`, `--no-fallback`, `--json`, `--include-graph`, `--output`, `--authorized-lab`). |
+| `artex_agent/` | ARTEX-style package: dual-graph planner/worker engine (`engine.py`), planner (`planner.py`), worker (`worker.py`), node subagents (`subagents.py`), tool schemas/dispatcher (`tools.py`), CLI (`cli.py`), README. Graph store is `cyber_agent/_special_tools/artex_graph.py`. |
 
 ### 5. Tool inventory (`_tools`)
 
@@ -301,9 +329,13 @@ Unchanged by the active Kali platform and kept as a standalone crate:
 # Launch the PySide6 UI
 .\_representations\ui\run_ui.ps1
 
-# UI smoke test (offscreen)
+# Launch the PySide6 ARTEX agent UI
+.\_representations\ui\run_artex_ui.ps1
+
+# UI smoke tests (offscreen)
 $env:QT_QPA_PLATFORM = "offscreen"
 .\.venv\Scripts\python.exe .\_representations\ui\kali_ui.py --smoke-test
+.\.venv\Scripts\python.exe .\_representations\ui\artex_ui.py --smoke-test
 
 # Core diagnostics
 .\.venv\Scripts\python.exe .\_subsystem\kali_win_core\python\kali_core.py status
@@ -323,6 +355,9 @@ $env:QT_QPA_PLATFORM = "offscreen"
 .\.venv\Scripts\python.exe .\cyber_agent\_loops\run_agent.py "Enumerate open TCP services on 127.0.0.1" --authorized-lab
 .\.venv\Scripts\python.exe .\cyber_agent\_loops\run_orchestrator.py --list-methodologies
 .\.venv\Scripts\python.exe .\cyber_agent\_loops\run_orchestrator.py "http://127.0.0.1" --authorized-lab --auto-attack-01
+.\.venv\Scripts\python.exe .\cyber_agent\_loops\run_artex.py --list-subagents
+.\.venv\Scripts\python.exe .\cyber_agent\_loops\run_artex.py --demo --target http://127.0.0.1 --authorized-lab
+.\.venv\Scripts\python.exe .\cyber_agent\_loops\run_artex.py "Enumerate http://127.0.0.1" --target http://127.0.0.1 --authorized-lab
 
 # Legacy Rust workbench (from cyber_security_tools)
 cargo test --offline --locked
@@ -339,6 +374,9 @@ cargo run --offline --locked -- validate-ipp
 | New orchestrator tool | `cyber_agent/_loops/orchestrator_loop.py` (`ORCHESTRATOR_TOOLS`, `_TOOL_TO_AGENT`) |
 | New agent tool (Kali function) | `cyber_agent/_loops/kali_tools.py` (`OPENAI_TOOLS` + `dispatch`) |
 | New UI tab | `_representations/ui/kali_ui.py` (`_build_ui`, tab builder method) |
+| ARTEX graph node / edge / todolist prereq | `cyber_agent/_special_tools/artex_graph.py` |
+| ARTEX planner / worker / subagent behavior | `cyber_agent/_loops/artex_agent/planner.py`, `worker.py`, `subagents.py`, `engine.py` |
+| ARTEX tool schema / dispatcher | `cyber_agent/_loops/artex_agent/tools.py` (`TOOL_SCHEMAS`, role tool lists, `dispatch`) |
 | New native bridge capability | `_subsystem/kali_win_core/cpp/kali_bridge.cpp`, then rebuild via `cpp/build_bridge.sh` |
 
 ## Conventions and safety

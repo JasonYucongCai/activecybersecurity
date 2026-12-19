@@ -16,6 +16,42 @@ server, no Win-KeX).
 | `orchestrator_loop.py` | Orchestrator agentic loop: supervisor tools `call_reconnaissance_agent` / `call_attack_01_agent` / `call_attack_02_agent`, plus `auto_execute_attack_01` (recon -> Attack_01 -> Attack_02). |
 | `run_agent.py` | CLI entry point for the single agent loop. |
 | `run_orchestrator.py` | CLI entry point for the orchestrator and automatic Attack_01 pipeline. |
+| `run_artex.py` | CLI entry point for the ARTEX-style dual-graph engine (`--demo`, `--list-subagents`, `--list-tools`, LLM run, `--json`). |
+| `artex_agent/` | ARTEX-style package: `engine.py`, `planner.py`, `worker.py`, `subagents.py`, `tools.py`, `cli.py`, `README.md`. Dual-graph store lives in `cyber_agent/_special_tools/artex_graph.py`. |
+
+## ARTEX-style agent (`artex_agent/`)
+
+Replicates the ARTEX autonomous penetration-testing loop without Docker,
+Postgres or AGPL code:
+
+- **Dual graphs** in `cyber_agent/_special_tools/artex_graph.py`: shared asset
+graph (`root_domain/subdomain/ip/service/app/endpoint`) and per-task
+exploration graph (`goal/intent/fact/finding/hint` with
+`spawns/derived_from/yields/proves` edges) linked by anchors, persisted to
+`runtime/artex/tasks/<task-id>.json`.
+- **Event-driven engine**: any graph change wakes the planner; workers claim
+one intent, execute it with real Kali `_tools` (`kali_tools`), write assets/
+facts/findings/hints back into both graphs, then stop; `prove_goal` closes the
+task.
+- **Durable todolist**: retained per task across wake-ups; steps declare
+prerequisites evaluated against facts/findings/assets and dispatch only when
+satisfied.
+- **Shared worker memory**: `search_all_worker_traces`,
+`list_worker_traces`, `get_worker_trace`.
+- **Node-scoped subagents**: `goal_agent`, `asset_agent`, `intent_agent`,
+`fact_agent`, `finding_agent`, `trace_agent` — each is its own OpenAI SDK
+loop working on one graph node.
+
+See `artex_agent/README.md` for architecture, tools, Python API and CLI.
+
+```powershell
+.venv\Scripts\python.exe cyber_agent\_loops\run_artex.py --list-subagents
+.venv\Scripts\python.exe cyber_agent\_loops\run_artex.py --demo --target http://127.0.0.1 --authorized-lab
+.venv\Scripts\python.exe cyber_agent\_loops\run_artex.py "Enumerate http://127.0.0.1" --target http://127.0.0.1 --authorized-lab
+```
+
+UI demonstration: `_representations/ui/artex_ui.py` (smoke test:
+`--smoke-test`).
 
 ## Prerequisites
 
