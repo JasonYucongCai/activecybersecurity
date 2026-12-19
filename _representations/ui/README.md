@@ -1,8 +1,9 @@
 # Kali Platform UI (PySide6)
 
-The PySide6 desktop UI displays the Kali WSL cybersecurity platform. It talks
-only to the `_subsystem/kali_win_core` HTTP service and reflects the available
-Kali tools discovered by the C++ bridge once the core has been started.
+The PySide6 desktop UI displays the Kali WSL cybersecurity platform. It
+imports `_subsystem/kali_win_core/python/kali_core.py` directly in-process and
+reflects the available Kali tools discovered by the C++ bridge. There is no
+local HTTP server and no TypeScript/React frontend.
 
 ## Features
 
@@ -16,25 +17,13 @@ Kali tools discovered by the C++ bridge once the core has been started.
 - Searchable and filterable tool table showing tool name, package, resolved
   command, installed/available status, platform category and description.
 - Tool detail panel with the underlying Kali desktop `Exec` entry.
-- Command runner that sends explicit commands to `/api/run` inside Kali.
-- **Start Core** button that launches `kali_core.py serve` with the project
-  venv when the service is not running.
+- Command runner that executes explicit commands inside Kali via the
+  in-process `kali_core.run_command_text`.
 
 ## Run
 
 Use the single project virtual environment at `cyber_security/.venv` (the only
 `.venv` in this repository):
-
-```powershell
-# Option A: start the core separately
-.\.venv\Scripts\python.exe .\_subsystem\kali_win_core\python\kali_core.py serve --host 127.0.0.1 --port 8765
-
-# Then launch the UI
-.\.venv\Scripts\python.exe .\_representations\ui\kali_ui.py --core-url http://127.0.0.1:8765
-```
-
-Or launch the UI directly; it will show **Core offline** and offer the
-**Start Core** button:
 
 ```powershell
 .\.venv\Scripts\python.exe .\_representations\ui\kali_ui.py
@@ -46,7 +35,7 @@ Windows helper:
 .\_representations\ui\run_ui.ps1
 ```
 
-Smoke test (offscreen, loads data from a running core):
+Smoke test (offscreen, loads data directly from `kali_core`):
 
 ```powershell
 $env:QT_QPA_PLATFORM = "offscreen"
@@ -55,8 +44,7 @@ $env:QT_QPA_PLATFORM = "offscreen"
 
 ## Files
 
-- `kali_ui.py` — PySide6 main window.
-- `core_client.py` — standard-library HTTP client for `kali_win_core`.
+- `kali_ui.py` — PySide6 main window (imports `kali_core` in-process).
 
 The UI never invokes `kex`, Win-KeX or a VNC viewer; WSL/Kali management goes
-through the core service only.
+through `kali_win_core` only.

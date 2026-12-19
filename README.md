@@ -9,14 +9,11 @@ in [`_representations/ui`](_representations/ui/README.md), and 16 Kali tool
 categories under [`_tools`](_tools/README.md). It does not use Win-KeX.
 
 ```powershell
-# Start the Python core service
-.\_subsystem\kali_win_core\start_core.ps1
-
-# In another terminal, start the PySide6 UI
+# Launch the PySide6 UI (calls kali_win_core in-process; no local server)
 .\_representations\ui\run_ui.ps1
 ```
 
-Both scripts use the single project virtual environment at `cyber_security/.venv`.
+The helper uses the single project virtual environment at `cyber_security/.venv`.
 Install the complete Kali tool set with:
 
 ```powershell

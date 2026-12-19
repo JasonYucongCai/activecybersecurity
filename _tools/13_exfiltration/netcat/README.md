@@ -1,0 +1,24 @@
+# netcat
+
+TCP/IP swiss army knife
+
+## Metadata
+
+- **Category:** `13_exfiltration` (Exfiltration)
+- **Kali menu:** 13 - Exfiltration
+- **Tool ID:** `kali-netcat`
+- **Package:** `netcat-traditional`
+- **Command:** `netcat -h`
+- **Available:** yes
+- **Installed:** yes
+- **Kali categories:** `kali-non-application-layer-protocol`, `kali-exfiltration`
+
+## Example
+
+Run from the Kali Linux WSL distribution, for example via `wsl.exe -d kali-linux -u pallas -- <command>`:
+
+```sh
+netcat -h
+```
+
+The tool is listed in [`../tools.json`](../tools.json). See also the [`13_exfiltration` category README](../README.md).

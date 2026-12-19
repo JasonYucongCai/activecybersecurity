@@ -521,13 +521,11 @@ class MainWindow(QMainWindow):
         was_online = self._online
         self._online = online
         if online:
-            self.status_label.setText("Core online • Kali reachable")
+            self.status_label.setText("Kali core online • WSL reachable")
             self.status_label.setObjectName("StatusOnline")
-            self.start_core_button.setVisible(False)
         else:
-            self.status_label.setText("Core offline" if "Connecting" not in message else message)
+            self.status_label.setText("Kali core offline" if "Connecting" not in message else message)
             self.status_label.setObjectName("StatusOffline")
-            self.start_core_button.setVisible(True)
         self.status_label.style().unpolish(self.status_label)
         self.status_label.style().polish(self.status_label)
         if online and not was_online:
@@ -536,7 +534,7 @@ class MainWindow(QMainWindow):
 
     def poll_status(self) -> None:
         def call() -> dict[str, Any]:
-            return self.client.status()
+            return kali_core.core_status()
 
         def success(payload: dict[str, Any]) -> None:
             reachable = bool(payload.get("reachable"))
@@ -548,23 +546,23 @@ class MainWindow(QMainWindow):
                 self.stat_available.setText(str(payload.get("tools_available", "—")))
                 self.stat_installed.setText(str(payload.get("tools_installed", "—")))
                 self.statusBar().showMessage(
-                    f"Core {payload.get('version')} • {sysinfo.get('distro', 'Kali')} • kernel {sysinfo.get('kernel', '')} • {sysinfo.get('user', '')}@{sysinfo.get('hostname', '')}"
+                    f"kali_win_core {payload.get('version')} (in-process) • {sysinfo.get('distro', 'Kali')} • kernel {sysinfo.get('kernel', '')} • {sysinfo.get('user', '')}@{sysinfo.get('hostname', '')}"
                 )
             else:
-                self._set_online(False, "Core reachable, bridge unavailable")
+                self._set_online(False, "Kali WSL unreachable")
                 if payload.get("error"):
                     self.statusBar().showMessage(str(payload["error"]), 8000)
         self._run_async(call, success, self._status_failed)
 
     def _status_failed(self, message: str) -> None:
         self._set_online(False)
-        self.tools_summary.setText("Core service is offline. Start it with the Start Core button or the command in the README.")
-        self.statusBar().showMessage(f"{message} — expected core URL {self.client.base_url}", 8000)
+        self.tools_summary.setText("Kali WSL is not reachable through kali_win_core.")
+        self.statusBar().showMessage(f"kali_win_core: {message}", 8000)
 
     # ------------------------------------------------------------ categories
     def load_categories(self, refresh: bool = False) -> None:
         def call() -> dict[str, Any]:
-            return self.client.categories(refresh=refresh)
+            return kali_core.categories_payload(force=refresh)
 
         def success(payload: dict[str, Any]) -> None:
             self._categories = payload.get("categories", [])
@@ -605,7 +603,7 @@ class MainWindow(QMainWindow):
         available_only = self.available_only.isChecked()
 
         def call() -> dict[str, Any]:
-            return self.client.tools(category=category, search=search, available_only=available_only)
+            return kali_core.get_tools(category=category, search=search, available_only=available_only)
 
         def success(payload: dict[str, Any]) -> None:
             tools = payload.get("tools", [])
@@ -676,7 +674,7 @@ class MainWindow(QMainWindow):
     # -------------------------------------------------------------- actions
     def manual_refresh(self) -> None:
         def call() -> dict[str, Any]:
-            return self.client.refresh()
+            return kali_core.refresh_core()
 
         def success(_payload: dict[str, Any]) -> None:
             self.poll_status()
@@ -684,43 +682,18 @@ class MainWindow(QMainWindow):
             self.refresh_tools()
         self._run_async(call, success, self._status_failed)
 
-    def start_core_service(self) -> None:
-        if not CORE_SCRIPT.exists():
-            QMessageBox.warning(self, "Core missing", f"Core script not found:\n{CORE_SCRIPT}")
-            return
-        if self._online:
-            return
-        parsed = self.client.base_url.split("//", 1)[-1]
-        host = parsed.split(":", 1)[0] or "127.0.0.1"
-        port = parsed.split(":", 1)[1] if ":" in parsed else "8765"
-        try:
-            creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
-            subprocess.Popen(
-                [sys.executable, str(CORE_SCRIPT), "serve", "--host", host, "--port", port],
-                cwd=str(REPO_ROOT),
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                creationflags=creationflags,
-            )
-        except OSError as exc:
-            QMessageBox.warning(self, "Could not start core", str(exc))
-            return
-        self._set_online(False, "Starting kali_win_core...")
-        self.statusBar().showMessage("Started kali_win_core process; waiting for it to become ready...")
-        QTimer.singleShot(1500, self.poll_status)
-
     def run_command(self) -> None:
         command = self.command_input.text().strip()
         if not command:
             return
         if not self._online:
-            QMessageBox.information(self, "Core offline", "Start the kali_win_core service first.")
+            QMessageBox.information(self, "Kali offline", "Kali WSL is not reachable.")
             return
         self.run_button.setEnabled(False)
-        self.command_output.setPlainText(f"$ {command}\nRunning inside Kali via kali_win_core...")
+        self.command_output.setPlainText(f"$ {command}\nRunning inside Kali via kali_win_core (in-process)...")
 
         def call() -> dict[str, Any]:
-            return self.client.run(command, timeout=120.0)
+            return kali_core.run_command_text(command, timeout=120.0)
 
         def success(payload: dict[str, Any]) -> None:
             self.run_button.setEnabled(True)
@@ -741,11 +714,11 @@ class MainWindow(QMainWindow):
         self._run_async(call, success, failure)
 
 
-def smoke_test(core_url: str) -> int:
+def smoke_test() -> int:
     import time
 
     app = QApplication.instance() or QApplication(sys.argv)
-    window = MainWindow(core_url)
+    window = MainWindow()
     deadline = time.time() + 90.0
     timed_out = False
 
@@ -779,14 +752,13 @@ def smoke_test(core_url: str) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--core-url", default=os.environ.get("KALI_CORE_URL", "http://127.0.0.1:8765"))
-    parser.add_argument("--smoke-test", action="store_true", help="Connect, load tools, and exit (for validation)")
+    parser.add_argument("--smoke-test", action="store_true", help="Load tools directly from kali_win_core and exit (for validation)")
     args = parser.parse_args(argv)
     if args.smoke_test:
-        return smoke_test(args.core_url)
+        return smoke_test()
     app = QApplication(sys.argv)
     app.setStyleSheet(STYLE)
-    window = MainWindow(args.core_url)
+    window = MainWindow()
     window.show()
     return app.exec()
 
