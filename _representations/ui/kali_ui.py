@@ -41,6 +41,7 @@ from PySide6.QtWidgets import (
     QTabWidget,
     QTableWidget,
     QTableWidgetItem,
+    QTextBrowser,
     QVBoxLayout,
     QWidget,
 )
@@ -53,6 +54,26 @@ import kali_core  # noqa: E402
 
 OWASP_RESOURCES_FILE = REPO_ROOT / "_spear" / "owasp" / "owasp_resources.json"
 OWASP_VWAD_URL = "https://vwad.owasp.org/?as="
+METHODOLOGY_DOCS = [
+    {
+        "id": "reconnaissance_01",
+        "name": "Reconnaissance (Standard)",
+        "path": REPO_ROOT / "_methodologies" / "reconnaissance_01" / "reconnaissance_standard.md",
+        "runner": REPO_ROOT / "_methodologies" / "reconnaissance_01" / "run_recon.py",
+    },
+    {
+        "id": "attack_01",
+        "name": "Attack 01 (Standard Server/Website)",
+        "path": REPO_ROOT / "_methodologies" / "Attack_01" / "attack_01_standard.md",
+        "runner": REPO_ROOT / "_methodologies" / "Attack_01" / "run_attack_01.py",
+    },
+    {
+        "id": "attack_02",
+        "name": "Attack 02 (Advanced Server/Website)",
+        "path": REPO_ROOT / "_methodologies" / "Attack_02" / "attack_02_advanced.md",
+        "runner": REPO_ROOT / "_methodologies" / "Attack_02" / "run_attack_02.py",
+    },
+]
 
 STYLE = """
 QMainWindow, QWidget { background-color: #0f1419; color: #d9e2ec; font-family: 'Segoe UI', sans-serif; font-size: 10pt; }
@@ -112,11 +133,13 @@ class MainWindow(QMainWindow):
         self._threads: list[ApiThread] = []
         self._closing = False
         self._online = False
+        self._status_in_flight = False
         self._categories: list[dict[str, Any]] = []
         self._selected_category: str | None = None
         self._current_tools: list[dict[str, Any]] = []
         self._owasp_registry: dict[str, Any] = {}
         self._owasp_rows: list[dict[str, Any]] = []
+        self._methodology_docs: list[dict[str, Any]] = []
         self._owasp_timer = QTimer(self)
         self._owasp_timer.setSingleShot(True)
         self._owasp_timer.setInterval(200)
@@ -259,6 +282,7 @@ class MainWindow(QMainWindow):
         self.tabs = QTabWidget()
         self.tabs.addTab(tools_tab, "Kali Tools")
         self.tabs.addTab(self._build_owasp_tab(), "OWASP Resources")
+        self.tabs.addTab(self._build_methodologies_tab(), "Methodologies")
         root_layout.addWidget(self.tabs, 1)
         self.setStatusBar(QStatusBar())
         self.statusBar().showMessage("In-process kali_win_core (no local server)")
@@ -457,6 +481,119 @@ class MainWindow(QMainWindow):
         if url:
             QDesktopServices.openUrl(QUrl(str(url)))
 
+    # ----------------------------------------------------- methodologies tab
+    def _build_methodologies_tab(self) -> QWidget:
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        layout.setContentsMargins(12, 12, 12, 12)
+        layout.setSpacing(10)
+
+        top_row = QHBoxLayout()
+        self.methodology_summary = QLabel("Loading methodology documents...")
+        self.methodology_summary.setStyleSheet("color: #8fa3b8;")
+        self.methodology_summary.setWordWrap(True)
+        top_row.addWidget(self.methodology_summary, 1)
+        reload_button = QPushButton("Reload")
+        reload_button.clicked.connect(self.load_methodologies)
+        top_row.addWidget(reload_button)
+        self.methodology_open_button = QPushButton("Open document", objectName="Secondary")
+        self.methodology_open_button.clicked.connect(self.open_methodology_selected)
+        top_row.addWidget(self.methodology_open_button)
+        layout.addLayout(top_row)
+
+        splitter = QSplitter(Qt.Horizontal)
+        self.methodology_list = QListWidget()
+        self.methodology_list.setMaximumWidth(360)
+        self.methodology_list.currentItemChanged.connect(self._methodology_changed)
+        splitter.addWidget(self.methodology_list)
+
+        viewer_box = QGroupBox("Methodology document")
+        viewer_layout = QVBoxLayout(viewer_box)
+        self.methodology_view = QTextBrowser()
+        self.methodology_view.setOpenExternalLinks(False)
+        self.methodology_view.setPlaceholderText("Select a methodology document.")
+        viewer_layout.addWidget(self.methodology_view, 1)
+        self.methodology_meta = QLabel("")
+        self.methodology_meta.setStyleSheet("color: #8fa3b8;")
+        self.methodology_meta.setWordWrap(True)
+        self.methodology_meta.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        viewer_layout.addWidget(self.methodology_meta)
+        splitter.addWidget(viewer_box)
+        splitter.setStretchFactor(0, 0)
+        splitter.setStretchFactor(1, 1)
+        splitter.setSizes([360, 1100])
+        layout.addWidget(splitter, 1)
+
+        self.load_methodologies()
+        return tab
+
+    def load_methodologies(self) -> None:
+        if not hasattr(self, "methodology_list"):
+            return
+        self.methodology_list.blockSignals(True)
+        self.methodology_list.clear()
+        self._methodology_docs = []
+        for doc in METHODOLOGY_DOCS:
+            path: Path = doc["path"]
+            entry = {**doc, "content": None, "error": None}
+            try:
+                entry["content"] = path.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError) as exc:
+                entry["error"] = str(exc)
+            self._methodology_docs.append(entry)
+            item = QListWidgetItem(doc["name"])
+            item.setData(Qt.UserRole, doc["id"])
+            if entry["error"]:
+                item.setToolTip(f"Missing or unreadable: {entry['error']}")
+            else:
+                item.setToolTip(str(path))
+            self.methodology_list.addItem(item)
+        self.methodology_list.blockSignals(False)
+        loaded = sum(1 for entry in self._methodology_docs if entry["content"] is not None)
+        self.methodology_summary.setText(
+            f"Showing {loaded}/{len(METHODOLOGY_DOCS)} methodologies from _methodologies • "
+            "also executable via the runner scripts and the orchestrator agent loop"
+        )
+        if self._methodology_docs:
+            self.methodology_list.setCurrentRow(0)
+            self._methodology_changed(self.methodology_list.item(0), None)
+        else:
+            self.methodology_view.setPlainText("")
+            self.methodology_meta.setText("")
+
+    def _methodology_changed(self, current: QListWidgetItem | None, _previous: QListWidgetItem | None) -> None:
+        doc: dict[str, Any] | None = None
+        if current is not None:
+            doc_id = current.data(Qt.UserRole)
+            doc = next((entry for entry in self._methodology_docs if entry["id"] == doc_id), None)
+        if doc is None:
+            self.methodology_view.setPlainText("")
+            self.methodology_meta.setText("")
+            return
+        if doc.get("content") is None:
+            self.methodology_view.setPlainText(f"Could not load {doc['path']}: {doc.get('error')}")
+        else:
+            self.methodology_view.setMarkdown(doc["content"])
+        try:
+            runner_rel = doc["runner"].relative_to(REPO_ROOT)
+            path_rel = doc["path"].relative_to(REPO_ROOT)
+        except ValueError:
+            runner_rel = doc["runner"]
+            path_rel = doc["path"]
+        self.methodology_meta.setText(
+            f"Document: {path_rel}\nRunner: {runner_rel}\n"
+            f"Dry run: .\\.venv\\Scripts\\python.exe {runner_rel} --target <TARGET> --dry-run"
+        )
+
+    def open_methodology_selected(self) -> None:
+        item = self.methodology_list.currentItem()
+        if item is None:
+            return
+        doc_id = item.data(Qt.UserRole)
+        doc = next((entry for entry in self._methodology_docs if entry["id"] == doc_id), None)
+        if doc is not None:
+            QDesktopServices.openUrl(QUrl.fromLocalFile(str(doc["path"])))
+
     def _stat(self, layout: QGridLayout, column: int, caption: str) -> QLabel:
         value = QLabel("—", objectName="StatValue")
         value.setAlignment(Qt.AlignCenter)
@@ -533,10 +670,15 @@ class MainWindow(QMainWindow):
             self.refresh_tools()
 
     def poll_status(self) -> None:
+        if self._closing or self._status_in_flight:
+            return
+        self._status_in_flight = True
+
         def call() -> dict[str, Any]:
             return kali_core.core_status()
 
         def success(payload: dict[str, Any]) -> None:
+            self._status_in_flight = False
             reachable = bool(payload.get("reachable"))
             if reachable:
                 self._set_online(True)
@@ -552,7 +694,12 @@ class MainWindow(QMainWindow):
                 self._set_online(False, "Kali WSL unreachable")
                 if payload.get("error"):
                     self.statusBar().showMessage(str(payload["error"]), 8000)
-        self._run_async(call, success, self._status_failed)
+
+        def failure(message: str) -> None:
+            self._status_in_flight = False
+            self._status_failed(message)
+
+        self._run_async(call, success, failure)
 
     def _status_failed(self, message: str) -> None:
         self._set_online(False)
@@ -746,8 +893,9 @@ def smoke_test() -> int:
     online = window._online
     tools = len(window._current_tools)
     owasp = len(window._owasp_rows)
-    print(f"UI smoke test finished. online={online} tools={tools} owasp_resources={owasp} timed_out={timed_out}")
-    return 0 if online and not timed_out and owasp > 0 else 1
+    methodologies = sum(1 for doc in window._methodology_docs if doc.get("content") is not None)
+    print(f"UI smoke test finished. online={online} tools={tools} owasp_resources={owasp} methodologies={methodologies} timed_out={timed_out}")
+    return 0 if online and not timed_out and owasp > 0 and methodologies > 0 else 1
 
 
 def main(argv: list[str] | None = None) -> int:

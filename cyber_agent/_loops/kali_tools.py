@@ -21,11 +21,53 @@ import kali_core  # noqa: E402
 
 MAX_OUTPUT_CHARS = 12000
 
+_SHELL_WRAPPERS = {"env", "sh", "/bin/sh", "bash", "/bin/bash", "-c", "sudo", "pkexec", "exec-in-shell"}
+
 
 def _clip(text: str, limit: int = MAX_OUTPUT_CHARS) -> str:
     if len(text) <= limit:
         return text
     return text[:limit] + f"\n... [truncated {len(text) - limit} chars]"
+
+
+def _first_executable_token(raw: str) -> str:
+    """Extract the first real executable token from a Kali desktop command/Exec value.
+
+    The bridge's `command` field can contain the whole quoted shell payload from
+    a `.desktop` `Exec` entry (for example `nmap -h` from
+    `/usr/share/kali-menu/exec-in-shell "nmap -h"`). Passing that whole string
+    to `execvp` fails, so resolve the leading executable token instead.
+    """
+    text = raw.strip()
+    if not text:
+        return ""
+    try:
+        tokens = shlex.split(text)
+    except ValueError:
+        tokens = text.split()
+    for token in tokens:
+        if not token:
+            continue
+        if token in _SHELL_WRAPPERS or Path(token).name in _SHELL_WRAPPERS:
+            continue
+        if "=" in token and "/" not in token:
+            continue
+        if token.startswith("%"):
+            continue
+        # A quoted Exec payload may still contain arguments as a single token.
+        pieces = token.split()
+        if pieces and not pieces[0].startswith("%"):
+            return pieces[0].rstrip("%")
+    return ""
+
+
+def _executable(entry: dict[str, Any]) -> str:
+    """Resolve the executable to invoke for a `_tools`/Kali inventory entry."""
+    for field in ("command", "exec", "package", "name"):
+        token = _first_executable_token(str(entry.get(field) or ""))
+        if token:
+            return token
+    return ""
 
 
 def list_categories() -> list[dict[str, Any]]:
@@ -43,6 +85,7 @@ def list_tools(category: str | None = None, search: str | None = None, available
         {
             "name": tool.get("name"),
             "package": tool.get("package"),
+            "executable": _executable(tool),
             "command": tool.get("command"),
             "categories": tool.get("category_ids", []),
             "available": tool.get("available"),
@@ -54,19 +97,23 @@ def list_tools(category: str | None = None, search: str | None = None, available
     return {"total": total, "returned": len(trimmed), "tools": trimmed}
 
 
-def _find_tool(identifier: str) -> dict[str, Any]:
+def find_tool(identifier: str) -> dict[str, Any]:
+    """Resolve an available `_tools` inventory entry by name/package/id/command."""
     name = identifier.strip().lower()
     if not name:
         raise ValueError("tool identifier is empty")
     inventory = kali_core.get_inventory()
     tools = inventory.get("tools", [])
     for tool in tools:
+        executable = _executable(tool)
         candidates = {
             str(tool.get("name", "")).lower(),
             str(tool.get("package", "")).lower(),
             str(tool.get("id", "")).lower(),
             Path(str(tool.get("command") or "")).name.lower(),
+            Path(executable).name.lower(),
         }
+        candidates.discard("")
         if name in candidates:
             if tool.get("available"):
                 return tool
@@ -74,20 +121,23 @@ def _find_tool(identifier: str) -> dict[str, Any]:
     raise ValueError(f"Unknown Kali tool '{identifier}'. Use list_kali_tools to discover available tools.")
 
 
+_find_tool = find_tool
+
+
 def run_tool(tool: str, arguments: str = "", timeout: float = 120.0) -> dict[str, Any]:
     """Run a Kali tool from `_tools` inside the Kali WSL distribution."""
-    entry = _find_tool(tool)
-    command = str(entry.get("command") or "").strip()
-    if not command:
+    entry = find_tool(tool)
+    executable = _executable(entry)
+    if not executable:
         raise ValueError(f"Tool '{entry.get('name')}' has no resolved executable path.")
     args = shlex.split(arguments) if arguments.strip() else []
-    result = kali_core.run_command([command, *args], timeout=max(1.0, min(float(timeout), 300.0)))
+    result = kali_core.run_command([executable, *args], timeout=max(1.0, min(float(timeout), 300.0)))
     stdout = str(result.get("stdout") or "")
     stderr = str(result.get("stderr") or "")
     return {
         "tool": entry.get("name"),
         "package": entry.get("package"),
-        "argv": [command, *args],
+        "argv": [executable, *args],
         "exit_code": result.get("exit_code"),
         "truncated": result.get("truncated", False),
         "stdout": _clip(stdout),

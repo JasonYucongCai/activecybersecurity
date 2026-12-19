@@ -94,9 +94,12 @@ def _run_chat_completions(
     task: str,
     max_iterations: int,
     on_event: EventCallback | None,
+    system_prompt: str,
+    tool_defs: list[dict[str, Any]],
+    tool_dispatcher: Callable[[str, dict[str, Any]], str],
 ) -> AgentResult:
     messages: list[dict[str, Any]] = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": system_prompt},
         {"role": "user", "content": task},
     ]
     records: list[ToolRecord] = []
@@ -105,7 +108,7 @@ def _run_chat_completions(
         response = client.chat.completions.create(
             model=settings.model,
             messages=messages,
-            tools=kali_tools.OPENAI_TOOLS,
+            tools=tool_defs,
             tool_choice="auto",
         )
         if not response.choices:
@@ -119,7 +122,7 @@ def _run_chat_completions(
                 name = call.function.name
                 arguments = _parse_arguments(call.function.arguments)
                 _emit(on_event, "tool_call", {"iteration": iteration, "tool": name, "arguments": arguments})
-                result = kali_tools.dispatch(name, arguments)
+                result = tool_dispatcher(name, arguments)
                 records.append(ToolRecord(iteration, name, arguments, result))
                 _emit(on_event, "tool_result", {"iteration": iteration, "tool": name, "result": result[:2000]})
                 messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
@@ -139,9 +142,9 @@ def _run_chat_completions(
     )
 
 
-def _responses_tool_schemas() -> list[dict[str, Any]]:
+def _responses_tool_schemas(tool_defs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     schemas: list[dict[str, Any]] = []
-    for tool in kali_tools.OPENAI_TOOLS:
+    for tool in tool_defs:
         function = tool.get("function", {})
         schemas.append(
             {
@@ -175,15 +178,18 @@ def _run_responses_api(
     task: str,
     max_iterations: int,
     on_event: EventCallback | None,
+    system_prompt: str,
+    tool_defs: list[dict[str, Any]],
+    tool_dispatcher: Callable[[str, dict[str, Any]], str],
 ) -> AgentResult:
     input_items: list[dict[str, Any]] = [{"role": "user", "content": task}]
-    tools = _responses_tool_schemas()
+    tools = _responses_tool_schemas(tool_defs)
     records: list[ToolRecord] = []
     for iteration in range(1, max_iterations + 1):
         _emit(on_event, "iteration", {"iteration": iteration, "model": settings.model})
         response = client.responses.create(
             model=settings.model,
-            instructions=SYSTEM_PROMPT,
+            instructions=system_prompt,
             input=input_items,
             tools=tools,
         )
@@ -201,7 +207,7 @@ def _run_responses_api(
             name = getattr(call, "name", "")
             arguments = _parse_arguments(getattr(call, "arguments", None))
             _emit(on_event, "tool_call", {"iteration": iteration, "tool": name, "arguments": arguments})
-            result = kali_tools.dispatch(name, arguments)
+            result = tool_dispatcher(name, arguments)
             records.append(ToolRecord(iteration, name, arguments, result))
             _emit(on_event, "tool_result", {"iteration": iteration, "tool": name, "result": result[:2000]})
             input_items.append({"type": "function_call_output", "call_id": getattr(call, "call_id", ""), "output": result})
@@ -222,12 +228,22 @@ def run_agent(
     settings: LLMSettings | None = None,
     max_iterations: int = 12,
     on_event: EventCallback | None = None,
+    system_prompt: str | None = None,
+    tools: list[dict[str, Any]] | None = None,
+    tool_dispatcher: Callable[[str, dict[str, Any]], str] | None = None,
 ) -> AgentResult:
-    """Run the agentic loop for `task` until a final answer or max_iterations."""
+    """Run the agentic loop for `task` until a final answer or max_iterations.
+
+    Optional keyword arguments let specialized agents and orchestrators reuse
+    the same loop with a custom system prompt, tool schemas, and dispatcher.
+    """
     if not task.strip():
         raise ValueError("task is empty")
     resolved = settings or load_settings()
     client = _create_client(resolved)
+    prompt = system_prompt or SYSTEM_PROMPT
+    tool_defs = tools if tools is not None else kali_tools.OPENAI_TOOLS
+    dispatcher = tool_dispatcher or kali_tools.dispatch
     if resolved.api_type == "responses":
-        return _run_responses_api(client, resolved, task, max_iterations, on_event)
-    return _run_chat_completions(client, resolved, task, max_iterations, on_event)
+        return _run_responses_api(client, resolved, task, max_iterations, on_event, prompt, tool_defs, dispatcher)
+    return _run_chat_completions(client, resolved, task, max_iterations, on_event, prompt, tool_defs, dispatcher)
